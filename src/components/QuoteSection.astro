@@ -32,7 +32,7 @@ const units = ['Inch', 'cm', 'mm'];
         <h2>Ready To Get Packaging?<br />Get Your Free Quote</h2>
         <img src="/images/uploads/2023/10/luxury-soap-packaging.png" alt="Stack of custom printed soap boxes by The Soap Packaging" width="320" height="320" loading="lazy" decoding="async" />
       </div>
-      <form class="form-grid" method="post" action="/api/quote" enctype="multipart/form-data" data-quote-form>
+      <form class="form-grid" method="post" action="/api/quote/" enctype="multipart/form-data" data-quote-form>
         <input type="hidden" name="form_type" value="full-quote" />
         <input type="hidden" name="source_page" value={sourcePage} />
         <p class="visually-hidden" aria-hidden="true">

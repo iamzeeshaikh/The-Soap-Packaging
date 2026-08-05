@@ -36,11 +36,12 @@ function clean(v: FormDataEntryValue | null, max = 300): string {
 }
 
 export const POST: APIRoute = async ({ request, clientAddress, url }) => {
-  // Origin validation: allow production domains + the deployment's own host (preview URLs).
+  // Origin validation: allow production domains + the host the visitor actually
+  // used (x-forwarded-host — covers *.vercel.app preview/production URLs).
   const origin = request.headers.get('origin') ?? '';
-  const selfOrigin = `${url.protocol}//${url.host}`;
-  const allowed = [...ALLOWED_ORIGINS, selfOrigin];
-  if (origin && !allowed.includes(origin)) {
+  const forwardedHost = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? url.host;
+  const allowed = new Set([...ALLOWED_ORIGINS, `https://${forwardedHost}`, `${url.protocol}//${url.host}`]);
+  if (!origin || !allowed.has(origin)) {
     return bad(403, 'Invalid request origin.');
   }
 

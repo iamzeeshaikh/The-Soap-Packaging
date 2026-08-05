@@ -7,7 +7,7 @@ const { productName, productUrl } = Astro.props;
 ---
 <div class="pq-form">
   <h2>GET CUSTOM QUOTE</h2>
-  <form method="post" action="/api/quote" enctype="multipart/form-data" data-quote-form>
+  <form method="post" action="/api/quote/" enctype="multipart/form-data" data-quote-form>
     <input type="hidden" name="form_type" value="product-quote" />
     <input type="hidden" name="product_name" value={productName} />
     <input type="hidden" name="source_page" value={productUrl} />

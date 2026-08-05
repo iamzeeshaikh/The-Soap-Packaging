@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/patch-vercel-config.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "images": "node scripts/build-images.mjs",
