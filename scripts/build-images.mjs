@@ -51,10 +51,16 @@ async function run() {
     }
   }
 
-  // favicons from logo (same source image the live site uses as its icon)
+  // favicons: the soap-box icon cropped out of the brand logo (x 68-120 of the 500x40 file),
+  // upscaled with nearest-neighbor to keep its pixel edges crisp
   const logo = path.join(SRC, '2023/10/Logo-The-Soap-Packaging.png');
+  // note: sharp's trim() blanks the colors of this palette PNG — the crop is already tight, so no trim
+  const iconBuf = await sharp(logo).extract({ left: 68, top: 0, width: 52, height: 40 }).png().toBuffer();
   const square = (size) =>
-    sharp(logo).resize({ width: size, height: size, fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } });
+    sharp(iconBuf).resize({
+      width: size, height: size, fit: 'contain', kernel: 'nearest',
+      background: { r: 255, g: 255, b: 255, alpha: 0 },
+    });
   await square(192).png().toFile(path.join(PUB, 'favicon.png'));
   await square(180).flatten({ background: '#ffffff' }).png().toFile(path.join(PUB, 'apple-touch-icon.png'));
   const png32 = await square(32).png().toBuffer();

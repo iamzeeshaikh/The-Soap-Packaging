@@ -12,7 +12,7 @@ const pages = [
   ['post', '/what-options-to-customize-the-soap-boxes/'],
   ['404', '/404.html'],
 ];
-const widths = [320, 375, 768, 1024, 1440];
+const widths = [320, 375, 768, 1024, 1100, 1150, 1250, 1440, 1920];
 const browser = await chromium.launch();
 const issues = [];
 for (const [name, path] of pages) {

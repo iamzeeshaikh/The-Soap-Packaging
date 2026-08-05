@@ -58,6 +58,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+.container-full { max-width: none; margin: 0 auto; padding: 0 30px; }
+@media (max-width: 767px) { .container-full { padding: 0 20px; } }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -93,7 +95,7 @@ a.topbar-pill:hover { color: var(--teal); }
 .site-header { background: var(--red); position: relative; z-index: 100; }
 .site-header .container { display: flex; align-items: center; gap: 18px; min-height: 64px; }
 .site-logo { display: flex; align-items: center; flex-shrink: 0; }
-.site-logo img { width: 210px; height: auto; display: block; }
+.site-logo img { width: 250px; max-width: calc(100vw - 130px); height: auto; display: block; }
 
 .main-nav { display: flex; align-items: center; margin-left: auto; }
 .main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
@@ -127,6 +129,15 @@ a.topbar-pill:hover { color: var(--teal); }
 
 .nav-toggle {
   display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer;
+}
+
+/* Tight band where the desktop nav first appears: compress spacing so
+   logo + menu + CTA always fit without horizontal overflow. */
+@media (min-width: 1100px) and (max-width: 1299px) {
+  .site-header .container { gap: 10px; }
+  .site-logo img { width: 180px; }
+  .main-nav > ul > li > a { padding: 20px 7px; font-size: 0.8rem; }
+  .header-cta { padding: 7px 10px; font-size: 0.75rem; }
 }
 
 @media (max-width: 1099px) {

@@ -82,7 +82,7 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="product-title container">{product.h1}</h1>
 
-  <div class="container product-top">
+  <div class="container-full product-top">
     <div>
       {product.image && <ProductGallery main={product.image} gallery={product.gallery} name={product.name} />}
     </div>
@@ -143,7 +143,7 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
       <h2>Related Products</h2>
       <div class="products-grid">
         {related.map((r) => (
-          <ProductCard slug={r.slug} name={r.name} image={r.image} categoryName={r.categoryName} />
+          <ProductCard slug={r.slug} name={r.name} image={r.image} />
         ))}
       </div>
     </section>

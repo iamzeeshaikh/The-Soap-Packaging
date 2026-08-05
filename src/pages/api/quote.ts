@@ -102,8 +102,13 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
   const pass = import.meta.env.SMTP_PASS ?? process.env.SMTP_PASS;
   const port = Number(import.meta.env.SMTP_PORT ?? process.env.SMTP_PORT ?? 587);
   const secure = String(import.meta.env.SMTP_SECURE ?? process.env.SMTP_SECURE ?? 'false') === 'true';
-  const toEmail = import.meta.env.QUOTE_TO_EMAIL ?? process.env.QUOTE_TO_EMAIL ?? 'info@thesoappackaging.com';
-  const fromEmail = import.meta.env.QUOTE_FROM_EMAIL ?? process.env.QUOTE_FROM_EMAIL ?? user;
+  const toEmail =
+    import.meta.env.QUOTE_TO_EMAIL ?? process.env.QUOTE_TO_EMAIL ??
+    import.meta.env.SMTP_TO ?? process.env.SMTP_TO ?? 'info@thesoappackaging.com';
+  const fromEmail =
+    import.meta.env.QUOTE_FROM_EMAIL ?? process.env.QUOTE_FROM_EMAIL ??
+    import.meta.env.SMTP_FROM_EMAIL ?? process.env.SMTP_FROM_EMAIL ?? user;
+  const fromName = import.meta.env.SMTP_FROM_NAME ?? process.env.SMTP_FROM_NAME ?? 'The Soap Packaging';
 
   if (!host || !user || !pass) {
     console.error('quote endpoint: SMTP env vars missing');
@@ -140,7 +145,7 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
 
   try {
     await transporter.sendMail({
-      from: { name: 'The Soap Packaging', address: fromEmail ?? user },
+      from: { name: fromName, address: fromEmail ?? user },
       to: toEmail,
       replyTo: { name, address: email },
       subject: productName
