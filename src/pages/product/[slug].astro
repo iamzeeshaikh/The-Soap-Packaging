@@ -1,0 +1,170 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/Icon.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import ProductGallery from '@components/ProductGallery.astro';
+import ProductQuoteForm from '@components/ProductQuoteForm.astro';
+import ProductCard from '@components/ProductCard.astro';
+import QuoteSection from '@components/QuoteSection.astro';
+import FormScript from '@components/FormScript.astro';
+import { products, productBySlug, type Product } from '@utils/data';
+import site from '@data/site.json';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+const { product } = Astro.props as { product: Product };
+const url = `/product/${product.slug}/`;
+
+const benefits = [
+  { icon: 'award', label: 'Best & Competitive Price' },
+  { icon: 'print', label: 'High Quality Offset Printing' },
+  { icon: 'comments-dollar', label: 'No Die & Plate Charges' },
+  { icon: 'box-open', label: 'Custom Sizes & Styles' },
+  { icon: 'headset', label: 'Online 24/7 Support Team' },
+  { icon: 'truck', label: 'Free Design Support & Shipping' },
+];
+
+const whyItems = [
+  { img: '/images/uploads/2023/10/100-Urgent-Printing.svg', title: '100% Urgent Printing' },
+  { img: '/images/uploads/2023/10/Precise-modern-equipment.svg', title: 'Precise modern equipment' },
+  { img: '/images/uploads/2023/10/We-will-make-any-printed-product.svg', title: 'Make any printed Boxes & Labels' },
+  { img: '/images/uploads/2023/10/Consistent-quality-in-every-run.svg', title: 'Consistent quality in every run' },
+  { img: '/images/uploads/2023/10/We-print-on-the-best-papers-and-materials.svg', title: 'We print on the best papers and materials' },
+  { img: '/images/uploads/2023/10/We-love.-We-Know.-How.-We-Practice.svg', title: 'We love. We Know How. We Practice' },
+];
+
+const related = product.related
+  .map((slug) => productBySlug.get(slug))
+  .filter((p): p is Product => Boolean(p));
+
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: product.categoryName, url: `/product-category/${product.category}/` },
+  { name: product.name },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.metaDescription || product.shortDescription.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300),
+  image: [product.image, ...product.gallery]
+    .filter((i): i is NonNullable<typeof product.image> => Boolean(i))
+    .map((i) => new URL(i.src, site.url).href),
+  url: new URL(url, site.url).href,
+  brand: { '@type': 'Brand', name: 'The Soap Packaging' },
+  category: product.categoryName,
+};
+
+const faqSchema = product.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: product.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() },
+      })),
+    }
+  : null;
+
+const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema ? [faqSchema] : [])];
+---
+<BaseLayout
+  title={product.metaTitle || `${product.name} - The Soap Packaging`}
+  description={product.metaDescription}
+  ogImage={product.image?.src}
+  ogType="product"
+  schema={schema}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="product-title container">{product.h1}</h1>
+
+  <div class="container product-top">
+    <div>
+      {product.image && <ProductGallery main={product.image} gallery={product.gallery} name={product.name} />}
+    </div>
+    <div>
+      <div class="product-short prose" set:html={product.shortDescription} />
+      <ProductQuoteForm productName={product.name} productUrl={url} />
+    </div>
+    <aside class="product-benefits" aria-label="Why order from The Soap Packaging">
+      {benefits.map((b) => (
+        <div>
+          <div class="f-icon"><Icon name={b.icon} size="28" /></div>
+          <div class="b-label">{b.label}</div>
+        </div>
+      ))}
+    </aside>
+  </div>
+
+  <div class="container">
+    <div class="tabs-nav" role="tablist" aria-label="Product information">
+      <button role="tab" id="tab-description" aria-controls="panel-description" aria-selected="true">Description</button>
+      {product.specifications && <button role="tab" id="tab-specifications" aria-controls="panel-specifications" aria-selected="false">Specifications</button>}
+      {product.faqs.length > 0 && <button role="tab" id="tab-faqs" aria-controls="panel-faqs" aria-selected="false">FAQs</button>}
+    </div>
+    <div class="tab-panel prose" id="panel-description" role="tabpanel" aria-labelledby="tab-description">
+      <div class="table-scroll" set:html={product.description} />
+    </div>
+    {product.specifications && (
+      <div class="tab-panel prose" id="panel-specifications" role="tabpanel" aria-labelledby="tab-specifications" hidden>
+        <div class="table-scroll" set:html={product.specifications} />
+      </div>
+    )}
+    {product.faqs.length > 0 && (
+      <div class="tab-panel prose" id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
+        {product.faqs.map((f) => (
+          <section>
+            <h3>{f.q}</h3>
+            <div set:html={f.a} />
+          </section>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <section class="section container why-tsp">
+    <h2>Why Choose The Soap Packaging</h2>
+    <div class="why-tsp-grid">
+      {whyItems.map((w) => (
+        <div class="why-tsp-item">
+          <img src={w.img} alt="" width="110" height="110" loading="lazy" decoding="async" />
+          <h3>{w.title}</h3>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section container related">
+      <h2>Related Products</h2>
+      <div class="products-grid">
+        {related.map((r) => (
+          <ProductCard slug={r.slug} name={r.name} image={r.image} categoryName={r.categoryName} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <QuoteSection sourcePage={url} />
+  <FormScript />
+
+  <script>
+    document.querySelectorAll<HTMLElement>('.tabs-nav').forEach((nav) => {
+      const tabs = nav.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (panel) panel.hidden = !active;
+          });
+        });
+      });
+    });
+  </script>
+</BaseLayout>

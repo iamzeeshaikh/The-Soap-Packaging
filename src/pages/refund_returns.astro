@@ -1,0 +1,13 @@
+---
+import ContentPage from '@layouts/ContentPage.astro';
+import { pageBySlug } from '@utils/data';
+
+const page = pageBySlug.get('refund_returns')!;
+---
+<ContentPage
+  title="Refund and Returns Policy - The Soap Packaging"
+  description="The Soap Packaging refund and returns policy: when reprints or refunds apply to custom-printed boxes and how to raise a claim."
+  h1="Refund and Returns Policy"
+>
+  <Fragment set:html={page.content} />
+</ContentPage>

@@ -1,0 +1,30 @@
+---
+// Author archive preserved from WordPress: /author/admin/
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import { posts } from '@utils/data';
+import site from '@data/site.json';
+
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog', url: '/our-blog/' }, { name: 'Author: admin' }];
+---
+<BaseLayout
+  title="admin, Author at The Soap Packaging"
+  description="All articles published by The Soap Packaging team — soap box design guides, packaging materials advice and branding tips."
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="page-title">Author: admin</h1>
+  <section class="section container">
+    <div class="posts-grid">
+      {posts.map((p) => (
+        <a class="post-card" href={`/${p.slug}/`}>
+          {p.image && <img src={p.image.src} alt={p.image.alt} width="400" height="267" loading="lazy" decoding="async" />}
+          <h3>{p.title}</h3>
+          <span class="post-meta">
+            {p.categoryName} · {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

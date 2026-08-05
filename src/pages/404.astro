@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProductCard from '@components/ProductCard.astro';
+import { productsAlpha } from '@utils/data';
+
+const suggestions = productsAlpha.slice(0, 4);
+---
+<BaseLayout
+  title="Page Not Found - The Soap Packaging"
+  description="The page you were looking for does not exist on The Soap Packaging."
+  noindex={true}
+>
+  <section class="section container center">
+    <h1 class="page-title">404 — Page Not Found</h1>
+    <p>The page you were looking for doesn't exist or may have moved.</p>
+    <p><a class="btn btn-teal" href="/">Go to the homepage</a> <a class="btn btn-teal" href="/shop/" style="margin-left:8px">Browse products</a></p>
+  </section>
+  <section class="section container">
+    <h2 class="center">Popular products</h2>
+    <div class="products-grid" style="margin-top:20px">
+      {suggestions.map((p) => (
+        <ProductCard slug={p.slug} name={p.name} image={p.image} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

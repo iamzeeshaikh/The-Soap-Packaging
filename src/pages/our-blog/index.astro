@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import { posts } from '@utils/data';
+import site from '@data/site.json';
+
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog' }];
+---
+<BaseLayout
+  title="Our Blog - The Soap Packaging"
+  description="Soap packaging ideas, design guides and industry tips from The Soap Packaging team — custom soap boxes, labels, sleeves and bath bomb packaging."
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="page-title">Our Blog</h1>
+  <section class="section container">
+    <div class="posts-grid">
+      {posts.map((p, i) => (
+        <a class="post-card" href={`/${p.slug}/`}>
+          {p.image && <img src={p.image.src} alt={p.image.alt} width="400" height="267" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />}
+          <h3>{p.title}</h3>
+          <span class="post-meta">
+            {p.categoryName} · {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

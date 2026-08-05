@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import ProductCard from '@components/ProductCard.astro';
+import QuoteSection from '@components/QuoteSection.astro';
+import FormScript from '@components/FormScript.astro';
+import { productsAlpha } from '@utils/data';
+import site from '@data/site.json';
+
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shop' }];
+---
+<BaseLayout
+  title="Shop - The Soap Packaging"
+  description="Browse every custom soap box, soap label and bath bomb packaging product The Soap Packaging prints wholesale with free design support."
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="page-title">Shop</h1>
+  <section class="section container">
+    <div class="products-grid">
+      {productsAlpha.map((p, i) => (
+        <ProductCard slug={p.slug} name={p.name} image={p.image} categoryName={p.categoryName} loading={i < 4 ? 'eager' : 'lazy'} />
+      ))}
+    </div>
+  </section>
+  <QuoteSection sourcePage="/shop/" />
+  <FormScript />
+</BaseLayout>

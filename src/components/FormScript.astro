@@ -1,0 +1,37 @@
+<script>
+  // Shared submit handler for every quote/contact form (data-quote-form).
+  // Redirects to /thank-you/ only after the server confirms email delivery.
+  const MAX_FILE = 10 * 1024 * 1024;
+  document.querySelectorAll<HTMLFormElement>('form[data-quote-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form-status');
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const file = form.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+      const show = (msg: string, ok: boolean) => {
+        if (status) {
+          status.textContent = msg;
+          status.className = 'form-status ' + (ok ? 'ok' : 'err') + (status.classList.contains('full') ? ' full' : '');
+        }
+      };
+      if (file && file.size > MAX_FILE) {
+        show('The attached file is larger than 10 MB. Please attach a smaller file or share a download link in the message.', false);
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent || ''; btn.textContent = 'Sending…'; }
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          window.location.assign('/thank-you/');
+          return;
+        }
+        show(data.error || 'Sorry, your request could not be sent. Please email us at info@thesoappackaging.com or call 503-358-0443.', false);
+      } catch {
+        show('Network error — your request was not sent. Please try again or email info@thesoappackaging.com.', false);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Send'; }
+      }
+    });
+  });
+</script>

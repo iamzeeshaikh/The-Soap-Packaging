@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import menus from '@data/menus.json';
+import site from '@data/site.json';
+
+const currentPath = Astro.url.pathname;
+const isCurrent = (url: string) =>
+  url === '/' ? currentPath === '/' : currentPath.startsWith(url);
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="container">
+    <a class="topbar-pill" href={`mailto:${site.email}`}>{site.email}</a>
+    <a class="topbar-pill" href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a>
+    <div class="topbar-social">
+      <a href={site.social.facebook} aria-label="The Soap Packaging on Facebook" rel="noopener" target="_blank"><Icon name="facebook" size="14" /></a>
+      <a href={site.social.linkedin} aria-label="The Soap Packaging on LinkedIn" rel="noopener" target="_blank"><Icon name="linkedin" size="14" /></a>
+    </div>
+  </div>
+</div>
+<header class="site-header" id="site-header">
+  <div class="container">
+    <a href="/" class="site-logo" aria-label="The Soap Packaging — home">
+      <img src="/images/uploads/2023/10/Logo-The-Soap-Packaging.png" alt="The Soap Packaging" width="500" height="40" />
+    </a>
+    <nav class="main-nav" aria-label="Main menu" id="main-nav">
+      <ul>
+        {menus.main.map((item) => (
+          <li class={isCurrent(item.url) ? 'current' : ''}>
+            <a href={item.url} aria-current={currentPath === item.url ? 'page' : undefined}>
+              {item.title}
+              {'children' in item && item.children?.length ? <span class="nav-caret" aria-hidden="true">▾</span> : null}
+            </a>
+            {'children' in item && item.children?.length ? (
+              <ul class="sub-menu">
+                {item.children.map((c) => (
+                  <li><a href={c.url}>{c.title}</a></li>
+                ))}
+              </ul>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="header-cta" href="/get-quote/">Request A Quote</a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <Icon name="bars" size="22" />
+    </button>
+  </div>
+</header>
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('nav-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = header?.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>

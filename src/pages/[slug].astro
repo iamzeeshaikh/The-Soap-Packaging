@@ -1,0 +1,58 @@
+---
+// Root-level blog post URLs, preserved exactly as on WordPress (e.g. /how-to-design-ideal-custom-soap-boxes/).
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import QuoteSection from '@components/QuoteSection.astro';
+import FormScript from '@components/FormScript.astro';
+import { posts, type Post } from '@utils/data';
+import site from '@data/site.json';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const url = `/${post.slug}/`;
+const iso = post.date.replace(' ', 'T');
+const dateFmt = new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: post.categoryName, url: `/category/${post.category}/` },
+  { name: post.title },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  datePublished: iso,
+  mainEntityOfPage: new URL(url, site.url).href,
+  author: { '@type': 'Organization', name: 'The Soap Packaging' },
+  publisher: { '@id': `${site.url}/#organization` },
+  ...(post.image ? { image: new URL(post.image.src, site.url).href } : {}),
+};
+---
+<BaseLayout
+  title={post.metaTitle || `${post.title} - The Soap Packaging`}
+  description={post.metaDescription}
+  ogImage={post.image?.src}
+  ogType="article"
+  schema={[breadcrumbSchema(crumbs, site.url), articleSchema]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <header class="post-header">
+    <h1>{post.title}</h1>
+    <p class="post-meta">
+      by <a href="/author/admin/">admin</a> · <a href={`/category/${post.category}/`}>{post.categoryName}</a> · <time datetime={iso}>{dateFmt}</time>
+    </p>
+  </header>
+  <article class="container post-content prose">
+    {post.image && (
+      <img src={post.image.src} alt={post.image.alt} width="800" height="450" loading="eager" fetchpriority="high" decoding="async" />
+    )}
+    <div class="table-scroll" set:html={post.content} />
+  </article>
+  <QuoteSection sourcePage={url} />
+  <FormScript />
+</BaseLayout>

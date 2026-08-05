@@ -1,0 +1,40 @@
+---
+// Blog category archives: /category/ideas/ and /category/information/
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import { posts } from '@utils/data';
+import site from '@data/site.json';
+
+export function getStaticPaths() {
+  const cats = new Map<string, string>();
+  posts.forEach((p) => cats.set(p.category, p.categoryName));
+  return [...cats.entries()].map(([slug, name]) => ({
+    params: { slug },
+    props: { name, items: posts.filter((p) => p.category === slug) },
+  }));
+}
+
+const { name, items } = Astro.props;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog', url: '/our-blog/' }, { name }];
+---
+<BaseLayout
+  title={`${name} Archives - The Soap Packaging`}
+  description={`All soap packaging articles filed under ${name} on The Soap Packaging blog — guides, tips and inspiration for soap brands.`}
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="page-title">{name}</h1>
+  <section class="section container">
+    <div class="posts-grid">
+      {items.map((p) => (
+        <a class="post-card" href={`/${p.slug}/`}>
+          {p.image && <img src={p.image.src} alt={p.image.alt} width="400" height="267" loading="lazy" decoding="async" />}
+          <h3>{p.title}</h3>
+          <span class="post-meta">
+            {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

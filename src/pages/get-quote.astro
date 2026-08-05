@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import QuoteSection from '@components/QuoteSection.astro';
+import FormScript from '@components/FormScript.astro';
+import site from '@data/site.json';
+
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Get Quote' }];
+---
+<BaseLayout
+  title="Get Quote - The Soap Packaging"
+  description="Request a free quote for custom soap boxes, labels or bath bomb packaging — share sizes, materials and artwork and hear back fast."
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="page-title">Ready To Get Packaging?<br />Get Your Free Quote</h1>
+  <p class="center"><strong>Leave your contact details and we will contact you within an hour</strong></p>
+  <QuoteSection sourcePage="/get-quote/" showQuestionsHead={false} />
+  <FormScript />
+</BaseLayout>

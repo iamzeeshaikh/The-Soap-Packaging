@@ -1,0 +1,48 @@
+---
+interface Props {
+  productName: string;
+  productUrl: string;
+}
+const { productName, productUrl } = Astro.props;
+---
+<div class="pq-form">
+  <h2>GET CUSTOM QUOTE</h2>
+  <form method="post" action="/api/quote" enctype="multipart/form-data" data-quote-form>
+    <input type="hidden" name="form_type" value="product-quote" />
+    <input type="hidden" name="product_name" value={productName} />
+    <input type="hidden" name="source_page" value={productUrl} />
+    <p class="visually-hidden" aria-hidden="true">
+      <label>Leave this field empty <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+    </p>
+    <div class="row2">
+      <div>
+        <label class="visually-hidden" for={`pq-name-${productName}`}>Name</label>
+        <input id={`pq-name-${productName}`} type="text" name="name" placeholder="Name" required maxlength="100" />
+      </div>
+      <div>
+        <label class="visually-hidden" for={`pq-email-${productName}`}>Email</label>
+        <input id={`pq-email-${productName}`} type="email" name="email" placeholder="Email" required maxlength="150" />
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label class="visually-hidden" for={`pq-phone-${productName}`}>Phone</label>
+        <input id={`pq-phone-${productName}`} type="tel" name="phone" placeholder="Phone" required maxlength="30" />
+      </div>
+      <div>
+        <label class="visually-hidden" for={`pq-product-${productName}`}>Your Product</label>
+        <input id={`pq-product-${productName}`} type="text" name="product" placeholder="Your Product" value={productName} maxlength="150" />
+      </div>
+    </div>
+    <label class="visually-hidden" for={`pq-msg-${productName}`}>Message</label>
+    <textarea id={`pq-msg-${productName}`} name="message" placeholder="Message" rows="5" maxlength="5000"></textarea>
+    <label style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:4px;" for={`pq-file-${productName}`}>Upload artwork (JPG, PNG, PDF, AI, PSD, ZIP — max 10 MB)</label>
+    <input id={`pq-file-${productName}`} type="file" name="artwork" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.ai,.psd,.eps,.svg,.zip" />
+    <button type="submit">SEND</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="pq-badges">
+    <img src="/images/uploads/2023/10/Secure-Payment-Methods.png" alt="Accepted payment methods: American Express, Maestro, Visa, Mastercard, PayPal" width="240" height="120" loading="lazy" decoding="async" />
+    <img src="/images/uploads/2023/10/Secure-Site.png" alt="100% satisfaction guarantee and secure site badges" width="300" height="60" loading="lazy" decoding="async" />
+  </div>
+</div>

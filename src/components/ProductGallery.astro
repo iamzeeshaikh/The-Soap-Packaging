@@ -1,0 +1,58 @@
+---
+interface Img {
+  src: string;
+  alt: string;
+}
+interface Props {
+  main: Img;
+  gallery: Img[];
+  name: string;
+}
+const { main, gallery, name } = Astro.props;
+const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
+---
+<div class="gallery" data-gallery>
+  {all.length > 1 && (
+    <div class="gallery-thumbs" role="tablist" aria-label={`${name} images`}>
+      {all.map((img, i) => (
+        <button type="button" data-idx={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show image ${i + 1}: ${img.alt}`}>
+          <img src={img.src} alt="" width="76" height="76" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="gallery-main">
+    {all.map((img, i) => (
+      <img
+        src={img.src}
+        alt={img.alt}
+        width="600"
+        height="600"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={i === 0 ? 'high' : undefined}
+        style={i === 0 ? undefined : 'display:none'}
+        data-main-idx={i}
+      />
+    ))}
+  </div>
+</div>
+<div class="gallery-note">
+  These are the only samples; you can get your desired design by contacting us. We have a lot of
+  samples/Artwork/images/templates regarding your products.
+</div>
+<script>
+  document.querySelectorAll('[data-gallery]').forEach((g) => {
+    const thumbs = g.querySelectorAll<HTMLButtonElement>('.gallery-thumbs button');
+    const mains = g.querySelectorAll<HTMLImageElement>('[data-main-idx]');
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = btn.dataset.idx;
+        thumbs.forEach((b) => b.setAttribute('aria-current', b === btn ? 'true' : 'false'));
+        mains.forEach((m) => {
+          m.style.display = m.dataset.mainIdx === idx ? '' : 'none';
+        });
+      });
+    });
+  });
+</script>

@@ -1,0 +1,168 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/Icon.astro';
+import ProductCard from '@components/ProductCard.astro';
+import FAQAccordion from '@components/FAQAccordion.astro';
+import QuoteSection from '@components/QuoteSection.astro';
+import FormScript from '@components/FormScript.astro';
+import { productsAlpha, posts } from '@utils/data';
+import homepage from '@data/homepage.json';
+import site from '@data/site.json';
+
+const services = [
+  { icon: '/images/uploads/2019/12/9.png', title: 'Best & Competitive Price' },
+  { icon: '/images/uploads/2019/12/10.png', title: 'Free Shipping' },
+  { icon: '/images/uploads/2019/12/11.png', title: 'Custom Sizes & Styles' },
+  { icon: '/images/uploads/2019/12/12.png', title: 'No Die & Plate Charges' },
+  { icon: '/images/uploads/2019/12/13.png', title: 'High-Quality Offset Printing' },
+  { icon: '/images/uploads/2019/12/14.png', title: 'Free Design Support' },
+];
+
+const topCategories = [
+  { slug: 'soap-boxes-by-industry', name: 'Soap Boxes By Industry', img: '/images/uploads/2023/10/custom-luxury-soap-boxes.png.png' },
+  { slug: 'custom-soap-labels-sticker', name: 'Custom Soap Labels Sticker', img: '/images/uploads/2023/11/handmade-soap-labels.png' },
+  { slug: 'custom-bath-bomb-boxes', name: 'Custom Bath Bomb Boxes', img: '/images/uploads/2023/11/bath-bomb-subscription-packaging-boxes.png' },
+];
+
+const latestPosts = posts.slice(0, 3);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homepage.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() },
+  })),
+};
+---
+<BaseLayout
+  title="Custom Soap Boxes | Wholesale Prices | The Soap Packaging"
+  description="TSP is the leading supplier of custom soap boxes packaging at wholesale price. Quality printing. Free design & Shipping. Get a free quote."
+  schema={[faqSchema]}
+>
+  <section class="hero" style="background-image:url('/images/uploads/2023/11/soap-boxes-banner.webp')">
+    <p class="hero-sub">At The Soap Packaging</p>
+    <h1>We Provide Custom Soap Boxes &amp; Packaging Solution</h1>
+    <a class="btn btn-teal" href="/get-quote/"><Icon name="phone" size="14" /> Get Instant Quote</a>
+  </section>
+
+  <div class="feature-strip container">
+    <div class="feature-box grey">
+      <div class="f-icon"><Icon name="globe" size="34" /></div>
+      <h2>We work throughout the USA &amp; Europe</h2>
+      <p>More than 1500 customers from USA, as well as from Europe.</p>
+    </div>
+    <div class="feature-box teal">
+      <div class="f-icon"><Icon name="eye" size="34" /></div>
+      <h2>We follow the Quality</h2>
+      <p>At each stage of production, products undergo strict quality control and compliance with the task.</p>
+    </div>
+  </div>
+
+  <section class="section container">
+    <h2 class="mt-0">Our Services</h2>
+    <p>Leading supplier of customized soap labels and packaging at wholesale prices.</p>
+    <div class="services-grid">
+      {services.map((s) => (
+        <div class="service-item">
+          <img src={s.icon} alt="" width="90" height="90" loading="lazy" decoding="async" />
+          <h3>{s.title}</h3>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="center mt-0" style="color:var(--accent)">Top Categories To Choose</h2>
+    <div class="cats-grid" style="margin-top:26px">
+      {topCategories.map((c) => (
+        <a class="cat-card" href={`/product-category/${c.slug}/`}>
+          <img src={c.img} alt={`${c.name} — sample products`} width="300" height="300" loading="lazy" decoding="async" />
+          <span class="cat-name">{c.name}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title-lined mt-0"><span>Most Selling Products</span></h2>
+    <div class="products-grid">
+      {productsAlpha.map((p) => (
+        <ProductCard slug={p.slug} name={p.name} image={p.image} />
+      ))}
+    </div>
+    <p class="center" style="margin-top:26px"><a class="btn btn-teal" href="/shop/">View All Products</a></p>
+  </section>
+
+  <section class="section container prose" set:html={homepage.seoBlock1} />
+
+  <section class="section container">
+    <div class="why-box">
+      <div class="why-grid">
+        <div>
+          <h2 class="mt-0">Why Choose Us</h2>
+          <p>We provide eco-friendly solutions to our customers. Best customization options &amp; printing and design Expertise.</p>
+          <div class="why-item">
+            <div class="f-icon"><Icon name="comments-dollar" size="30" /></div>
+            <h3>Flexible Pricing</h3>
+            <p>While quality is important, cost-effectiveness is also a key consideration. A good provider offers competitive &amp; flexible pricing without compromising on the quality of materials or printing.</p>
+          </div>
+          <div class="why-item">
+            <div class="f-icon"><Icon name="headset" size="30" /></div>
+            <h3>Professional Staffs</h3>
+            <p>Exceptional customer service, including responsive communication, assistance with design, and problem-solving, can make the process smoother and more enjoyable.</p>
+          </div>
+        </div>
+        <div>
+          <img src="/images/uploads/2023/10/white-soap-boxes-with-window.png" alt="White soap boxes with die-cut window" width="500" height="500" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container prose" set:html={homepage.seoBlock2} />
+
+  <section class="section container">
+    <h2 class="center mt-0" style="color:var(--accent)">FAQ</h2>
+    <FAQAccordion faqs={homepage.faqs} />
+  </section>
+
+  <section class="consult container" style="background-image:url('/images/uploads/2023/11/Not-sure-what-design-is-needed-for-packaging-your-product-1.webp')">
+    <div class="consult-inner">
+      <h2>Not Sure What Design Is Needed For<br />Packaging Your Product?</h2>
+      <p>We will conduct a short survey about your product in order to offer the ideal package design</p>
+      <form class="consult-form" method="post" action="/api/quote" data-quote-form>
+        <input type="hidden" name="form_type" value="consultation" />
+        <input type="hidden" name="source_page" value="/" />
+        <p class="visually-hidden" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <input type="hidden" name="name" value="Consultation request" />
+        <label class="visually-hidden" for="c-email">Your Email</label>
+        <input id="c-email" type="email" name="email" placeholder="You Email" required maxlength="150" />
+        <label class="visually-hidden" for="c-message">Your Message</label>
+        <input id="c-message" type="text" name="message" placeholder="Your Message" maxlength="500" />
+        <button type="submit" class="btn btn-green">To Get A Consultation</button>
+        <p class="form-status" role="status" aria-live="polite" style="flex-basis:100%"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="center mt-0">Read Our Blogs</h2>
+    <div class="posts-grid" style="margin-top:26px">
+      {latestPosts.map((p) => (
+        <a class="post-card" href={`/${p.slug}/`}>
+          {p.image && <img src={p.image.src} alt={p.image.alt} width="400" height="267" loading="lazy" decoding="async" />}
+          <h3>{p.title}</h3>
+          <span class="post-meta">by admin | {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+        </a>
+      ))}
+    </div>
+    <p class="center" style="margin-top:28px"><a class="btn btn-teal" href="/our-blog/">View All Posts</a></p>
+  </section>
+
+  <QuoteSection sourcePage="/" />
+  <FormScript />
+</BaseLayout>

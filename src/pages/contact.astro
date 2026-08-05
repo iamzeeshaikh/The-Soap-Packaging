@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import QuoteSection from '@components/QuoteSection.astro';
+import FormScript from '@components/FormScript.astro';
+import site from '@data/site.json';
+
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Contact' }];
+---
+<BaseLayout
+  title="Contact - The Soap Packaging"
+  description="Contact The Soap Packaging in San Jose, CA for custom soap boxes and labels — call 503-358-0443 or send a quote request online."
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="page-title">Contact Us</h1>
+  <section class="container" style="max-width:900px">
+    <div class="why-grid" style="align-items:start">
+      <div>
+        <img src="/images/uploads/2019/12/17.jpg" alt="The Soap Packaging customer support team" width="500" height="500" loading="eager" decoding="async" />
+      </div>
+      <div class="footer-contact">
+        <h2 class="mt-0">Get in touch</h2>
+        <p>Address: {site.address}</p>
+        <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>Phone: <a href={`tel:+1${site.phone.replace(/-/g, '')}`}><strong>{site.phone}</strong></a></p>
+        <p>Prefer WhatsApp? <a href={`https://wa.me/1${site.phone.replace(/-/g, '')}`} rel="noopener" target="_blank">Message us directly</a>.</p>
+      </div>
+    </div>
+  </section>
+  <QuoteSection sourcePage="/contact/" />
+  <FormScript />
+</BaseLayout>

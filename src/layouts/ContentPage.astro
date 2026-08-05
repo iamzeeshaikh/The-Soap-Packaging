@@ -1,0 +1,24 @@
+---
+// Generic layout for static WordPress pages (policies, about, etc.)
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import site from '@data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  noindex?: boolean;
+}
+const { title, description, h1, noindex = false } = Astro.props;
+const crumbs = [{ name: 'Home', url: '/' }, { name: h1 }];
+---
+<BaseLayout title={title} description={description} noindex={noindex} schema={[breadcrumbSchema(crumbs, site.url)]}>
+  <Breadcrumbs crumbs={crumbs} />
+  <h1 class="page-title">{h1}</h1>
+  <article class="container prose" style="max-width:900px">
+    <div class="table-scroll">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

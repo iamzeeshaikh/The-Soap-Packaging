@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  faqs: { q: string; a: string }[];
+  openFirst?: boolean;
+}
+const { faqs, openFirst = false } = Astro.props;
+---
+<div class="faq-list">
+  {faqs.map((f, i) => (
+    <details class="faq-item" open={openFirst && i === 0}>
+      <summary>
+        <span>{f.q}</span>
+        <span class="faq-caret"><Icon name="chevron-down" size="14" /></span>
+      </summary>
+      <div class="faq-body prose" set:html={f.a} />
+    </details>
+  ))}
+</div>

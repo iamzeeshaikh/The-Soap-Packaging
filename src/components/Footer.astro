@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import menus from '@data/menus.json';
+import site from '@data/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div>
+      <h2 class="footer-title">Company</h2>
+      <ul class="footer-menu">
+        {menus.footer.map((item) => (
+          <li><a href={item.url}>{item.title}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h2 class="footer-title mt-0" style="text-transform:none;font-size:0.95rem;">Contact Us</h2>
+      <p>Address: {site.address}</p>
+      <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>Phone: <a href={`tel:+1${site.phone.replace(/-/g, '')}`}><strong>{site.phone}</strong></a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div style="display:flex;gap:18px;">
+        <a href={site.social.facebook} rel="noopener" target="_blank"><Icon name="facebook" size="13" /> FACEBOOK</a>
+        <a href={site.social.linkedin} rel="noopener" target="_blank"><Icon name="linkedin" size="13" /> LINKEDIN</a>
+      </div>
+      <div class="footer-copy">@{year} - All Right Reserved. Designed and Developed by The Soap Packaging</div>
+    </div>
+  </div>
+</footer>

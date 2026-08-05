@@ -1,0 +1,85 @@
+---
+/**
+ * Full quote form section ("Ready To Get Packaging? Get Your Free Quote") —
+ * shown on the homepage, get-quote page, product and category pages,
+ * reproducing the WPForms fields from the live site.
+ */
+interface Props {
+  sourcePage: string;
+  showQuestionsHead?: boolean;
+}
+const { sourcePage, showQuestionsHead = true } = Astro.props;
+
+const materials = ['Corrugated Stock', 'Cardboard Stock', 'Kraft Stock', 'Rigid Stock', 'Paper (for labels/wrappers)', 'Not sure — need advice'];
+const printing = ['Outside only', 'Inside only', 'Both inside & outside', 'No printing'];
+const thickness = ['14 pt (250 GSM)', '16 pt (300 GSM)', '18 pt (350 GSM)', '24 pt (400 GSM)', 'Not sure'];
+const coating = ['Glossy lamination', 'Matte lamination', 'Soft touch lamination', 'Spot UV', 'No coating'];
+const finishes = ['Debossing', 'Embossing', 'Gold foiling', 'Silver foiling', 'Window die-cut', 'None'];
+const quantities = ['1-50 Units', '51-100 Units', '100-250 Units', '250-500 Units', '500-1000 Units', '1000+ Units'];
+const timeframes = ['Less than 1 Month', '1-3 Months', '3-6 Months', 'Just researching'];
+const units = ['Inch', 'cm', 'mm'];
+---
+<section class="quote-section" id="get-quote">
+  <div class="container">
+    {showQuestionsHead && (
+      <div class="quote-head">
+        <h2>Do you have any questions?</h2>
+        <p>Leave your contact details and we will contact you within an hour</p>
+      </div>
+    )}
+    <div class="quote-grid">
+      <div class="quote-left">
+        <h2>Ready To Get Packaging?<br />Get Your Free Quote</h2>
+        <img src="/images/uploads/2023/10/luxury-soap-packaging.png" alt="Stack of custom printed soap boxes by The Soap Packaging" width="320" height="320" loading="lazy" decoding="async" />
+      </div>
+      <form class="form-grid" method="post" action="/api/quote" enctype="multipart/form-data" data-quote-form>
+        <input type="hidden" name="form_type" value="full-quote" />
+        <input type="hidden" name="source_page" value={sourcePage} />
+        <p class="visually-hidden" aria-hidden="true">
+          <label>Leave this field empty <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <div class="field"><label class="visually-hidden" for="q-name">Name</label><input id="q-name" name="name" type="text" placeholder="Name" required maxlength="100" /></div>
+        <div class="field"><label class="visually-hidden" for="q-email">Email</label><input id="q-email" name="email" type="email" placeholder="Email" required maxlength="150" /></div>
+        <div class="field"><label class="visually-hidden" for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" placeholder="Phone" required maxlength="30" /></div>
+
+        <div class="field"><label for="q-material">Material</label>
+          <select id="q-material" name="material">{materials.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="q-printing">Printing</label>
+          <select id="q-printing" name="printing">{printing.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="q-thickness">Card Thickness</label>
+          <select id="q-thickness" name="thickness">{thickness.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="q-coating">Coating / Lamination</label>
+          <select id="q-coating" name="coating">{coating.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="q-finishes">Extra Finishes</label>
+          <select id="q-finishes" name="finishes">{finishes.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="q-length">Length</label><input id="q-length" name="length" type="text" inputmode="decimal" placeholder="Length" maxlength="12" /></div>
+        <div class="field"><label for="q-width">Width</label><input id="q-width" name="width" type="text" inputmode="decimal" placeholder="Width" maxlength="12" /></div>
+        <div class="field"><label for="q-depth">Depth</label><input id="q-depth" name="depth" type="text" inputmode="decimal" placeholder="Depth" maxlength="12" /></div>
+        <div class="field"><label for="q-unit">Unit</label>
+          <select id="q-unit" name="unit">{units.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="q-quantity">Quantity range</label>
+          <select id="q-quantity" name="quantity">{quantities.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field"><label for="q-timeframe">Time frame</label>
+          <select id="q-timeframe" name="timeframe">{timeframes.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field full"><label for="q-file">Upload your Artwork or Reference Image (JPG, PNG, PDF, AI, PSD, ZIP — max 10 MB)</label>
+          <input id="q-file" name="artwork" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.ai,.psd,.eps,.svg,.zip" />
+        </div>
+        <div class="field full"><label for="q-message">Please describe your project.</label>
+          <textarea id="q-message" name="message" maxlength="5000" placeholder="Your products & objectives? Detailed packaging specifications? A link to download your files or reference images? Or anything that would help us understand your project better."></textarea>
+        </div>
+        <div class="full center">
+          <button type="submit" class="btn btn-green">Proceed</button>
+        </div>
+        <p class="form-status full" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import ProductCard from '@components/ProductCard.astro';
+import QuoteSection from '@components/QuoteSection.astro';
+import FormScript from '@components/FormScript.astro';
+import { categories, productBySlug, type Product } from '@utils/data';
+import site from '@data/site.json';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
+}
+
+const { category } = Astro.props;
+const url = `/product-category/${category.slug}/`;
+const items = category.products
+  .map((s) => productBySlug.get(s))
+  .filter((p): p is Product => Boolean(p))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const benefits = [
+  {
+    img: '/images/uploads/2023/11/PRINTING-WITHOUT-INTERMEDIARIES.svg',
+    title: 'Quality Printing',
+    text: 'We print ourselves, so it turns out efficiently and with high quality.',
+  },
+  {
+    img: '/images/uploads/2023/11/FREE-PICKUP.svg',
+    title: 'Free Delivery',
+    text: 'Issuance of orders for free. In the shortest possible time.',
+  },
+  {
+    img: '/images/uploads/2023/11/POLYGRAPHIC-DESIGN.svg',
+    title: 'Free Design',
+    text: 'We will prepare design layouts for approval before printing.',
+  },
+  {
+    img: '/images/uploads/2023/11/WE-HAVE-BEEN-WORKING-SINCE-2012.svg',
+    title: 'Working Since 2015',
+    text: 'Printing services of any complexity, we have experience in everything.',
+  },
+];
+
+const crumbs = [{ name: 'Home', url: '/' }, { name: category.name }];
+---
+<BaseLayout
+  title={category.metaTitle || `${category.name} - The Soap Packaging`}
+  description={category.metaDescription}
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <div class="cat-hero">
+    <h1>{category.h1}</h1>
+    <p class="cat-sub">WE MAKE A PACKAGING FROM Minimal PCS. CUSTOMIZED AND DESIGNED FOR YOUR PRODUCTS.</p>
+  </div>
+
+  <section class="section container">
+    <div class="products-grid">
+      {items.map((p, i) => (
+        <ProductCard slug={p.slug} name={p.name} image={p.image} loading={i < 4 ? 'eager' : 'lazy'} />
+      ))}
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="cat-benefits">
+      {benefits.map((b) => (
+        <div>
+          <img src={b.img} alt="" width="84" height="84" loading="lazy" decoding="async" />
+          <h3>{b.title}</h3>
+          <p>{b.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <QuoteSection sourcePage={url} />
+  <FormScript />
+</BaseLayout>

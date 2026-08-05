@@ -1,0 +1,15 @@
+---
+import ContentPage from '@layouts/ContentPage.astro';
+import { pageBySlug } from '@utils/data';
+
+const page = pageBySlug.get('thank-you')!;
+---
+<ContentPage
+  title="Thank You - The Soap Packaging"
+  description="Thanks — your request reached The Soap Packaging. Our team will get back to you within 10 hours with your quote details."
+  h1="Thank You"
+  noindex={true}
+>
+  <Fragment set:html={page.content} />
+  <p><a href="/">← Back to the homepage</a></p>
+</ContentPage>

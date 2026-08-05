@@ -1,0 +1,124 @@
+{
+ "main": [
+  {
+   "title": "Home",
+   "url": "/"
+  },
+  {
+   "title": "Soap Boxes By Industry",
+   "url": "/product-category/soap-boxes-by-industry/",
+   "children": [
+    {
+     "title": "Soap Boxes With Window",
+     "url": "/product/soap-boxes-with-window/"
+    },
+    {
+     "title": "Handmade Soap Boxes",
+     "url": "/product/handmade-soap-boxes/"
+    },
+    {
+     "title": "Soap Bar Boxes",
+     "url": "/product/soap-bar-boxes/"
+    },
+    {
+     "title": "Luxury Soap Packaging",
+     "url": "/product/luxury-soap-packaging/"
+    },
+    {
+     "title": "Custom Soap Wrappers",
+     "url": "/product/custom-soap-wrappers/"
+    },
+    {
+     "title": "Custom Kraft Soap Boxes",
+     "url": "/product/custom-kraft-soap-boxes/"
+    },
+    {
+     "title": "Soap Gift Boxes",
+     "url": "/product/soap-gift-boxes/"
+    },
+    {
+     "title": "Eco Friendly Soap Packaging",
+     "url": "/product/eco-friendly-soap-packaging/"
+    },
+    {
+     "title": "White Soap Boxes",
+     "url": "/product/white-soap-boxes/"
+    },
+    {
+     "title": "Soap Sleeve Packaging",
+     "url": "/product/soap-sleeve-packaging/"
+    }
+   ]
+  },
+  {
+   "title": "Custom Bath Bomb Boxes",
+   "url": "/product-category/custom-bath-bomb-boxes/",
+   "children": [
+    {
+     "title": "Single Bath Bomb Packaging",
+     "url": "/product/single-bath-bomb-packaging/"
+    },
+    {
+     "title": "Bath Bomb Subscription Boxes",
+     "url": "/product/bath-bomb-subscription-boxes/"
+    },
+    {
+     "title": "Bath Bomb Gift Boxes",
+     "url": "/product/bath-bomb-gift-boxes/"
+    }
+   ]
+  },
+  {
+   "title": "Custom Soap Labels Sticker",
+   "url": "/product-category/custom-soap-labels-sticker/",
+   "children": [
+    {
+     "title": "Hand Soap Sticker",
+     "url": "/product/hand-soap-sticker/"
+    },
+    {
+     "title": "Homemade Soap Labels",
+     "url": "/product/homemade-soap-labels/"
+    },
+    {
+     "title": "Private Soap Labels",
+     "url": "/product/private-soap-labels/"
+    },
+    {
+     "title": "Soap bar Labels",
+     "url": "/product/soap-bar-labels/"
+    },
+    {
+     "title": "White Soap Labels",
+     "url": "/product/white-soap-labels/"
+    }
+   ]
+  },
+  {
+   "title": "Our Blog",
+   "url": "/our-blog/"
+  }
+ ],
+ "footer": [
+  {
+   "title": "About Us",
+   "url": "/about-us/"
+  },
+  {
+   "title": "Contact",
+   "url": "/contact/"
+  },
+  {
+   "title": "Terms & Conditions",
+   "url": "/terms-conditions/"
+  },
+  {
+   "title": "Refund and Returns Policy",
+   "url": "/refund_returns/"
+  },
+  {
+   "title": "Privacy Policy",
+   "url": "/privacy-policy/"
+  }
+ ]
+}

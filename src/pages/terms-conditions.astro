@@ -1,0 +1,13 @@
+---
+import ContentPage from '@layouts/ContentPage.astro';
+import { pageBySlug } from '@utils/data';
+
+const page = pageBySlug.get('terms-conditions')!;
+---
+<ContentPage
+  title="Terms & Conditions - The Soap Packaging"
+  description="The terms that apply to orders from The Soap Packaging: quotes, artwork approval, production, shipping and payment conditions."
+  h1="Terms & Conditions"
+>
+  <Fragment set:html={page.content} />
+</ContentPage>
