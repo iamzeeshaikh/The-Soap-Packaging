@@ -167,7 +167,7 @@ if (sitemap) {
 
 // ---- 5. no source exports in output
 for await (const f of walk(OUT)) {
-  if (/\.(sql|csv|xml)$/i.test(f) && !f.endsWith('sitemap.xml')) errors.push(`export file in dist: ${f}`);
+  if (/\.(sql|csv|xml)$/i.test(f) && !f.endsWith('sitemap.xml') && !f.endsWith('google-merchant-feed.xml')) errors.push(`export file in dist: ${f}`);
   if (/elementor-.*\.json$/i.test(f)) errors.push(`elementor export in dist: ${f}`);
 }
 

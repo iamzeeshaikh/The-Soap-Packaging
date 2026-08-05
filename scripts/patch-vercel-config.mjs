@@ -23,10 +23,19 @@ const imageCacheRoute = {
   headers: { 'cache-control': 'public, max-age=31536000, immutable' },
   continue: true,
 };
+// Legacy WordPress media URLs (Google Merchant Center feed images, old backlinks)
+// permanently redirect to the migrated copies.
+const wpUploadsRedirect = {
+  src: '^/wp-content/uploads/(.*)$',
+  headers: { Location: '/images/uploads/$1' },
+  status: 301,
+};
 
 // Remove any previous injection, then prepend ours.
-cfg.routes = cfg.routes.filter((r) => !(r.headers && r.headers['X-Content-Type-Options']) && !(r.src === '^/images/.*$'));
-cfg.routes.unshift(securityRoute, imageCacheRoute);
+cfg.routes = cfg.routes.filter(
+  (r) => !(r.headers && r.headers['X-Content-Type-Options']) && r.src !== '^/images/.*$' && r.src !== '^/wp-content/uploads/(.*)$'
+);
+cfg.routes.unshift(securityRoute, imageCacheRoute, wpUploadsRedirect);
 
 await fs.writeFile(cfgPath, JSON.stringify(cfg, null, 1));
 console.log('patched .vercel/output/config.json with security + image cache headers');
