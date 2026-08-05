@@ -6,11 +6,20 @@ import { posts } from '@utils/data';
 import site from '@data/site.json';
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog', url: '/our-blog/' }, { name: 'Author: admin' }];
+
+// The live WP author archive emitted a Person node
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'admin',
+  url: `${site.url}/author/admin/`,
+  worksFor: { '@id': `${site.url}/#organization` },
+};
 ---
 <BaseLayout
   title="admin, Author at The Soap Packaging"
   description="All articles published by The Soap Packaging team — soap box design guides, packaging materials advice and branding tips."
-  schema={[breadcrumbSchema(crumbs, site.url)]}
+  schema={[breadcrumbSchema(crumbs, site.url), personSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="page-title">Author: admin</h1>

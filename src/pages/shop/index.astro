@@ -8,11 +8,23 @@ import { productsAlpha } from '@utils/data';
 import site from '@data/site.json';
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shop' }];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Shop',
+  itemListElement: productsAlpha.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.name,
+    url: new URL(`/product/${p.slug}/`, site.url).href,
+  })),
+};
 ---
 <BaseLayout
   title="Shop - The Soap Packaging"
   description="Browse every custom soap box, soap label and bath bomb packaging product The Soap Packaging prints wholesale with free design support."
-  schema={[breadcrumbSchema(crumbs, site.url)]}
+  schema={[breadcrumbSchema(crumbs, site.url), itemListSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="page-title">Shop</h1>

@@ -6,11 +6,18 @@ import FormScript from '@components/FormScript.astro';
 import site from '@data/site.json';
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Contact' }];
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Us',
+  url: `${site.url}/contact/`,
+  isPartOf: { '@id': `${site.url}/#website` },
+};
 ---
 <BaseLayout
   title="Contact - The Soap Packaging"
   description="Contact The Soap Packaging in San Jose, CA for custom soap boxes and labels — call 503-358-0443 or send a quote request online."
-  schema={[breadcrumbSchema(crumbs, site.url)]}
+  schema={[breadcrumbSchema(crumbs, site.url), webPageSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="page-title">Contact Us</h1>

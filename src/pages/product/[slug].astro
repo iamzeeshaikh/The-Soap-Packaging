@@ -48,6 +48,8 @@ const crumbs = [
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
+  '@id': new URL(url, site.url).href + '#Product',
+  mainEntityOfPage: new URL(url, site.url).href,
   name: product.name,
   description: product.metaDescription || product.shortDescription.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300),
   image: [product.image, ...product.gallery]

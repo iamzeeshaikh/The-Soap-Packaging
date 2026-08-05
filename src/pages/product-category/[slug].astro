@@ -42,11 +42,24 @@ const benefits = [
 ];
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: category.name }];
+
+// ItemList of the category's products — the live SASWP/WP output had ItemList on product-category pages
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: category.name,
+  itemListElement: items.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.name,
+    url: new URL(`/product/${p.slug}/`, site.url).href,
+  })),
+};
 ---
 <BaseLayout
   title={category.metaTitle || `${category.name} - The Soap Packaging`}
   description={category.metaDescription}
-  schema={[breadcrumbSchema(crumbs, site.url)]}
+  schema={[breadcrumbSchema(crumbs, site.url), itemListSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <div class="cat-hero">

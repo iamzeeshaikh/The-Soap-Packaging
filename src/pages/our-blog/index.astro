@@ -5,11 +5,18 @@ import { posts } from '@utils/data';
 import site from '@data/site.json';
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog' }];
+const blogPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Our Blog',
+  url: `${site.url}/our-blog/`,
+  isPartOf: { '@id': `${site.url}/#website` },
+};
 ---
 <BaseLayout
   title="Our Blog - The Soap Packaging"
   description="Soap packaging ideas, design guides and industry tips from The Soap Packaging team — custom soap boxes, labels, sleeves and bath bomb packaging."
-  schema={[breadcrumbSchema(crumbs, site.url)]}
+  schema={[breadcrumbSchema(crumbs, site.url), blogPageSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="page-title">Our Blog</h1>

@@ -12,8 +12,17 @@ interface Props {
 }
 const { title, description, h1, noindex = false } = Astro.props;
 const crumbs = [{ name: 'Home', url: '/' }, { name: h1 }];
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: h1,
+  description,
+  url: new URL(Astro.url.pathname, site.url).href,
+  isPartOf: { '@id': `${site.url}/#website` },
+};
 ---
-<BaseLayout title={title} description={description} noindex={noindex} schema={[breadcrumbSchema(crumbs, site.url)]}>
+<BaseLayout title={title} description={description} noindex={noindex} schema={[breadcrumbSchema(crumbs, site.url), webPageSchema]}>
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="page-title">{h1}</h1>
   <article class="container prose" style="max-width:900px">
