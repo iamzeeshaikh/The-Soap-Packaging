@@ -36,6 +36,8 @@ body {
   color: var(--text);
   background: #fff;
   overflow-wrap: break-word;
+  /* safety net: layout is overflow-tested 320-2000px, but never show a horizontal scrollbar */
+  overflow-x: clip;
 }
 
 img { max-width: 100%; height: auto; }
