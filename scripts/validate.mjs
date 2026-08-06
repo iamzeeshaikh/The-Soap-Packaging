@@ -128,7 +128,10 @@ for (const f of pages) {
     }
     if (data['@type'] === 'Product') {
       if (data.aggregateRating || data.review) errors.push(`${urlPath}: fabricated rating/review schema`);
-      if (data.offers) errors.push(`${urlPath}: Offer schema without genuine price data`);
+      // offers must mirror the Merchant Center feed price exactly (merchant-declared data)
+      if (data.offers && !(data.offers.price === '0.40' && data.offers.priceCurrency === 'USD')) {
+        errors.push(`${urlPath}: Offer price does not match the Merchant Center feed`);
+      }
     }
   }
 

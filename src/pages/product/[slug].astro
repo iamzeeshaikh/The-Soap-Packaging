@@ -9,6 +9,7 @@ import QuoteSection from '@components/QuoteSection.astro';
 import FormScript from '@components/FormScript.astro';
 import { products, productBySlug, type Product } from '@utils/data';
 import site from '@data/site.json';
+import gmcItems from '@data/gmc-items.json';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
@@ -45,11 +46,27 @@ const crumbs = [
   { name: product.name },
 ];
 
+// Offer data comes from the merchant's own Google Merchant Center feed
+// (src/data/gmc-items.json) so schema and feed always state the same price.
+const gmc = gmcItems.find((i) => i.link === new URL(url, site.url).href);
+const offers = gmc
+  ? {
+      '@type': 'Offer',
+      url: new URL(url, site.url).href,
+      price: gmc.price.replace(/[^0-9.]/g, ''),
+      priceCurrency: gmc.price.replace(/[^A-Z]/g, '') || 'USD',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      priceValidUntil: '2027-12-31',
+    }
+  : null;
+
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   '@id': new URL(url, site.url).href + '#Product',
   mainEntityOfPage: new URL(url, site.url).href,
+  ...(offers ? { offers } : {}),
   name: product.name,
   description: product.metaDescription || product.shortDescription.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300),
   image: [product.image, ...product.gallery]
