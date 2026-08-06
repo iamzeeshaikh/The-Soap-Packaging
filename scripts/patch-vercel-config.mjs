@@ -30,12 +30,23 @@ const wpUploadsRedirect = {
   headers: { Location: '/images/uploads/$1' },
   status: 301,
 };
+// www → apex (canonical host)
+const wwwRedirect = {
+  src: '^/(.*)$',
+  has: [{ type: 'host', value: 'www.thesoappackaging.com' }],
+  headers: { Location: 'https://thesoappackaging.com/$1' },
+  status: 308,
+};
 
 // Remove any previous injection, then prepend ours.
 cfg.routes = cfg.routes.filter(
-  (r) => !(r.headers && r.headers['X-Content-Type-Options']) && r.src !== '^/images/.*$' && r.src !== '^/wp-content/uploads/(.*)$'
+  (r) =>
+    !(r.headers && r.headers['X-Content-Type-Options']) &&
+    r.src !== '^/images/.*$' &&
+    r.src !== '^/wp-content/uploads/(.*)$' &&
+    !(r.has && r.has[0]?.value === 'www.thesoappackaging.com')
 );
-cfg.routes.unshift(securityRoute, imageCacheRoute, wpUploadsRedirect);
+cfg.routes.unshift(wwwRedirect, securityRoute, imageCacheRoute, wpUploadsRedirect);
 
 await fs.writeFile(cfgPath, JSON.stringify(cfg, null, 1));
 console.log('patched .vercel/output/config.json with security + image cache headers');
