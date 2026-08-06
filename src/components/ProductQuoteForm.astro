@@ -40,6 +40,11 @@ const { productName, productUrl } = Astro.props;
     <input id={`pq-file-${productName}`} type="file" name="artwork" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.ai,.psd,.eps,.svg,.zip" />
     <button type="submit">SEND</button>
     <p class="form-status" role="status" aria-live="polite"></p>
+    <ul class="form-chips">
+      <li>✓ Free Design Support</li>
+      <li>✓ Free Shipping in the USA</li>
+      <li>✓ No Die &amp; Plate Charges</li>
+    </ul>
   </form>
   <div class="pq-badges">
     <img src="/images/uploads/2023/10/Secure-Payment-Methods.png" alt="Accepted payment methods: American Express, Maestro, Visa, Mastercard, PayPal" width="240" height="120" loading="lazy" decoding="async" />

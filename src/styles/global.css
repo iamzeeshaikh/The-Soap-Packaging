@@ -277,12 +277,28 @@ a.topbar-pill:hover { color: var(--teal); }
 
 .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; color: #444; }
 .field input, .field select, .field textarea {
-  width: 100%; padding: 9px 14px; border: 1px solid #cfcfcf; border-radius: 18px;
+  width: 100%; padding: 10px 16px; border: 1.5px solid #d8d8d8; border-radius: 20px;
   font-family: var(--font-body); font-size: 0.9rem; color: #333; background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-.field textarea { border-radius: 12px; min-height: 110px; resize: vertical; }
-.field input[type="file"] { border-radius: 4px; padding: 7px; background: #fff; max-width: 100%; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--teal); outline: none; }
+.field textarea { border-radius: 14px; min-height: 110px; resize: vertical; }
+.field input[type="file"] { border-radius: 8px; padding: 8px; background: #fff; max-width: 100%; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px rgb(0 172 193 / 0.15);
+}
+.field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='11' fill='%23555'%3E%3Cpath d='M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 34px; }
+
+/* the big quote form as a raised card on the grey section */
+.quote-grid form.form-grid {
+  background: #fff; border: 1px solid var(--border); border-radius: 14px;
+  padding: 26px 24px; box-shadow: 0 10px 34px rgb(0 0 0 / 0.1);
+}
+.quote-grid form.form-grid button.btn-green {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  padding: 13px 44px; letter-spacing: 2px; box-shadow: 0 4px 14px rgb(97 206 112 / 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.quote-grid form.form-grid button.btn-green:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgb(97 206 112 / 0.55); }
 
 .form-status { display: none; margin-top: 12px; padding: 10px 16px; border-radius: 4px; font-size: 0.9rem; }
 .form-status.ok { display: block; background: #e8f7ec; color: #1e7c34; border: 1px solid #b8e4c3; }
@@ -298,16 +314,37 @@ a.topbar-pill:hover { color: var(--teal); }
 .quote-left img { max-width: min(320px, 100%); height: auto; margin: 20px auto 0; display: block; }
 @media (max-width: 860px) { .quote-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* product quote form panel */
-.pq-form h2 { color: var(--teal); text-align: center; font-size: 1.5rem; margin: 0 0 14px; letter-spacing: 1px; }
+/* product quote form panel — card style */
+.pq-form {
+  background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--teal);
+  border-radius: 12px; padding: 22px 20px 18px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.09);
+}
+.pq-form h2 { color: var(--teal); text-align: center; font-size: 1.45rem; margin: 0 0 16px; letter-spacing: 1px; }
 .pq-form input, .pq-form textarea {
-  width: 100%; padding: 10px 12px; border: 1px solid #bbb; border-radius: 0;
-  font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 10px;
+  width: 100%; padding: 11px 14px; border: 1.5px solid #dcdcdc; border-radius: 8px;
+  background: #fafafa; font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 10px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.pq-form input:focus, .pq-form textarea:focus {
+  outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgb(0 172 193 / 0.15);
 }
 .pq-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 480px) { .pq-form .row2 { grid-template-columns: 1fr; } }
-.pq-form button { width: 100%; background: var(--green); color: #fff; border: 0; padding: 12px; font-weight: 700; font-family: var(--font-heading); letter-spacing: 1px; cursor: pointer; }
-.pq-form button:hover { background: var(--green-dark); }
+.pq-form button {
+  width: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: #fff; border: 0; border-radius: 8px; padding: 14px; font-weight: 700; font-size: 0.95rem;
+  font-family: var(--font-heading); letter-spacing: 2px; cursor: pointer;
+  box-shadow: 0 4px 14px rgb(97 206 112 / 0.4); transition: transform 0.15s, box-shadow 0.15s;
+}
+.pq-form button:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgb(97 206 112 / 0.55); }
+
+/* trust chips under form buttons */
+.form-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 0; padding: 0; list-style: none; }
+.form-chips li {
+  background: rgb(0 172 193 / 0.08); color: var(--teal-dark); border: 1px solid rgb(0 172 193 / 0.25);
+  border-radius: 20px; padding: 3px 12px; font-size: 12px; font-weight: 600; font-family: var(--font-heading);
+  white-space: nowrap;
+}
 .pq-badges { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; margin-top: 16px; }
 .pq-badges img { max-height: 60px; width: auto; }
 
