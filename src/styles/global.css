@@ -95,16 +95,18 @@ a.topbar-pill:hover { color: var(--teal); }
 
 /* ---------- Header ---------- */
 .site-header { background: var(--red); position: relative; z-index: 100; }
-.site-header .container { display: flex; align-items: center; gap: 18px; min-height: 64px; }
+.site-header .container { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 .site-logo { display: flex; align-items: center; flex-shrink: 0; }
 .site-logo img { width: 250px; max-width: calc(100vw - 130px); height: auto; display: block; }
 
-.main-nav { display: flex; align-items: center; margin-left: auto; }
-.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+/* The nav may shrink and wrap onto a second row inside the red bar — the
+   Request A Quote button must stay fully visible at every width/zoom. */
+.main-nav { display: flex; align-items: center; margin-left: auto; min-width: 0; flex: 1 1 auto; justify-content: flex-end; }
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .main-nav > ul > li { position: relative; }
 .main-nav > ul > li > a {
   display: block; color: #fff; font-family: var(--font-heading); font-weight: 600;
-  font-size: 0.85rem; padding: 20px 13px; white-space: nowrap;
+  font-size: 0.85rem; padding: 20px clamp(5px, 0.6vw, 10px); white-space: nowrap;
 }
 .main-nav > ul > li > a:hover,
 .main-nav > ul > li.current > a {
@@ -125,7 +127,8 @@ a.topbar-pill:hover { color: var(--teal); }
 
 .header-cta {
   border: 2px solid #fff; color: #fff; font-family: var(--font-heading); font-weight: 700;
-  font-size: 0.8rem; padding: 8px 16px; border-radius: 3px; white-space: nowrap;
+  font-size: 0.8rem; padding: 8px clamp(8px, 1vw, 16px); border-radius: 3px; white-space: nowrap;
+  flex-shrink: 0;
 }
 .header-cta:hover { background: #fff; color: var(--red); }
 
@@ -136,10 +139,10 @@ a.topbar-pill:hover { color: var(--teal); }
 /* Tight band where the desktop nav first appears: compress spacing so
    logo + menu + CTA always fit without horizontal overflow. */
 @media (min-width: 1100px) and (max-width: 1299px) {
-  .site-header .container { gap: 10px; }
+  .site-header .container { gap: 8px; }
   .site-logo img { width: 180px; }
-  .main-nav > ul > li > a { padding: 20px 7px; font-size: 0.8rem; }
-  .header-cta { padding: 7px 10px; font-size: 0.75rem; }
+  .main-nav > ul > li > a { font-size: 0.8rem; }
+  .header-cta { font-size: 0.75rem; }
 }
 
 @media (max-width: 1099px) {
