@@ -104,7 +104,7 @@ const allSchema = [...baseSchema, ...schema];
     <Footer />
     <a
       class="float-btn float-wa"
-      href={`https://wa.me/1${site.phone.replace(/-/g, '')}`}
+      href={`https://api.whatsapp.com/send/?phone=1${site.phone.replace(/-/g, '')}&text=${encodeURIComponent(`Hi ${site.name}! I need more info about ${site.name} ${site.url}/`)}&type=phone_number&app_absent=0`}
       target="_blank"
       rel="noopener"
       aria-label="Chat with us on WhatsApp"
