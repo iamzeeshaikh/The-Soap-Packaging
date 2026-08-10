@@ -1,4 +1,6 @@
 ---
+import { responsive } from '@utils/img';
+
 interface Img {
   src: string;
   alt: string;
@@ -16,7 +18,14 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
     <div class="gallery-thumbs" role="tablist" aria-label={`${name} images`}>
       {all.map((img, i) => (
         <button type="button" data-idx={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show image ${i + 1}: ${img.alt}`}>
-          <img src={img.src} alt="" width="76" height="76" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          <img
+            {...responsive(img.src, 76, '76px')}
+            alt=""
+            width="76"
+            height="76"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
         </button>
       ))}
     </div>
@@ -24,7 +33,7 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
   <div class="gallery-main">
     {all.map((img, i) => (
       <img
-        src={img.src}
+        {...responsive(img.src, 600, '(max-width: 767px) 92vw, 600px')}
         alt={img.alt}
         width="600"
         height="600"

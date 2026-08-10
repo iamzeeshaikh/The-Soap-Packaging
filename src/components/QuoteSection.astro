@@ -1,4 +1,5 @@
 ---
+import { responsive } from '@utils/img';
 /**
  * Full quote form section ("Ready To Get Packaging? Get Your Free Quote") —
  * shown on the homepage, get-quote page, product and category pages,
@@ -30,7 +31,7 @@ const units = ['Inch', 'cm', 'mm'];
     <div class="quote-grid">
       <div class="quote-left">
         <h2>Ready To Get Packaging?<br />Get Your Free Quote</h2>
-        <img src="/images/uploads/2023/10/luxury-soap-packaging.png" alt="Stack of custom printed soap boxes by The Soap Packaging" width="320" height="320" loading="lazy" decoding="async" />
+        <img {...responsive('/images/uploads/2023/10/luxury-soap-packaging.png', 320, '(max-width: 767px) 92vw, 320px')} alt="Stack of custom printed soap boxes by The Soap Packaging" width="320" height="320" loading="lazy" decoding="async" />
       </div>
       <form class="form-grid" method="post" action="/api/quote/" enctype="multipart/form-data" data-quote-form>
         <input type="hidden" name="form_type" value="full-quote" />

@@ -1,4 +1,5 @@
 ---
+import { responsive } from '@utils/img';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import ProductCard from '@components/ProductCard.astro';
@@ -79,7 +80,7 @@ const itemListSchema = {
     <div class="cat-benefits">
       {benefits.map((b) => (
         <div>
-          <img src={b.img} alt="" width="84" height="84" loading="lazy" decoding="async" />
+          <img {...responsive(b.img, 84, '84px')} alt="" width="84" height="84" loading="lazy" decoding="async" />
           <h3>{b.title}</h3>
           <p>{b.text}</p>
         </div>

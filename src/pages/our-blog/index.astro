@@ -1,4 +1,5 @@
 ---
+import { responsive } from '@utils/img';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import { posts } from '@utils/data';
@@ -24,7 +25,7 @@ const blogPageSchema = {
     <div class="posts-grid">
       {posts.map((p, i) => (
         <a class="post-card" href={`/${p.slug}/`}>
-          {p.image && <img src={p.image.src} alt={p.image.alt} width="400" height="267" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />}
+          {p.image && <img {...responsive(p.image.src, 400, '(max-width: 767px) 92vw, 400px')} alt={p.image.alt} width="400" height="267" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />}
           <h3>{p.title}</h3>
           <span class="post-meta">
             {p.categoryName} · {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}

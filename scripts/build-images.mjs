@@ -1,6 +1,9 @@
 // Build optimized public images from media-src/uploads.
-// - SVG/WebP/GIF/ICO: copied as-is
+// - SVG/GIF/ICO: copied as-is
 // - PNG/JPEG: resized to max 1200px wide, recompressed, plus a .webp sibling
+// - Every raster also gets -400.webp / -800.webp renditions, which is what the
+//   card grids and galleries put in their srcset — the cards render at ~300px
+//   and were previously downloading the full 1200px file (up to 476KB each)
 // - Generates favicon.ico / favicon.png / apple-touch-icon.png from the logo
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
@@ -13,7 +16,23 @@ const DEST = path.join(ROOT, '..', 'public', 'images', 'uploads');
 const PUB = path.join(ROOT, '..', 'public');
 
 const MAX_W = 1200;
-let converted = 0, copied = 0, webps = 0;
+/** Widths of the small renditions every raster gets, for card/grid srcsets. */
+const RENDITIONS = [200, 400, 800];
+let converted = 0, copied = 0, webps = 0, thumbs = 0;
+
+/** Emit `<name>-400.webp` / `-800.webp` beside `out`, skipping upscales. */
+async function renditions(source, out) {
+  const meta = await sharp(source, { failOn: 'none' }).metadata();
+  for (const w of RENDITIONS) {
+    if ((meta.width ?? 0) <= w) continue;
+    const dest = out.replace(/\.(png|jpe?g|webp)$/i, `-${w}.webp`);
+    await sharp(source, { failOn: 'none' })
+      .resize({ width: w, withoutEnlargement: true })
+      .webp({ quality: 78 })
+      .toFile(dest);
+    thumbs++;
+  }
+}
 
 async function* walk(dir) {
   for (const e of await fs.readdir(dir, { withFileTypes: true })) {
@@ -44,10 +63,12 @@ async function run() {
         .resize({ width, withoutEnlargement: true })
         .webp({ quality: 82 })
         .toFile(webpOut);
+      await renditions(file, out);
       converted++; webps++;
     } else {
       await fs.copyFile(file, out);
       copied++;
+      if (ext === '.webp') await renditions(file, out);
     }
   }
 
@@ -72,7 +93,7 @@ async function run() {
   ico.writeUInt32LE(png32.length, 14); ico.writeUInt32LE(22, 18);
   await fs.writeFile(path.join(PUB, 'favicon.ico'), Buffer.concat([ico, png32]));
 
-  console.log(`images: converted=${converted} copied=${copied} webp=${webps}`);
+  console.log(`images: converted=${converted} copied=${copied} webp=${webps} renditions=${thumbs}`);
 }
 
 run().catch((e) => { console.error(e); process.exit(1); });

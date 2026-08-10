@@ -1,12 +1,7 @@
 ---
-import '@fontsource/lato/400.css';
-import '@fontsource/lato/700.css';
-import '@fontsource/roboto/400.css';
-import '@fontsource/roboto/500.css';
-import '@fontsource/roboto/700.css';
-import '@fontsource/source-sans-pro/400.css';
-import '@fontsource/source-sans-pro/600.css';
-import '@fontsource/source-sans-pro/700.css';
+// Fonts are self-hosted from public/fonts and declared in global.css so the two
+// faces needed for first paint can be preloaded below. Lato (never referenced)
+// and Roboto 500 (no rule uses it) were dropped with the @fontsource imports.
 import '../styles/global.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
@@ -20,8 +15,18 @@ interface Props {
   ogType?: string;
   noindex?: boolean;
   schema?: object[];
+  /** Path of the page's LCP image so it can be preloaded at high priority. */
+  preloadImage?: string;
 }
-const { title, description, ogImage, ogType = 'website', noindex = false, schema = [] } = Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  schema = [],
+  preloadImage,
+} = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageAbs = ogImage ? new URL(ogImage, site.url).href : new URL(site.logo, site.url).href;
@@ -67,6 +72,11 @@ const allSchema = [...baseSchema, ...schema];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {/* The two faces the first paint needs: body copy and every h1. */}
+    <link rel="preload" href="/fonts/source-sans-pro-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/roboto-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
+    <slot name="head" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -85,16 +95,52 @@ const allSchema = [...baseSchema, ...schema];
     {allSchema.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)} />
     ))}
-    <!--Start of Zendesk Chat Script-->
-    <script type="text/javascript" is:inline>
-      window.$zopim||(function(d,s){var z=$zopim=function(c){
-      z._.push(c)},$=z.s=
-      d.createElement(s),e=d.getElementsByTagName(s)[0];z.set=function(o){z.set.
-      _.push(o)};z._=[];z.set._=[];$.async=!0;$.setAttribute('charset','utf-8');
-      $.src='https://v2.zopim.com/?4h3lbyJihoT1mCOqDA0VoQOaVQE9qTOP';z.t=+new Date;$.
-      type='text/javascript';e.parentNode.insertBefore($,e)})(document,'script');
+    {/* Zendesk web widget. The classic widget pulls ~430KB of JS of which ~60%
+        is never executed, so it is held back until the visitor interacts or the
+        main thread has been idle for 6s — whichever comes first. Loading it in
+        <head> as Zendesk ships it cost ~140ms of blocking time on mobile. */}
+    <script is:inline>
+      (function () {
+        var loaded = false;
+        function loadZendesk() {
+          if (loaded) return;
+          loaded = true;
+          cleanup();
+          window.$zopim ||
+            (function (d, s) {
+              var z = ($zopim = function (c) {
+                  z._.push(c);
+                }),
+                $ = (z.s = d.createElement(s)),
+                e = d.getElementsByTagName(s)[0];
+              z.set = function (o) {
+                z.set._.push(o);
+              };
+              z._ = [];
+              z.set._ = [];
+              $.async = !0;
+              $.setAttribute('charset', 'utf-8');
+              $.src = 'https://v2.zopim.com/?4h3lbyJihoT1mCOqDA0VoQOaVQE9qTOP';
+              z.t = +new Date();
+              $.type = 'text/javascript';
+              e.parentNode.insertBefore($, e);
+            })(document, 'script');
+        }
+        var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        function cleanup() {
+          events.forEach(function (ev) {
+            window.removeEventListener(ev, loadZendesk, { passive: true });
+          });
+        }
+        events.forEach(function (ev) {
+          window.addEventListener(ev, loadZendesk, { passive: true, once: true });
+        });
+        // Fallback for visitors who never interact: 6s after the page settles.
+        addEventListener('load', function () {
+          setTimeout(loadZendesk, 6000);
+        });
+      })();
     </script>
-    <!--End of Zendesk Chat Script-->
   </head>
   <body>
     <Header />

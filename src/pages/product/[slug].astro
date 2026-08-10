@@ -1,4 +1,5 @@
 ---
+import { responsive } from '@utils/img';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Icon from '@components/Icon.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
@@ -150,7 +151,7 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
     <div class="why-tsp-grid">
       {whyItems.map((w) => (
         <div class="why-tsp-item">
-          <img src={w.img} alt="" width="110" height="110" loading="lazy" decoding="async" />
+          <img {...responsive(w.img, 110, '110px')} alt="" width="110" height="110" loading="lazy" decoding="async" />
           <h3>{w.title}</h3>
         </div>
       ))}

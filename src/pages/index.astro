@@ -6,6 +6,7 @@ import FAQAccordion from '@components/FAQAccordion.astro';
 import QuoteSection from '@components/QuoteSection.astro';
 import FormScript from '@components/FormScript.astro';
 import { productsAlpha, posts } from '@utils/data';
+import { responsive } from '@utils/img';
 import homepage from '@data/homepage.json';
 import site from '@data/site.json';
 
@@ -41,7 +42,34 @@ const faqSchema = {
   description="TSP is the leading supplier of custom soap boxes packaging at wholesale price. Quality printing. Free design & Shipping. Get a free quote."
   schema={[faqSchema]}
 >
-  <section class="hero" style="background-image:url('/images/uploads/2023/11/soap-boxes-banner.webp')">
+  {/* The hero background is the LCP resource. A CSS background is only
+      discovered after the stylesheet parses, so it is preloaded per breakpoint
+      — phones get a 7KB rendition instead of the 42KB 2000px original. */}
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      as="image"
+      href="/images/uploads/2023/11/soap-boxes-banner-900.webp"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/uploads/2023/11/soap-boxes-banner-1400.webp"
+      media="(min-width: 768px) and (max-width: 1399px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/uploads/2023/11/soap-boxes-banner.webp"
+      media="(min-width: 1400px)"
+      fetchpriority="high"
+    />
+  </Fragment>
+
+  <section class="hero hero-home">
     <p class="hero-sub">At The Soap Packaging</p>
     <h1>We Provide Custom Soap Boxes &amp; Packaging Solution</h1>
     <a class="btn btn-teal" href="/get-quote/"><Icon name="phone" size="14" /> Get Instant Quote</a>
@@ -78,7 +106,14 @@ const faqSchema = {
     <div class="cats-grid" style="margin-top:26px">
       {topCategories.map((c) => (
         <a class="cat-card" href={`/product-category/${c.slug}/`}>
-          <img src={c.img} alt={`${c.name} — sample products`} width="300" height="300" loading="lazy" decoding="async" />
+          <img
+            {...responsive(c.img, 300)}
+            alt={`${c.name} — sample products`}
+            width="300"
+            height="300"
+            loading="lazy"
+            decoding="async"
+          />
           <span class="cat-name">{c.name}</span>
         </a>
       ))}
