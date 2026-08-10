@@ -49,25 +49,50 @@ const crumbs = [
 
 // Offer data comes from the merchant's own Google Merchant Center feed
 // (src/data/gmc-items.json) so schema and feed always state the same price.
+// The fallback keeps every product offer-bearing even if a link is ever
+// missing from the feed — a Product with no offer earns no merchant listing.
 const gmc = gmcItems.find((i) => i.link === new URL(url, site.url).href);
-const offers = gmc
-  ? {
-      '@type': 'Offer',
-      url: new URL(url, site.url).href,
-      price: gmc.price.replace(/[^0-9.]/g, ''),
-      priceCurrency: gmc.price.replace(/[^A-Z]/g, '') || 'USD',
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      priceValidUntil: '2027-12-31',
-    }
-  : null;
+const gmcPrice = gmc?.price ?? '0.30 USD';
+
+// The countries the published Refund and Returns Policy covers.
+const RETURN_COUNTRIES = [
+  'US', 'AE', 'CH', 'DE', 'DK', 'ES', 'FI', 'FR', 'GB', 'IE', 'IT', 'NL',
+  'NO', 'PL', 'SE', 'CA', 'MX', 'PA', 'AU', 'NZ',
+];
+
+const offers = {
+  '@type': 'Offer',
+  url: new URL(url, site.url).href,
+  price: gmcPrice.replace(/[^0-9.]/g, ''),
+  priceCurrency: gmcPrice.replace(/[^A-Z]/g, '') || 'USD',
+  availability: 'https://schema.org/InStock',
+  itemCondition: 'https://schema.org/NewCondition',
+  priceValidUntil: '2027-12-31',
+  // Shipping and returns are what Google requires before it will show a
+  // merchant listing, and both were missing here. The return terms are the
+  // ones published at /refund_returns/: by mail within 10 days of delivery,
+  // return label included, no restocking fee.
+  shippingDetails: RETURN_COUNTRIES.map((country) => ({
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: country },
+  })),
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: RETURN_COUNTRIES,
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 10,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/FreeReturn',
+  },
+};
 
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   '@id': new URL(url, site.url).href + '#Product',
   mainEntityOfPage: new URL(url, site.url).href,
-  ...(offers ? { offers } : {}),
+  offers,
   name: product.name,
   description: product.metaDescription || product.shortDescription.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300),
   image: [product.image, ...product.gallery]

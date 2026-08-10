@@ -44,23 +44,33 @@ const benefits = [
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: category.name }];
 
-// ItemList of the category's products — the live SASWP/WP output had ItemList on product-category pages
-const itemListSchema = {
+// The list of the category's products, wrapped in the CollectionPage that owns
+// it. Previously this shipped as a bare ItemList with no page behind it, which
+// left search engines with a list and nothing to attach it to.
+const collectionSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ItemList',
+  '@type': 'CollectionPage',
+  '@id': new URL(`/product-category/${category.slug}/`, site.url).href + '#collection',
+  url: new URL(`/product-category/${category.slug}/`, site.url).href,
   name: category.name,
-  itemListElement: items.map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: p.name,
-    url: new URL(`/product/${p.slug}/`, site.url).href,
-  })),
+  ...(category.metaDescription ? { description: category.metaDescription } : {}),
+  mainEntity: {
+    '@type': 'ItemList',
+    name: category.name,
+    numberOfItems: items.length,
+    itemListElement: items.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.name,
+      url: new URL(`/product/${p.slug}/`, site.url).href,
+    })),
+  },
 };
 ---
 <BaseLayout
   title={category.metaTitle || `${category.name} - The Soap Packaging`}
   description={category.metaDescription}
-  schema={[breadcrumbSchema(crumbs, site.url), itemListSchema]}
+  schema={[breadcrumbSchema(crumbs, site.url), collectionSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <div class="cat-hero">
