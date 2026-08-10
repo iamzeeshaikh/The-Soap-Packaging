@@ -6,12 +6,25 @@ import { posts } from '@utils/data';
 import site from '@data/site.json';
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog' }];
+// The CollectionPage named the page but listed none of the posts it shows.
 const blogPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
+  '@id': `${site.url}/our-blog/#collection`,
   name: 'Our Blog',
   url: `${site.url}/our-blog/`,
   isPartOf: { '@id': `${site.url}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Our Blog',
+    numberOfItems: posts.length,
+    itemListElement: posts.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.title,
+      url: `${site.url}/${p.slug}/`,
+    })),
+  },
 };
 ---
 <BaseLayout

@@ -17,11 +17,35 @@ export function getStaticPaths() {
 
 const { name, items } = Astro.props;
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog', url: '/our-blog/' }, { name }];
+
+// These archives listed their posts on the page but described nothing in
+// schema beyond a breadcrumb.
+const url = `${site.url}/category/${Astro.params.slug}/`;
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${url}#collection`,
+  name: `${name} Archives`,
+  url,
+  description: `All soap packaging articles filed under ${name} on The Soap Packaging blog.`,
+  isPartOf: { '@id': `${site.url}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.title,
+      url: `${site.url}/${p.slug}/`,
+    })),
+  },
+};
 ---
 <BaseLayout
   title={`${name} Archives - The Soap Packaging`}
   description={`All soap packaging articles filed under ${name} on The Soap Packaging blog — guides, tips and inspiration for soap brands.`}
-  schema={[breadcrumbSchema(crumbs, site.url)]}
+  schema={[breadcrumbSchema(crumbs, site.url), collectionSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="page-title">{name}</h1>

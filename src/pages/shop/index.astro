@@ -9,22 +9,33 @@ import site from '@data/site.json';
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shop' }];
 
-const itemListSchema = {
+// Was a bare ItemList with no page owning it.
+const collectionSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ItemList',
+  '@type': 'CollectionPage',
+  '@id': new URL('/shop/', site.url).href + '#collection',
+  url: new URL('/shop/', site.url).href,
   name: 'Shop',
-  itemListElement: productsAlpha.map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: p.name,
-    url: new URL(`/product/${p.slug}/`, site.url).href,
-  })),
+  description:
+    'Browse every custom soap box, soap label and bath bomb packaging product The Soap Packaging prints wholesale.',
+  isPartOf: { '@id': `${site.url}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Shop',
+    numberOfItems: productsAlpha.length,
+    itemListElement: productsAlpha.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.name,
+      url: new URL(`/product/${p.slug}/`, site.url).href,
+    })),
+  },
 };
 ---
 <BaseLayout
   title="Shop - The Soap Packaging"
   description="Browse every custom soap box, soap label and bath bomb packaging product The Soap Packaging prints wholesale with free design support."
-  schema={[breadcrumbSchema(crumbs, site.url), itemListSchema]}
+  schema={[breadcrumbSchema(crumbs, site.url), collectionSchema]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <h1 class="page-title">Shop</h1>
