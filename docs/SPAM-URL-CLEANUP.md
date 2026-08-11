@@ -75,8 +75,12 @@ This is safe by construction rather than by inspection:
 - Asset directories are excluded by the negative lookahead, because a
   content-hashed filename such as `/_astro/about-us.BLLiF2te.css` could contain
   one of these letter sequences by chance.
-- The rules run **after** the filesystem handler, so any real file is served
-  before a rule is ever consulted.
+- This rule runs **after** the filesystem handler, so any real file is served
+  before it is ever consulted. The WordPress-surface rules in the next section
+  are literal path prefixes with no such risk, so those run *ahead* of Astro's
+  trailing-slash normalisation — otherwise an extensionless path such as
+  `/wp-json/wp/v2/posts` answers 308 first and only reaches its 410 on a second
+  request. Production confirmed that before it was fixed.
 
 410 rather than 404 is deliberate: Google drops a 410 from the index
 substantially faster, and these URLs never had legitimate value.
