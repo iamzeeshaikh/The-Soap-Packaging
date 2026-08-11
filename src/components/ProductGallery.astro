@@ -69,7 +69,28 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
     const frames = [...g.querySelectorAll<HTMLImageElement>('[data-frame]')];
     if (!thumbs.length) return;
 
+    // A lazy image inside a display:none frame is never fetched, so the first
+    // click on a thumbnail used to show an empty box while the file downloaded.
+    // The moment a visitor shows intent — pointer or keyboard on the strip —
+    // every remaining frame starts loading, at low priority so it never
+    // competes with the page's own LCP image.
+    let warmed = false;
+    const warm = () => {
+      if (warmed) return;
+      warmed = true;
+      frames.forEach((f, i) => {
+        if (i === 0) return;
+        f.setAttribute('fetchpriority', 'low');
+        f.loading = 'eager';
+      });
+    };
+    const strip = g.querySelector('.gallery-thumbs');
+    ['pointerenter', 'focusin', 'touchstart'].forEach((ev) =>
+      strip?.addEventListener(ev, warm, { once: true, passive: true }),
+    );
+
     const select = (idx: number, focus = false) => {
+      warm();
       thumbs.forEach((b, i) => {
         b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
         b.tabIndex = i === idx ? 0 : -1;
