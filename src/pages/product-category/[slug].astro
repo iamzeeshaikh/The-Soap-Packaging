@@ -73,16 +73,21 @@ const faqSchema = category.faqs.length
   <header class="cat-hero">
     <div class="container">
       <h1 class="page-title">{category.h1}</h1>
-      <div class="prose cat-intro" set:html={category.intro} />
-      <p class="cat-actions">
-        <a class="btn btn-teal" href="#quote-form" data-track="quote-cta">Get a quote</a>
-        <a class="btn btn-secondary" href="/packaging-configurator/">Build a specification</a>
-      </p>
-      <ul class="cat-facts">
-        <li><Icon name="box-open" size="15" /> {items.length} styles in this range</li>
-        <li><Icon name="ruler" size="15" /> Cut to your bar size</li>
-        <li><Icon name="palette" size="15" /> Kraft, SBS, corrugated, rigid</li>
-      </ul>
+      <div class="cat-hero-grid">
+        <div>
+          <div class="prose cat-intro" set:html={category.intro} />
+          <p class="cat-actions">
+            <a class="btn btn-teal" href="#quote-form" data-track="quote-cta">Get a quote</a>
+            <a class="btn btn-secondary" href="/packaging-configurator/">Build a specification</a>
+          </p>
+        </div>
+        <ul class="cat-facts">
+          <li><span class="ci"><Icon name="box-open" size="18" /></span> {items.length} styles in this range</li>
+          <li><span class="ci"><Icon name="ruler" size="18" /></span> Cut to your bar size, not a stock size</li>
+          <li><span class="ci"><Icon name="palette" size="18" /></span> Kraft, SBS, corrugated and rigid stock</li>
+          <li><span class="ci"><Icon name="check" size="18" /></span> Artwork checked before it prints</li>
+        </ul>
+      </div>
     </div>
   </header>
 
@@ -130,28 +135,50 @@ const faqSchema = category.faqs.length
 </BaseLayout>
 
 <style>
+  /* Two columns rather than one narrow centred stack: the lead paragraph and
+     the CTAs sit together, the supporting paragraph and the fact tiles beside
+     them, so nothing wraps into a thin ribbon of text. */
   .cat-hero {
-    background:
-      radial-gradient(120% 120% at 50% 0%, rgb(0 172 193 / 0.07) 0%, transparent 60%),
-      var(--surface-2);
+    position: relative;
+    background: var(--surface-2);
     border-bottom: 1px solid var(--border);
-    padding-block: 10px 42px;
-    text-align: center;
+    padding-block: 6px 46px;
+    overflow: hidden;
   }
-  .cat-hero .page-title { margin-top: 22px; }
-  .cat-intro { max-width: 74ch; margin-inline: auto; }
-  .cat-intro :global(p) { font-size: 1rem; line-height: 1.7; color: var(--ink); }
-  .cat-intro :global(p + p) { font-size: 0.95rem; color: var(--ink-2); }
+  .cat-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 90% at 15% 0%, rgb(0 172 193 / 0.13) 0%, transparent 60%),
+      radial-gradient(50% 80% at 90% 100%, rgb(97 206 112 / 0.1) 0%, transparent 60%);
+  }
+  .cat-hero > .container { position: relative; }
+  .cat-hero .page-title { margin: 26px 0 22px; text-align: left; font-size: 2.1rem; }
 
-  .cat-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 24px 0 0; }
+  .cat-hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 36px; align-items: start;
+  }
+  @media (max-width: 860px) { .cat-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+  .cat-intro :global(p) { font-size: 1.02rem; line-height: 1.7; color: var(--ink); }
+  .cat-intro :global(p + p) { font-size: 0.94rem; color: var(--ink-2); }
+
+  .cat-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
 
   .cat-facts {
-    display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center;
-    list-style: none; margin: 22px 0 0; padding: 0;
-    font-size: 0.85rem; color: var(--ink-2);
+    display: grid; gap: 10px; list-style: none; margin: 0; padding: 0;
   }
-  .cat-facts li { display: flex; align-items: center; gap: 7px; margin: 0; }
-  .cat-facts :global(svg) { color: var(--teal); flex-shrink: 0; }
+  .cat-facts li {
+    display: flex; align-items: center; gap: 12px; margin: 0;
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; font-size: 0.88rem; color: var(--ink);
+    font-family: var(--font-heading); font-weight: 600;
+  }
+  .cat-facts :global(svg) { color: var(--teal-dark); flex-shrink: 0; }
+  .cat-facts .ci {
+    flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%;
+    background: rgb(0 172 193 / 0.1); display: flex; align-items: center; justify-content: center;
+  }
 
   .cat-guide {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));

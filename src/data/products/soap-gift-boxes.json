@@ -8,7 +8,7 @@
  "h1": "Soap Gift Boxes",
  "primaryQuery": "soap gift boxes",
  "summary": "Multi-bar presentation boxes with inserts, built around the moment they are opened.",
- "intro": "<p>A gift box is bought by one person and opened by another, and almost all of its value is delivered in the few seconds between those two events. That makes it a different design problem from a retail carton, which only has to survive a shelf and be picked up.</p><p>The decisions that matter are how the box opens, what holds the bars in place, and what the inside looks like.</p>",
+ "intro": "<p>Soap gift boxes are bought to be given, which means the moment they are opened carries most of their value. Everything about this soap gift packaging &mdash; how the lid comes off, whether the bars sit in ordered rows, what the inside looks like &mdash; is doing work that a single retail carton never has to do.</p><p>It is also a harder engineering problem, because several bars now have to be held apart from each other as well as from the walls.</p>",
  "sections": [
   {
    "h": "How many bars, and how they sit",

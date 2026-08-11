@@ -5,6 +5,7 @@ import Icon from '@components/Icon.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import ProductGallery from '@components/ProductGallery.astro';
 import ProductCard from '@components/ProductCard.astro';
+import FAQAccordion from '@components/FAQAccordion.astro';
 import QuickQuoteForm from '@components/QuickQuoteForm.astro';
 import FullQuoteForm from '@components/FullQuoteForm.astro';
 import PackagingConfigurator from '@components/PackagingConfigurator.astro';
@@ -217,17 +218,20 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
           ))
         }
       </dl>
+      <p class="spec-note">
+        Not seeing what you need? Most things outside this list are still possible &mdash; ask when
+        you send your sizes.
+      </p>
     </div>
 
     {
       product.faqs.length > 0 && (
-        <div class="tab-panel prose" id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
-          {product.faqs.map((f) => (
-            <section>
-              <h2>{f.q}</h2>
-              <Fragment set:html={f.a} />
-            </section>
-          ))}
+        <div class="tab-panel" id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
+          <p class="spec-intro">
+            {product.faqs.length} questions buyers ask about {product.name.toLowerCase()}. If yours
+            is not here, put it in the quote form and we will answer it directly.
+          </p>
+          <FAQAccordion faqs={product.faqs} openFirst />
         </div>
       )
     }

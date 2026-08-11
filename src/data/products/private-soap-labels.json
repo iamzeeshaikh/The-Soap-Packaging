@@ -8,7 +8,7 @@
  "h1": "Private Soap Labels",
  "primaryQuery": "private label soap",
  "summary": "Labels for contract and private-label production, specified to repeat exactly.",
- "intro": "<p>Private label work is judged on repeatability rather than originality. The same label, the same colour, the same stock, run after run, sometimes for several brands off one production line.</p><p>That changes what matters. On a one-off retail job the interesting question is how it looks; here it is whether the run in eight months will match the run today.</p>",
+ "intro": "<p>Private label soap work is judged on repeatability rather than originality. The same label, the same colour, the same stock, run after run, sometimes for several brands off one production line.</p><p>That changes what matters. On a one-off retail job the interesting question is how it looks; here it is whether the run in eight months will match the run today.</p>",
  "sections": [
   {
    "h": "Locking the specification",
