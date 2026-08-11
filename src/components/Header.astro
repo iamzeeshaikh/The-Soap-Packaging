@@ -152,7 +152,7 @@ const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentP
   /* The global stylesheet hides this above 1024px, but a scoped rule carries
      the astro-cid attribute and therefore higher specificity — so the desktop
      override has to live here alongside .btn-icon. */
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .nav-close {
       display: none;
     }

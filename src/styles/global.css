@@ -238,6 +238,7 @@ a:hover { color: var(--teal-dark); }
 .link-arrow {
   display: inline-flex; align-items: center; gap: 0.4em;
   font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem;
+  min-height: 24px;
 }
 .link-arrow::after { content: '\2192'; }
 .link-arrow:hover { text-decoration: underline; }
@@ -339,17 +340,19 @@ legend { padding: 0; font-family: var(--font-heading); font-size: 1.2rem; font-w
 /* The original header is a static red bar, not sticky. */
 .site-header { background: var(--red); position: relative; z-index: 100; }
 .site-header .header-bar { display: flex; align-items: center; gap: 12px; min-height: 64px; }
-.site-logo { display: flex; align-items: center; flex-shrink: 0; }
+.site-logo { display: flex; align-items: center; flex-shrink: 0; min-height: 24px; }
 .site-logo img { width: 250px; max-width: calc(100vw - 130px); height: auto; display: block; }
 
 .nav-shell { display: contents; }
 .main-nav { display: flex; align-items: center; margin-left: auto; min-width: 0; flex: 1 1 auto; justify-content: flex-end; }
-.main-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.main-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: flex-end; }
 .main-nav > ul > li { position: relative; margin: 0; }
 .main-nav > ul > li > a {
   display: flex; align-items: center; gap: 4px; color: #fff;
   font-family: var(--font-heading); font-weight: 600; font-size: 13px;
-  padding: 20px clamp(5px, 0.6vw, 10px); white-space: nowrap;
+  /* Capped rather than open-ended: at 1900px+ a 0.6vw pad grew the row wide
+     enough to wrap the last item onto a second line inside the red bar. */
+  padding: 20px clamp(4px, 0.5vw, 9px); white-space: nowrap;
 }
 .main-nav > ul > li > a:hover, .main-nav > ul > li.current > a { color: #ffe9ea; }
 .nav-caret { display: inline-flex; align-items: center; opacity: 0.8; }
@@ -380,7 +383,7 @@ legend { padding: 0; font-family: var(--font-heading); font-size: 1.2rem; font-w
   align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: auto;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .nav-toggle { display: inline-flex; }
   .header-cta { display: none; }
   /* Viewport-sized and clipped, so the drawer parked at translateX(100%)
@@ -411,7 +414,7 @@ legend { padding: 0; font-family: var(--font-heading); font-size: 1.2rem; font-w
   }
   .nav-open .nav-backdrop { opacity: 1; visibility: visible; }
 }
-@media (min-width: 1024px) { .nav-close, .nav-backdrop { display: none; } }
+@media (min-width: 1200px) { .nav-close, .nav-backdrop { display: none; } }
 
 /* --- 9. Footer ---------------------------------------------------------- */
 .site-footer { border-top: 1px solid var(--border); margin-top: 60px; }
