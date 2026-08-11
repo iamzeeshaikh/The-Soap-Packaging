@@ -107,17 +107,16 @@ const allSchema = [...baseSchema, ...schema];
       )
     }
 
-    {/* Both variable faces are needed for first paint: Fraunces sets every h1,
-        Inter sets everything else. */}
-    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {/* The two faces first paint needs: body copy and every heading. */}
+    <link rel="preload" href="/fonts/source-sans-pro-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/roboto-latin-700.woff2" as="font" type="font/woff2" crossorigin />
     {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
     <slot name="head" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fbf9f5" />
+    <meta name="theme-color" content="#e7131a" />
     <meta name="generator" content={Astro.generator} />
 
     {/* Gates the scroll reveal. Without it the content is painted as-is, so a

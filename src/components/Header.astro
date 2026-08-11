@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import Logo from './Logo.astro';
 import menus from '@data/menus.json';
 import site from '@data/site.json';
 
@@ -21,7 +20,16 @@ const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentP
 
   <div class="container header-bar">
     <a href="/" class="site-logo" aria-label="The Soap Packaging — home">
-      <Logo />
+      {/* White-on-transparent, which is what the red header bar was designed
+          around. It is unreadable on a light ground — see the footer, which
+          uses the wordmark component instead. */}
+      <img
+        src="/images/uploads/2023/10/Logo-The-Soap-Packaging.png"
+        alt="The Soap Packaging"
+        width="250"
+        height="20"
+        fetchpriority="high"
+      />
     </a>
 
     {/* On desktop this wrapper is `display: contents` and the nav lays out as a
