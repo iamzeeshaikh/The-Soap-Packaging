@@ -1,178 +1,182 @@
 {
- "slug": "single-bath-bomb-packaging",
- "name": "Single Bath Bomb Packaging",
- "category": "custom-bath-bomb-boxes",
- "categoryName": "Bath Bomb Packaging",
- "metaTitle": "Single Bath Bomb Packaging and Retail Cartons",
- "metaDescription": "Single bath bomb boxes cut to your moulded diameter. Snug cavities stop abrasion and loose powder. Send measurements for a quote.",
- "h1": "Single Bath Bomb Packaging",
- "primaryQuery": "single bath bomb packaging",
- "summary": "One-unit retail cartons sized to the moulded diameter of your bomb.",
- "intro": "<p>Single bath bomb packaging has to hold a fragile sphere that sheds powder and reacts to moisture. That combination makes a bath bomb box a fit problem before it is a design problem.</p><p>Get the cavity right and the product arrives intact. Get it a few millimetres loose and the bomb rotates against the board in transit, arrives with a flat spot, and leaves a dusting of powder in the corner that customers read as damage.</p>",
- "sections": [
-  {
-   "h": "Measure the bomb, not the mould",
-   "body": "<p>A 2.5&nbsp;in mould does not produce a 2.5&nbsp;in bath bomb. Pressing, drying and shrinkage all move the finished diameter, usually downwards, and the amount varies with your mix and your press pressure.</p><p>Measure several finished, dried bombs across the seam and at ninety degrees to it, and send the largest figure. We cut the carton to that with about a millimetre of clearance &mdash; enough to get it in, not enough to let it move.</p>"
+  "slug": "single-bath-bomb-packaging",
+  "name": "Single Bath Bomb Packaging",
+  "category": "custom-bath-bomb-boxes",
+  "categoryName": "Bath Bomb Packaging",
+  "metaTitle": "Single Bath Bomb Packaging and Retail Cartons",
+  "metaDescription": "Single bath bomb boxes cut to your moulded diameter. Snug cavities stop abrasion and loose powder. Send measurements for a quote.",
+  "h1": "Single Bath Bomb Packaging",
+  "primaryQuery": "single bath bomb packaging",
+  "summary": "One-unit retail cartons sized to the moulded diameter of your bomb.",
+  "intro": "<p>Single bath bomb packaging has to hold a fragile sphere that sheds powder and reacts to moisture. That combination makes a bath bomb box a fit problem before it is a design problem.</p><p>Get the cavity right and the product arrives intact. Get it a few millimetres loose and the bomb rotates against the board in transit, arrives with a flat spot, and leaves a dusting of powder in the corner that customers read as damage.</p>",
+  "sections": [
+    {
+      "h": "Measure the bomb, not the mould",
+      "body": "<p>A 2.5&nbsp;in mould does not produce a 2.5&nbsp;in bath bomb. Pressing, drying and shrinkage all move the finished diameter, usually downwards, and the amount varies with your mix and your press pressure.</p><p>Measure several finished, dried bombs across the seam and at ninety degrees to it, and send the largest figure. We cut the carton to that with about a millimetre of clearance &mdash; enough to get it in, not enough to let it move.</p>"
+    },
+    {
+      "h": "Why snug beats strong",
+      "body": "<p>The instinct when product arrives damaged is to specify heavier board. For bath bombs that is usually the wrong fix.</p><p>The damage is not caused by the box being crushed. It is caused by the bomb moving inside the box and abrading against the walls. A tighter cavity in 16&nbsp;pt board protects better than a loose one in 24&nbsp;pt, and it costs less.</p>"
+    },
+    {
+      "h": "Windows and the moisture trade",
+      "body": "<p>Colour is most of the appeal, so window boxes sell well. There is a genuine trade-off to make consciously.</p><p>An open window lets humidity reach the product, and a bath bomb reacts with moisture in the air, not just in the bath. In a humid climate or a bathroom display, that shortens the useful life noticeably. A filmed window removes that problem and introduces a plastic element that has to be separated for recycling.</p><p>If shelf life matters more than the reveal, a printed carton with a strong photograph does the same selling job with none of the exposure.</p>"
+    },
+    {
+      "h": "What the carton does not do",
+      "body": "<p>A paperboard box is not a moisture barrier. We will not describe one as moisture-resistant, because it is not, and a brand that plans shelf life around that assumption will be disappointed.</p><p>Where genuine shelf life is needed, the bomb is shrink-wrapped or heat-sealed first and the printed carton is the outer. That is two operations and two materials, and it is the only arrangement that actually works.</p>"
+    },
+    {
+      "h": "Powder and seam presentation",
+      "body": "<p>Even a well-fitted bomb sheds a little powder. Two details reduce how much of it the customer sees: a tuck-end that opens from the top rather than the side, so loose powder stays in the base, and a printed inner face in a colour close to the product, so any residue is less visible.</p><p>Neither costs much. Both change the impression on opening.</p>"
+    },
+    {
+      "h": "Wrapping the bomb before it is boxed",
+      "body": "<p>Most single-bomb cartons contain a wrapped bomb rather than a bare one, and the wrap is doing the work the carton cannot. A shrink film or a heat-sealed bag keeps the loose surface powder off the inside of the box, stops the fragrance migrating into the board, and means a bomb that arrives with a chipped corner still arrives with all its pieces in one place.</p><p>The carton then does the branding, the stacking and the shelf presence. Ordering it that way round also frees the box: because the film is holding the powder, the carton can carry a window or a cut-out without the shopper's fingers reaching the product, and it can be opened and reclosed in a shop without the bomb degrading. If you would rather not use film, keep the fit snug and expect to accept some dusting inside the box &mdash; that is the trade, and it is worth making the decision deliberately rather than discovering it on the first pallet.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Style",
+      "value": "Straight or reverse tuck end, single cavity"
+    },
+    {
+      "label": "Sizing",
+      "value": "Measured moulded diameter plus approximately 1 mm"
+    },
+    {
+      "label": "Board",
+      "value": "16–18 pt SBS, kraft or recycled"
+    },
+    {
+      "label": "Window",
+      "value": "Optional, open or filmed"
+    },
+    {
+      "label": "Printing",
+      "value": "Full-colour CMYK, PMS spot, or 1 colour"
+    },
+    {
+      "label": "Inside print",
+      "value": "Optional — reduces the visibility of loose powder"
+    },
+    {
+      "label": "Finish",
+      "value": "Uncoated, matte or gloss lamination"
+    },
+    {
+      "label": "Moisture",
+      "value": "Paperboard is not a barrier — seal the product first if needed"
+    },
+    {
+      "label": "Ingredient panel",
+      "value": "Rear or side panel"
+    },
+    {
+      "label": "Delivery",
+      "value": "Flat and glued"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much clearance should a bath bomb box have?",
+      "a": "<p>About a millimetre on the measured diameter. Enough that it goes in without force, not enough that it can rotate.</p>"
+    },
+    {
+      "q": "Will the box keep my bath bombs from reacting?",
+      "a": "<p>No. Paperboard slows humidity slightly but does not exclude it. For real shelf life, seal the bomb and use the printed box as the outer.</p>"
+    },
+    {
+      "q": "Should I use a window?",
+      "a": "<p>It sells well because colour is the appeal. Weigh that against exposure to humidity through an open window, or the plastic element a filmed one adds.</p>"
+    },
+    {
+      "q": "My bombs arrive with a flat spot. What fixes it?",
+      "a": "<p>Almost always a cavity that is too large, not board that is too thin. Re-measure the finished bombs and tighten the fit before considering heavier board.</p>"
+    },
+    {
+      "q": "Can I use the same box for different sizes?",
+      "a": "<p>Only if the sizes are genuinely close. A box cut for a 2.5&nbsp;in bomb will let a 2.2&nbsp;in bomb move enough to damage it. Two dielines is usually the cheaper answer.</p>"
+    },
+    {
+      "q": "Can I pack two bombs in one carton?",
+      "a": "<p>Yes, with a divider so they cannot touch. Two bombs loose in one box abrade each other exactly as one loose bomb abrades the wall.</p>"
+    },
+    {
+      "q": "What board suits a heavier bomb?",
+      "a": "<p>18&nbsp;pt for anything over about 150&nbsp;g, or E-flute corrugated if it is going through the post. Weight is a transit problem more than a shelf one.</p>"
+    },
+    {
+      "q": "Will the box hide colour that customers want to see?",
+      "a": "<p>Yes, which is why window boxes sell well here. If you would rather avoid the exposure a window brings, a strong photograph on the front does much of the same job.</p>"
+    },
+    {
+      "q": "How do I stop powder collecting in the box?",
+      "a": "<p>Fit the cavity closely so the bomb cannot move, and specify a top-opening tuck end so any residue stays in the base rather than falling out when the box is opened.</p>"
+    },
+    {
+      "q": "Do you print inside single cartons?",
+      "a": "<p>We can, though on a plain retail carton it rarely earns the extra pass. It is worth it where the inner face is coloured close to the product, which makes any loose powder less visible.</p>"
+    },
+    {
+      "q": "Can the same box hold a bomb and a bar?",
+      "a": "<p>Only with a fitted insert holding each in its own recess. Send both measurements and we will lay it out.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/11/single-bath-bomb-packaging-wholesale.webp",
+    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging-wholesale.png",
+    "alt": "single bath bomb packaging wholesale",
+    "title": "single bath bomb packaging wholesale"
   },
-  {
-   "h": "Why snug beats strong",
-   "body": "<p>The instinct when product arrives damaged is to specify heavier board. For bath bombs that is usually the wrong fix.</p><p>The damage is not caused by the box being crushed. It is caused by the bomb moving inside the box and abrading against the walls. A tighter cavity in 16&nbsp;pt board protects better than a loose one in 24&nbsp;pt, and it costs less.</p>"
-  },
-  {
-   "h": "Windows and the moisture trade",
-   "body": "<p>Colour is most of the appeal, so window boxes sell well. There is a genuine trade-off to make consciously.</p><p>An open window lets humidity reach the product, and a bath bomb reacts with moisture in the air, not just in the bath. In a humid climate or a bathroom display, that shortens the useful life noticeably. A filmed window removes that problem and introduces a plastic element that has to be separated for recycling.</p><p>If shelf life matters more than the reveal, a printed carton with a strong photograph does the same selling job with none of the exposure.</p>"
-  },
-  {
-   "h": "What the carton does not do",
-   "body": "<p>A paperboard box is not a moisture barrier. We will not describe one as moisture-resistant, because it is not, and a brand that plans shelf life around that assumption will be disappointed.</p><p>Where genuine shelf life is needed, the bomb is shrink-wrapped or heat-sealed first and the printed carton is the outer. That is two operations and two materials, and it is the only arrangement that actually works.</p>"
-  },
-  {
-   "h": "Powder and seam presentation",
-   "body": "<p>Even a well-fitted bomb sheds a little powder. Two details reduce how much of it the customer sees: a tuck-end that opens from the top rather than the side, so loose powder stays in the base, and a printed inner face in a colour close to the product, so any residue is less visible.</p><p>Neither costs much. Both change the impression on opening.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Style",
-   "value": "Straight or reverse tuck end, single cavity"
-  },
-  {
-   "label": "Sizing",
-   "value": "Measured moulded diameter plus approximately 1 mm"
-  },
-  {
-   "label": "Board",
-   "value": "16–18 pt SBS, kraft or recycled"
-  },
-  {
-   "label": "Window",
-   "value": "Optional, open or filmed"
-  },
-  {
-   "label": "Printing",
-   "value": "Full-colour CMYK, PMS spot, or 1 colour"
-  },
-  {
-   "label": "Inside print",
-   "value": "Optional — reduces the visibility of loose powder"
-  },
-  {
-   "label": "Finish",
-   "value": "Uncoated, matte or gloss lamination"
-  },
-  {
-   "label": "Moisture",
-   "value": "Paperboard is not a barrier — seal the product first if needed"
-  },
-  {
-   "label": "Ingredient panel",
-   "value": "Rear or side panel"
-  },
-  {
-   "label": "Delivery",
-   "value": "Flat and glued"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "How much clearance should a bath bomb box have?",
-   "a": "<p>About a millimetre on the measured diameter. Enough that it goes in without force, not enough that it can rotate.</p>"
-  },
-  {
-   "q": "Will the box keep my bath bombs from reacting?",
-   "a": "<p>No. Paperboard slows humidity slightly but does not exclude it. For real shelf life, seal the bomb and use the printed box as the outer.</p>"
-  },
-  {
-   "q": "Should I use a window?",
-   "a": "<p>It sells well because colour is the appeal. Weigh that against exposure to humidity through an open window, or the plastic element a filmed one adds.</p>"
-  },
-  {
-   "q": "My bombs arrive with a flat spot. What fixes it?",
-   "a": "<p>Almost always a cavity that is too large, not board that is too thin. Re-measure the finished bombs and tighten the fit before considering heavier board.</p>"
-  },
-  {
-   "q": "Can I use the same box for different sizes?",
-   "a": "<p>Only if the sizes are genuinely close. A box cut for a 2.5&nbsp;in bomb will let a 2.2&nbsp;in bomb move enough to damage it. Two dielines is usually the cheaper answer.</p>"
-  },
-  {
-   "q": "Can I pack two bombs in one carton?",
-   "a": "<p>Yes, with a divider so they cannot touch. Two bombs loose in one box abrade each other exactly as one loose bomb abrades the wall.</p>"
-  },
-  {
-   "q": "What board suits a heavier bomb?",
-   "a": "<p>18&nbsp;pt for anything over about 150&nbsp;g, or E-flute corrugated if it is going through the post. Weight is a transit problem more than a shelf one.</p>"
-  },
-  {
-   "q": "Will the box hide colour that customers want to see?",
-   "a": "<p>Yes, which is why window boxes sell well here. If you would rather avoid the exposure a window brings, a strong photograph on the front does much of the same job.</p>"
-  },
-  {
-   "q": "How do I stop powder collecting in the box?",
-   "a": "<p>Fit the cavity closely so the bomb cannot move, and specify a top-opening tuck end so any residue stays in the base rather than falling out when the box is opened.</p>"
-  },
-  {
-   "q": "Do you print inside single cartons?",
-   "a": "<p>We can, though on a plain retail carton it rarely earns the extra pass. It is worth it where the inner face is coloured close to the product, which makes any loose powder less visible.</p>"
-  },
-  {
-   "q": "Can the same box hold a bomb and a bar?",
-   "a": "<p>Only with a fitted insert holding each in its own recess. Send both measurements and we will lay it out.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/11/single-bath-bomb-packaging-wholesale.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging-wholesale.png",
-  "alt": "single bath bomb packaging wholesale",
-  "title": "single bath bomb packaging wholesale"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/11/single-bath-bomb-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging.png",
-   "alt": "single bath bomb packaging",
-   "title": "single bath bomb packaging"
-  },
-  {
-   "src": "/images/uploads/2023/11/custom-single-bath-bomb-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-single-bath-bomb-packaging.png",
-   "alt": "custom single bath bomb packaging",
-   "title": "custom single bath bomb packaging"
-  },
-  {
-   "src": "/images/uploads/2023/11/single-bath-bomb-packaging-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging-boxes.png",
-   "alt": "single bath bomb packaging boxes",
-   "title": "single bath bomb packaging boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/single-bath-bomb-packaging-wholesale.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging-wholesale.png",
-   "alt": "single bath bomb packaging wholesale",
-   "title": "single bath bomb packaging wholesale"
-  }
- ],
- "related": [
-  "bath-bomb-gift-boxes",
-  "bath-bomb-subscription-boxes",
-  "round-soap-packaging",
-  "soap-boxes-with-window"
- ],
- "date": "2023-11-08 08:11:05",
- "pitch": "<p>Single bath bomb packaging is a fit problem before it is a design problem. A bath bomb box has to hold a fragile sphere that sheds powder and reacts to moisture.</p><ul><li><strong>Cavity cut to your measured bomb</strong>, not to the mould's nominal size</li><li><strong>Snug beats strong</strong> &mdash; a tight fit in 16 pt protects better than a loose one in 24 pt</li><li><strong>Custom bath bomb packaging</strong> in kraft, white SBS or recycled board</li><li><strong>Window optional</strong>, weighed honestly against humidity and recyclability</li></ul><p>Measure several finished, dried bombs and send the largest diameter you get.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/11/single-bath-bomb-packaging.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging.png",
+      "alt": "single bath bomb packaging",
+      "title": "single bath bomb packaging"
+    },
+    {
+      "src": "/images/uploads/2023/11/custom-single-bath-bomb-packaging.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-single-bath-bomb-packaging.png",
+      "alt": "custom single bath bomb packaging",
+      "title": "custom single bath bomb packaging"
+    },
+    {
+      "src": "/images/uploads/2023/11/single-bath-bomb-packaging-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging-boxes.png",
+      "alt": "single bath bomb packaging boxes",
+      "title": "single bath bomb packaging boxes"
+    },
+    {
+      "src": "/images/uploads/2023/11/single-bath-bomb-packaging-wholesale.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/single-bath-bomb-packaging-wholesale.png",
+      "alt": "single bath bomb packaging wholesale",
+      "title": "single bath bomb packaging wholesale"
+    }
+  ],
+  "related": [
+    "bath-bomb-gift-boxes",
+    "bath-bomb-subscription-boxes",
+    "round-soap-packaging",
+    "soap-boxes-with-window"
+  ],
+  "date": "2023-11-08 08:11:05",
+  "pitch": "<p>Single bath bomb packaging is a fit problem before it is a design problem. A bath bomb box has to hold a fragile sphere that sheds powder and reacts to moisture.</p><ul><li><strong>Cavity cut to your measured bomb</strong>, not to the mould's nominal size</li><li><strong>Snug beats strong</strong> &mdash; a tight fit in 16 pt protects better than a loose one in 24 pt</li><li><strong>Custom bath bomb packaging</strong> in kraft, white SBS or recycled board</li><li><strong>Window optional</strong>, weighed honestly against humidity and recyclability</li></ul><p>Measure several finished, dried bombs and send the largest diameter you get.</p>"
 }

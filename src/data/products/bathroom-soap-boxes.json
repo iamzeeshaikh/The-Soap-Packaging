@@ -1,172 +1,176 @@
 {
- "slug": "bathroom-soap-boxes",
- "name": "Bathroom Soap Boxes",
- "category": "soap-boxes-by-industry",
- "categoryName": "Soap Packaging by Industry",
- "metaTitle": "Bathroom and Guest Soap Boxes for Hospitality",
- "metaDescription": "Packaging for small guest and bathroom soap bars in hotel volumes — wrappers, sleeves and compact cartons. Get a quote.",
- "h1": "Bathroom Soap Boxes",
- "primaryQuery": "bathroom soap boxes",
- "summary": "Compact packaging for small guest bars, quoted at hospitality volumes.",
- "intro": "<p>Bathroom soap boxes and guest amenity packaging are a different economic problem from retail soap. The bars are small &mdash; often 15 to 40&nbsp;g &mdash; the quantities are large, and the packaging has to be justifiable at a unit cost measured in cents.</p><p>That usually rules a full carton straight out. Most of what we produce for hotel soap and hospitality suppliers is a printed wrapper or a light sleeve.</p>",
- "sections": [
-  {
-   "h": "Why a carton rarely makes sense",
-   "body": "<p>A 20&nbsp;g bar in a folding carton is mostly box. The material cost is disproportionate to the product, the pack takes up storage space a housekeeping cart does not have, and the guest throws away more packaging than soap.</p><p>A wrapper covers the bar, carries the branding and costs a fraction as much. Where a carton is specified it is almost always for a premium property where the packaging is part of the room's presentation rather than a functional wrap.</p>"
+  "slug": "bathroom-soap-boxes",
+  "name": "Bathroom Soap Boxes",
+  "category": "soap-boxes-by-industry",
+  "categoryName": "Soap Packaging by Industry",
+  "metaTitle": "Bathroom and Guest Soap Boxes for Hospitality",
+  "metaDescription": "Packaging for small guest and bathroom soap bars in hotel volumes — wrappers, sleeves and compact cartons. Get a quote.",
+  "h1": "Bathroom Soap Boxes",
+  "primaryQuery": "bathroom soap boxes",
+  "summary": "Compact packaging for small guest bars, quoted at hospitality volumes.",
+  "intro": "<p>Bathroom soap boxes and guest amenity packaging are a different economic problem from retail soap. The bars are small &mdash; often 15 to 40&nbsp;g &mdash; the quantities are large, and the packaging has to be justifiable at a unit cost measured in cents.</p><p>That usually rules a full carton straight out. Most of what we produce for hotel soap and hospitality suppliers is a printed wrapper or a light sleeve.</p>",
+  "sections": [
+    {
+      "h": "Why a carton rarely makes sense",
+      "body": "<p>A 20&nbsp;g bar in a folding carton is mostly box. The material cost is disproportionate to the product, the pack takes up storage space a housekeeping cart does not have, and the guest throws away more packaging than soap.</p><p>A wrapper covers the bar, carries the branding and costs a fraction as much. Where a carton is specified it is almost always for a premium property where the packaging is part of the room's presentation rather than a functional wrap.</p>"
+    },
+    {
+      "h": "Scaling one design across an amenity range",
+      "body": "<p>Properties rarely want soap alone. The bar sits alongside shampoo, conditioner and lotion, and they need to read as one family across very different pack shapes.</p><p>The work is building an artwork system rather than designing each item. A fixed relationship between the logo, a colour band and the product name, applied at different scales, holds together far better than four separately designed packs. Decide the smallest item first &mdash; usually the soap wrapper &mdash; because whatever works there will scale up.</p>"
+    },
+    {
+      "h": "Printing at small sizes",
+      "body": "<p>A 40&nbsp;mm wrapper panel does not tolerate the detail that a retail box does. Fine serifs, thin rules and small type all suffer, particularly on uncoated stock where ink spreads into the fibre.</p><p>Keep type above 6&nbsp;pt, avoid hairline rules under 0.25&nbsp;pt, and simplify the logo if it has fine internal detail. A mark that reads at 40&nbsp;mm is a different drawing from one that reads at 200&nbsp;mm.</p>"
+    },
+    {
+      "h": "Volume and reordering",
+      "body": "<p>Hospitality runs long and repeats predictably, which is the most favourable case for unit pricing in this catalogue &mdash; the die and setup spread across a very large number of pieces.</p><p>It also makes a locked specification worth having. A stored dieline, a fixed board grade and a Pantone reference mean a reorder in twelve months matches the run before it rather than being reinterpreted. Send your annual volume with the first order and we will quote both.</p>"
+    },
+    {
+      "h": "What guests actually do with it",
+      "body": "<p>A guest bar is opened with wet hands in a bathroom. That is worth remembering when specifying finish: a soft-touch laminate marks immediately, and a heavily varnished wrapper can be slippery to open.</p><p>An uncoated or matte wrapper opens more easily, costs less and looks more appropriate for the current direction of hotel amenity design, which has moved decisively away from glossy.</p>"
+    },
+    {
+      "h": "Opening it with wet hands",
+      "body": "<p>Amenity packaging is opened in the one place where nobody has a free dry hand. That is a design constraint, not a detail. A tightly glued flow-wrap with no start point gets torn open with teeth or abandoned on the side of the bath, and a guest who cannot open the soap remembers the room for the wrong reason.</p><p>The fixes are small. A tear notch on a wrapper, a thumb cut on a carton flap, or a wrapper sealed on three sides rather than four all give a wet hand somewhere to start. Keep the finish matte or uncoated where it is going to be gripped &mdash; a fully gloss-laminated wrapper is genuinely slippery once it is damp. And check the opened packaging as well as the closed one: whatever is left in the hand is what gets put down on a marble surface, so a wrapper that tears into two clean halves reads better than one that shreds.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Recommended format",
+      "value": "Printed wrapper or light sleeve"
+    },
+    {
+      "label": "Bar sizes",
+      "value": "Typically 15–40 g guest bars"
+    },
+    {
+      "label": "Stock",
+      "value": "80–120 gsm paper for wraps; 12–14 pt board for sleeves"
+    },
+    {
+      "label": "Printing",
+      "value": "1–2 colour; CMYK where the design needs it"
+    },
+    {
+      "label": "Minimum type size",
+      "value": "6 pt, larger on uncoated stock"
+    },
+    {
+      "label": "Finish",
+      "value": "Uncoated or matte — gloss and soft-touch are poor choices here"
+    },
+    {
+      "label": "Range consistency",
+      "value": "Artwork system scaled from the smallest item up"
+    },
+    {
+      "label": "Specification",
+      "value": "Dieline and Pantone stored for repeat runs"
+    },
+    {
+      "label": "Cartons",
+      "value": "Available where presentation justifies the cost"
+    },
+    {
+      "label": "Delivery",
+      "value": "Flat, in banded stacks"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do hotel soaps need a box?",
+      "a": "<p>Usually not. At 15&ndash;40&nbsp;g the carton costs more than it contributes. A printed wrapper or light sleeve does the job at a fraction of the unit cost.</p>"
+    },
+    {
+      "q": "Can you match our existing amenity range?",
+      "a": "<p>Yes. Send a sample of the current packs and the artwork files. Matching an existing family is easier than starting fresh, and printing the whole range together improves consistency further.</p>"
+    },
+    {
+      "q": "How small can the printed detail be?",
+      "a": "<p>Keep type above 6&nbsp;pt and avoid rules below 0.25&nbsp;pt, particularly on uncoated stock. A logo with fine internal detail often needs a simplified version at this scale.</p>"
+    },
+    {
+      "q": "Do you quote for large recurring volumes?",
+      "a": "<p>Yes, and it is the case where unit pricing is most favourable. Send the annual volume as well as the first order quantity so both can be quoted.</p>"
+    },
+    {
+      "q": "What finish suits a bathroom environment?",
+      "a": "<p>Uncoated or matte. Soft-touch marks immediately with wet or oily hands, and a heavy gloss varnish makes a small wrapper harder to grip and open.</p>"
+    },
+    {
+      "q": "What is the smallest bar you can wrap?",
+      "a": "<p>We regularly wrap 15&nbsp;g guest bars. Below that the printable area gets tight enough that the artwork has to be simplified rather than scaled.</p>"
+    },
+    {
+      "q": "Can you print in more than one language?",
+      "a": "<p>Yes. For a property group serving several markets, running the language variants together on one digital order is cheaper and more consistent than separate runs.</p>"
+    },
+    {
+      "q": "Do you supply matching shampoo and lotion packaging?",
+      "a": "<p>We produce the printed cartons, wrappers and labels. Build the artwork system from the soap wrapper up &mdash; whatever works at the smallest size will scale to the rest.</p>"
+    },
+    {
+      "q": "How do we keep reorders identical?",
+      "a": "<p>A stored dieline, a fixed board grade and a Pantone reference. With those on file a run in twelve months matches the one before it rather than being reinterpreted.</p>"
+    },
+    {
+      "q": "Is a carton ever worth it for a guest bar?",
+      "a": "<p>At a premium property where the packaging is part of the room's presentation, yes. Functionally, a 20&nbsp;g bar in a carton is mostly box.</p>"
+    },
+    {
+      "q": "What finish survives a humid bathroom?",
+      "a": "<p>The pack is opened within days of being placed, so humidity is rarely the issue. Choose uncoated or matte for grip &mdash; a heavily varnished wrapper is harder to open with wet hands.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/11/printed-bathroom-soap-boxes.webp",
+    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-bathroom-soap-boxes.png",
+    "alt": "printed bathroom soap boxes",
+    "title": "printed bathroom soap boxes"
   },
-  {
-   "h": "Scaling one design across an amenity range",
-   "body": "<p>Properties rarely want soap alone. The bar sits alongside shampoo, conditioner and lotion, and they need to read as one family across very different pack shapes.</p><p>The work is building an artwork system rather than designing each item. A fixed relationship between the logo, a colour band and the product name, applied at different scales, holds together far better than four separately designed packs. Decide the smallest item first &mdash; usually the soap wrapper &mdash; because whatever works there will scale up.</p>"
-  },
-  {
-   "h": "Printing at small sizes",
-   "body": "<p>A 40&nbsp;mm wrapper panel does not tolerate the detail that a retail box does. Fine serifs, thin rules and small type all suffer, particularly on uncoated stock where ink spreads into the fibre.</p><p>Keep type above 6&nbsp;pt, avoid hairline rules under 0.25&nbsp;pt, and simplify the logo if it has fine internal detail. A mark that reads at 40&nbsp;mm is a different drawing from one that reads at 200&nbsp;mm.</p>"
-  },
-  {
-   "h": "Volume and reordering",
-   "body": "<p>Hospitality runs long and repeats predictably, which is the most favourable case for unit pricing in this catalogue &mdash; the die and setup spread across a very large number of pieces.</p><p>It also makes a locked specification worth having. A stored dieline, a fixed board grade and a Pantone reference mean a reorder in twelve months matches the run before it rather than being reinterpreted. Send your annual volume with the first order and we will quote both.</p>"
-  },
-  {
-   "h": "What guests actually do with it",
-   "body": "<p>A guest bar is opened with wet hands in a bathroom. That is worth remembering when specifying finish: a soft-touch laminate marks immediately, and a heavily varnished wrapper can be slippery to open.</p><p>An uncoated or matte wrapper opens more easily, costs less and looks more appropriate for the current direction of hotel amenity design, which has moved decisively away from glossy.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Recommended format",
-   "value": "Printed wrapper or light sleeve"
-  },
-  {
-   "label": "Bar sizes",
-   "value": "Typically 15–40 g guest bars"
-  },
-  {
-   "label": "Stock",
-   "value": "80–120 gsm paper for wraps; 12–14 pt board for sleeves"
-  },
-  {
-   "label": "Printing",
-   "value": "1–2 colour; CMYK where the design needs it"
-  },
-  {
-   "label": "Minimum type size",
-   "value": "6 pt, larger on uncoated stock"
-  },
-  {
-   "label": "Finish",
-   "value": "Uncoated or matte — gloss and soft-touch are poor choices here"
-  },
-  {
-   "label": "Range consistency",
-   "value": "Artwork system scaled from the smallest item up"
-  },
-  {
-   "label": "Specification",
-   "value": "Dieline and Pantone stored for repeat runs"
-  },
-  {
-   "label": "Cartons",
-   "value": "Available where presentation justifies the cost"
-  },
-  {
-   "label": "Delivery",
-   "value": "Flat, in banded stacks"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "Do hotel soaps need a box?",
-   "a": "<p>Usually not. At 15&ndash;40&nbsp;g the carton costs more than it contributes. A printed wrapper or light sleeve does the job at a fraction of the unit cost.</p>"
-  },
-  {
-   "q": "Can you match our existing amenity range?",
-   "a": "<p>Yes. Send a sample of the current packs and the artwork files. Matching an existing family is easier than starting fresh, and printing the whole range together improves consistency further.</p>"
-  },
-  {
-   "q": "How small can the printed detail be?",
-   "a": "<p>Keep type above 6&nbsp;pt and avoid rules below 0.25&nbsp;pt, particularly on uncoated stock. A logo with fine internal detail often needs a simplified version at this scale.</p>"
-  },
-  {
-   "q": "Do you quote for large recurring volumes?",
-   "a": "<p>Yes, and it is the case where unit pricing is most favourable. Send the annual volume as well as the first order quantity so both can be quoted.</p>"
-  },
-  {
-   "q": "What finish suits a bathroom environment?",
-   "a": "<p>Uncoated or matte. Soft-touch marks immediately with wet or oily hands, and a heavy gloss varnish makes a small wrapper harder to grip and open.</p>"
-  },
-  {
-   "q": "What is the smallest bar you can wrap?",
-   "a": "<p>We regularly wrap 15&nbsp;g guest bars. Below that the printable area gets tight enough that the artwork has to be simplified rather than scaled.</p>"
-  },
-  {
-   "q": "Can you print in more than one language?",
-   "a": "<p>Yes. For a property group serving several markets, running the language variants together on one digital order is cheaper and more consistent than separate runs.</p>"
-  },
-  {
-   "q": "Do you supply matching shampoo and lotion packaging?",
-   "a": "<p>We produce the printed cartons, wrappers and labels. Build the artwork system from the soap wrapper up &mdash; whatever works at the smallest size will scale to the rest.</p>"
-  },
-  {
-   "q": "How do we keep reorders identical?",
-   "a": "<p>A stored dieline, a fixed board grade and a Pantone reference. With those on file a run in twelve months matches the one before it rather than being reinterpreted.</p>"
-  },
-  {
-   "q": "Is a carton ever worth it for a guest bar?",
-   "a": "<p>At a premium property where the packaging is part of the room's presentation, yes. Functionally, a 20&nbsp;g bar in a carton is mostly box.</p>"
-  },
-  {
-   "q": "What finish survives a humid bathroom?",
-   "a": "<p>The pack is opened within days of being placed, so humidity is rarely the issue. Choose uncoated or matte for grip &mdash; a heavily varnished wrapper is harder to open with wet hands.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/11/printed-bathroom-soap-boxes.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-bathroom-soap-boxes.png",
-  "alt": "printed bathroom soap boxes",
-  "title": "printed bathroom soap boxes"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/11/bathroom-soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bathroom-soap-boxes.png",
-   "alt": "bathroom soap boxes",
-   "title": "bathroom soap boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/custom-bathroom-soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-bathroom-soap-boxes.png",
-   "alt": "custom bathroom soap boxes",
-   "title": "custom bathroom soap boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/printed-bathroom-soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-bathroom-soap-boxes.png",
-   "alt": "printed bathroom soap boxes",
-   "title": "printed bathroom soap boxes"
-  }
- ],
- "related": [
-  "custom-soap-wrappers",
-  "private-soap-labels",
-  "soap-sleeve-packaging",
-  "hand-soap-sticker"
- ],
- "date": "2023-11-16 07:15:33",
- "pitch": "<p>Bathroom soap boxes and guest amenity packaging are a volume problem. The bars are small, the quantities are large, and the packaging must justify itself at a unit cost measured in cents.</p><ul><li><strong>Wrappers and light sleeves</strong> &mdash; a carton on a 20 g hotel soap bar is mostly box</li><li><strong>Artwork that scales</strong> across soap, shampoo, conditioner and lotion as one family</li><li><strong>Built for small print</strong>, with type and rules sized to survive a 40 mm panel</li><li><strong>Locked specification</strong> so a reorder in twelve months matches the run before it</li></ul><p>Send your annual volume with the first order quantity and we will quote both.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/11/bathroom-soap-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bathroom-soap-boxes.png",
+      "alt": "bathroom soap boxes",
+      "title": "bathroom soap boxes"
+    },
+    {
+      "src": "/images/uploads/2023/11/custom-bathroom-soap-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-bathroom-soap-boxes.png",
+      "alt": "custom bathroom soap boxes",
+      "title": "custom bathroom soap boxes"
+    },
+    {
+      "src": "/images/uploads/2023/11/printed-bathroom-soap-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-bathroom-soap-boxes.png",
+      "alt": "printed bathroom soap boxes",
+      "title": "printed bathroom soap boxes"
+    }
+  ],
+  "related": [
+    "custom-soap-wrappers",
+    "private-soap-labels",
+    "soap-sleeve-packaging",
+    "hand-soap-sticker"
+  ],
+  "date": "2023-11-16 07:15:33",
+  "pitch": "<p>Bathroom soap boxes and guest amenity packaging are a volume problem. The bars are small, the quantities are large, and the packaging must justify itself at a unit cost measured in cents.</p><ul><li><strong>Wrappers and light sleeves</strong> &mdash; a carton on a 20 g hotel soap bar is mostly box</li><li><strong>Artwork that scales</strong> across soap, shampoo, conditioner and lotion as one family</li><li><strong>Built for small print</strong>, with type and rules sized to survive a 40 mm panel</li><li><strong>Locked specification</strong> so a reorder in twelve months matches the run before it</li></ul><p>Send your annual volume with the first order quantity and we will quote both.</p>"
 }

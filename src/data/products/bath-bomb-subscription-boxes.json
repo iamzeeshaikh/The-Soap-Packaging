@@ -1,178 +1,182 @@
 {
- "slug": "bath-bomb-subscription-boxes",
- "name": "Bath Bomb Subscription Boxes",
- "category": "custom-bath-bomb-boxes",
- "categoryName": "Bath Bomb Packaging",
- "metaTitle": "Bath Bomb Subscription Boxes Built for the Post",
- "metaDescription": "Subscription mailers for bath bombs — corrugated construction and fitted inserts that survive a courier network. Get a quote.",
- "h1": "Bath Bomb Subscription Boxes",
- "primaryQuery": "bath bomb subscription box",
- "summary": "Mailer-strength packaging that survives couriers and opens like a gift.",
- "intro": "<p>Bath bomb subscription boxes have to do two contradictory things. They have to survive a courier network with no outer protection and no careful handling, and they have to look like something worth opening when they arrive.</p><p>Most subscription packaging failures come from solving only one. A retail gift box posted bare arrives crushed; a plain brown mailer arrives intact and feels like a delivery rather than a gift.</p>",
- "sections": [
-  {
-   "h": "Corrugated is not optional",
-   "body": "<p>A folding carton in solid board is a retail pack. Put it through a sorting facility unaccompanied and it will arrive with crushed corners.</p><p>E-flute corrugated adds a fluted inner wall, roughly 1.5&nbsp;mm thick, that absorbs compression and impact while still printing well when litho-laminated. It is the minimum specification for anything posted on its own, and the difference in damage rates is not marginal.</p>"
+  "slug": "bath-bomb-subscription-boxes",
+  "name": "Bath Bomb Subscription Boxes",
+  "category": "custom-bath-bomb-boxes",
+  "categoryName": "Bath Bomb Packaging",
+  "metaTitle": "Bath Bomb Subscription Boxes Built for the Post",
+  "metaDescription": "Subscription mailers for bath bombs — corrugated construction and fitted inserts that survive a courier network. Get a quote.",
+  "h1": "Bath Bomb Subscription Boxes",
+  "primaryQuery": "bath bomb subscription box",
+  "summary": "Mailer-strength packaging that survives couriers and opens like a gift.",
+  "intro": "<p>Bath bomb subscription boxes have to do two contradictory things. They have to survive a courier network with no outer protection and no careful handling, and they have to look like something worth opening when they arrive.</p><p>Most subscription packaging failures come from solving only one. A retail gift box posted bare arrives crushed; a plain brown mailer arrives intact and feels like a delivery rather than a gift.</p>",
+  "sections": [
+    {
+      "h": "Corrugated is not optional",
+      "body": "<p>A folding carton in solid board is a retail pack. Put it through a sorting facility unaccompanied and it will arrive with crushed corners.</p><p>E-flute corrugated adds a fluted inner wall, roughly 1.5&nbsp;mm thick, that absorbs compression and impact while still printing well when litho-laminated. It is the minimum specification for anything posted on its own, and the difference in damage rates is not marginal.</p>"
+    },
+    {
+      "h": "The corner drop is the real threat",
+      "body": "<p>Testing consistently shows the damaging event is not a box being squashed under weight. It is being dropped onto a corner from about a metre.</p><p>What protects against that is not thicker walls. It is an insert that holds the product away from the walls and corners, so the impact is absorbed by the box rather than transmitted into a bath bomb. A fitted insert in E-flute outperforms a heavier box with loose fill by a wide margin.</p>"
+    },
+    {
+      "h": "Designing the opening",
+      "body": "<p>Subscribers photograph the unboxing. It is the closest thing to free marketing a subscription business gets, and it is entirely determined by choices you make on the dieline.</p><ul><li>A tear strip gives a clean edge and removes the scissors.</li><li>Printing the inside of the lid puts your message in the first frame.</li><li>An insert that presents the contents in order controls what is seen first.</li></ul><p>All three are cheap relative to the acquisition cost of a subscriber.</p>"
+    },
+    {
+      "h": "Sizing to the postal tariff",
+      "body": "<p>Carrier pricing moves in steps, not smoothly. A box a few millimetres over a dimensional threshold can cost materially more to send, every month, for the life of the subscription.</p><p>It is worth designing to the tariff rather than to the product. Send us the carrier and service you use along with the contents, and we will size the box to sit inside the band rather than just outside it.</p>"
+    },
+    {
+      "h": "Reordering and variation",
+      "body": "<p>Subscription packaging is a repeat purchase, which changes the economics. A single die and a long run of a consistent outer box, with the monthly variation carried on a printed insert card or a sticker, is far cheaper than reprinting the box every cycle.</p><p>It also means one stored dieline and a predictable reorder rather than a new specification every month.</p>"
+    },
+    {
+      "h": "Two ways to print a corrugated mailer",
+      "body": "<p>Corrugated can be printed directly or laminated. Direct print puts ink straight onto the fluted board on a flexo press. It is the cheaper route, it is right for one or two colours and bold shapes, and it is what most plain branded mailers use. What it will not do is fine detail or photography &mdash; the flutes underneath show through as faint ribbing, and small type fills in.</p><p>Litho lamination prints a paper sheet on a conventional offset press and glues it to the corrugated afterwards. You get the same quality as a folding carton on a box strong enough to post, which is why nearly every subscription box with photography on the lid is made this way. It costs more per unit and it adds a step to the schedule, so it makes sense at higher volumes or where the box is doing the unboxing work. If the artwork is a logo and a colour, direct print and spend the difference on the <a href=\"/product/single-bath-bomb-packaging/\">individual bath bomb packaging</a> inside.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Construction",
+      "value": "E-flute corrugated mailer, roughly 1.5 mm wall"
+    },
+    {
+      "label": "Style",
+      "value": "Roll-end tuck front, or lid and base"
+    },
+    {
+      "label": "Insert",
+      "value": "Fitted die-cut board holding product clear of the walls"
+    },
+    {
+      "label": "Printing",
+      "value": "Litho-laminated for full colour, or direct print"
+    },
+    {
+      "label": "Inside print",
+      "value": "Recommended — the lid interior is the first thing seen"
+    },
+    {
+      "label": "Opening",
+      "value": "Tear strip optional"
+    },
+    {
+      "label": "Sizing",
+      "value": "Designed to sit inside your carrier's dimensional band"
+    },
+    {
+      "label": "Finish",
+      "value": "Uncoated, matte or gloss"
+    },
+    {
+      "label": "Monthly variation",
+      "value": "Carried on an insert card, not by reprinting the box"
+    },
+    {
+      "label": "Delivery",
+      "value": "Flat, with inserts flat-packed"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I post a normal retail box?",
+      "a": "<p>Not on its own. A solid-board carton will arrive with crushed corners. Either specify corrugated construction or pack the retail box inside a separate mailer.</p>"
+    },
+    {
+      "q": "How much protection do bath bombs need in the post?",
+      "a": "<p>More than soap does, and the protection has to come from the insert rather than the walls. Holding each bomb clear of the corners is what prevents damage on a drop.</p>"
+    },
+    {
+      "q": "Should the box be printed on the outside?",
+      "a": "<p>It is a real trade-off. A branded box is marketing on every doorstep and it also tells anyone who sees it what is inside. Some subscription businesses deliberately ship plain outers for that reason.</p>"
+    },
+    {
+      "q": "How do I change the design each month?",
+      "a": "<p>Do not reprint the box. Keep one printed outer on a long run and carry the monthly change on an insert card or a sticker. It costs a fraction as much and the die is already made.</p>"
+    },
+    {
+      "q": "Will you size the box to my shipping rates?",
+      "a": "<p>Yes &mdash; send the carrier and service alongside the contents. Carrier pricing moves in steps, and a few millimetres either side of a threshold changes the cost of every shipment you send.</p>"
+    },
+    {
+      "q": "What is the strongest box that still posts cheaply?",
+      "a": "<p>E-flute corrugated sized to sit just inside your carrier's dimensional band. Strength and tariff are separate decisions, and the second one repeats every month.</p>"
+    },
+    {
+      "q": "Should the insert change with the contents?",
+      "a": "<p>Design it to a range rather than a single configuration where you can. Cavities sized to a size band survive a change of product; cavities cut to one item mean a new die every time you swap something.</p>"
+    },
+    {
+      "q": "How far ahead should I order?",
+      "a": "<p>Order the outer box in a long run covering several months, since it does not date. Order the monthly insert cards against a near-term forecast, since they are cheap and worthless once the month passes.</p>"
+    },
+    {
+      "q": "Is a tear strip worth the cost?",
+      "a": "<p>On a subscription, usually. It removes the scissors, which removes the risk of a blade through the contents, and it gives a clean edge in every unboxing photograph.</p>"
+    },
+    {
+      "q": "Can I print a different message each month?",
+      "a": "<p>On an insert card, yes, and cheaply. On the box itself it means a fresh setup and a fresh minimum every cycle, which is the most expensive way to run a subscription.</p>"
+    },
+    {
+      "q": "What size box do most soap subscriptions use?",
+      "a": "<p>There is no standard, because the tariff bands differ by carrier and service. Tell us who you ship with and we will work the dimensions back from the band rather than guessing.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/11/bath-bomb-subscription-packaging-boxes.webp",
+    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bath-bomb-subscription-packaging-boxes.png",
+    "alt": "bath bomb subscription packaging boxes",
+    "title": "bath bomb subscription packaging boxes"
   },
-  {
-   "h": "The corner drop is the real threat",
-   "body": "<p>Testing consistently shows the damaging event is not a box being squashed under weight. It is being dropped onto a corner from about a metre.</p><p>What protects against that is not thicker walls. It is an insert that holds the product away from the walls and corners, so the impact is absorbed by the box rather than transmitted into a bath bomb. A fitted insert in E-flute outperforms a heavier box with loose fill by a wide margin.</p>"
-  },
-  {
-   "h": "Designing the opening",
-   "body": "<p>Subscribers photograph the unboxing. It is the closest thing to free marketing a subscription business gets, and it is entirely determined by choices you make on the dieline.</p><ul><li>A tear strip gives a clean edge and removes the scissors.</li><li>Printing the inside of the lid puts your message in the first frame.</li><li>An insert that presents the contents in order controls what is seen first.</li></ul><p>All three are cheap relative to the acquisition cost of a subscriber.</p>"
-  },
-  {
-   "h": "Sizing to the postal tariff",
-   "body": "<p>Carrier pricing moves in steps, not smoothly. A box a few millimetres over a dimensional threshold can cost materially more to send, every month, for the life of the subscription.</p><p>It is worth designing to the tariff rather than to the product. Send us the carrier and service you use along with the contents, and we will size the box to sit inside the band rather than just outside it.</p>"
-  },
-  {
-   "h": "Reordering and variation",
-   "body": "<p>Subscription packaging is a repeat purchase, which changes the economics. A single die and a long run of a consistent outer box, with the monthly variation carried on a printed insert card or a sticker, is far cheaper than reprinting the box every cycle.</p><p>It also means one stored dieline and a predictable reorder rather than a new specification every month.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Construction",
-   "value": "E-flute corrugated mailer, roughly 1.5 mm wall"
-  },
-  {
-   "label": "Style",
-   "value": "Roll-end tuck front, or lid and base"
-  },
-  {
-   "label": "Insert",
-   "value": "Fitted die-cut board holding product clear of the walls"
-  },
-  {
-   "label": "Printing",
-   "value": "Litho-laminated for full colour, or direct print"
-  },
-  {
-   "label": "Inside print",
-   "value": "Recommended — the lid interior is the first thing seen"
-  },
-  {
-   "label": "Opening",
-   "value": "Tear strip optional"
-  },
-  {
-   "label": "Sizing",
-   "value": "Designed to sit inside your carrier's dimensional band"
-  },
-  {
-   "label": "Finish",
-   "value": "Uncoated, matte or gloss"
-  },
-  {
-   "label": "Monthly variation",
-   "value": "Carried on an insert card, not by reprinting the box"
-  },
-  {
-   "label": "Delivery",
-   "value": "Flat, with inserts flat-packed"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "Can I post a normal retail box?",
-   "a": "<p>Not on its own. A solid-board carton will arrive with crushed corners. Either specify corrugated construction or pack the retail box inside a separate mailer.</p>"
-  },
-  {
-   "q": "How much protection do bath bombs need in the post?",
-   "a": "<p>More than soap does, and the protection has to come from the insert rather than the walls. Holding each bomb clear of the corners is what prevents damage on a drop.</p>"
-  },
-  {
-   "q": "Should the box be printed on the outside?",
-   "a": "<p>It is a real trade-off. A branded box is marketing on every doorstep and it also tells anyone who sees it what is inside. Some subscription businesses deliberately ship plain outers for that reason.</p>"
-  },
-  {
-   "q": "How do I change the design each month?",
-   "a": "<p>Do not reprint the box. Keep one printed outer on a long run and carry the monthly change on an insert card or a sticker. It costs a fraction as much and the die is already made.</p>"
-  },
-  {
-   "q": "Will you size the box to my shipping rates?",
-   "a": "<p>Yes &mdash; send the carrier and service alongside the contents. Carrier pricing moves in steps, and a few millimetres either side of a threshold changes the cost of every shipment you send.</p>"
-  },
-  {
-   "q": "What is the strongest box that still posts cheaply?",
-   "a": "<p>E-flute corrugated sized to sit just inside your carrier's dimensional band. Strength and tariff are separate decisions, and the second one repeats every month.</p>"
-  },
-  {
-   "q": "Should the insert change with the contents?",
-   "a": "<p>Design it to a range rather than a single configuration where you can. Cavities sized to a size band survive a change of product; cavities cut to one item mean a new die every time you swap something.</p>"
-  },
-  {
-   "q": "How far ahead should I order?",
-   "a": "<p>Order the outer box in a long run covering several months, since it does not date. Order the monthly insert cards against a near-term forecast, since they are cheap and worthless once the month passes.</p>"
-  },
-  {
-   "q": "Is a tear strip worth the cost?",
-   "a": "<p>On a subscription, usually. It removes the scissors, which removes the risk of a blade through the contents, and it gives a clean edge in every unboxing photograph.</p>"
-  },
-  {
-   "q": "Can I print a different message each month?",
-   "a": "<p>On an insert card, yes, and cheaply. On the box itself it means a fresh setup and a fresh minimum every cycle, which is the most expensive way to run a subscription.</p>"
-  },
-  {
-   "q": "What size box do most soap subscriptions use?",
-   "a": "<p>There is no standard, because the tariff bands differ by carrier and service. Tell us who you ship with and we will work the dimensions back from the band rather than guessing.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/11/bath-bomb-subscription-packaging-boxes.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bath-bomb-subscription-packaging-boxes.png",
-  "alt": "bath bomb subscription packaging boxes",
-  "title": "bath bomb subscription packaging boxes"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/11/bath-bomb-subscription-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bath-bomb-subscription-boxes.png",
-   "alt": "bath bomb subscription boxes",
-   "title": "bath bomb subscription boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/custom-bath-bomb-subscription-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-bath-bomb-subscription-boxes.png",
-   "alt": "custom bath bomb subscription boxes",
-   "title": "custom bath bomb subscription boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/custom-bath-bomb-subscription-packaging-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-bath-bomb-subscription-packaging-boxes.png",
-   "alt": "custom bath bomb subscription packaging boxes",
-   "title": "custom bath bomb subscription packaging boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/bath-bomb-subscription-packaging-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bath-bomb-subscription-packaging-boxes.png",
-   "alt": "bath bomb subscription packaging boxes",
-   "title": "bath bomb subscription packaging boxes"
-  }
- ],
- "related": [
-  "bath-bomb-gift-boxes",
-  "single-bath-bomb-packaging",
-  "soap-display-boxes",
-  "soap-gift-boxes"
- ],
- "date": "2023-11-08 08:54:17",
- "pitch": "<p>Bath bomb subscription boxes must survive a courier network with nobody being careful, and still feel like a gift at the other end. Those two pull in opposite directions.</p><ul><li><strong>E-flute corrugated</strong>, the minimum for bath bomb packaging posted without an outer</li><li><strong>Insert holding contents clear of the corners</strong> &mdash; the drop breaks things, not the squeeze</li><li><strong>Sized to your carrier's tariff band</strong>, which saves money on every shipment forever</li><li><strong>Monthly change on an insert card</strong>, so you never reprint the box itself</li></ul><p>Send your contents list and carrier, and we will work the dimensions back from the band.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/11/bath-bomb-subscription-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bath-bomb-subscription-boxes.png",
+      "alt": "bath bomb subscription boxes",
+      "title": "bath bomb subscription boxes"
+    },
+    {
+      "src": "/images/uploads/2023/11/custom-bath-bomb-subscription-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-bath-bomb-subscription-boxes.png",
+      "alt": "custom bath bomb subscription boxes",
+      "title": "custom bath bomb subscription boxes"
+    },
+    {
+      "src": "/images/uploads/2023/11/custom-bath-bomb-subscription-packaging-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-bath-bomb-subscription-packaging-boxes.png",
+      "alt": "custom bath bomb subscription packaging boxes",
+      "title": "custom bath bomb subscription packaging boxes"
+    },
+    {
+      "src": "/images/uploads/2023/11/bath-bomb-subscription-packaging-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/bath-bomb-subscription-packaging-boxes.png",
+      "alt": "bath bomb subscription packaging boxes",
+      "title": "bath bomb subscription packaging boxes"
+    }
+  ],
+  "related": [
+    "bath-bomb-gift-boxes",
+    "single-bath-bomb-packaging",
+    "soap-display-boxes",
+    "soap-gift-boxes"
+  ],
+  "date": "2023-11-08 08:54:17",
+  "pitch": "<p>Bath bomb subscription boxes must survive a courier network with nobody being careful, and still feel like a gift at the other end. Those two pull in opposite directions.</p><ul><li><strong>E-flute corrugated</strong>, the minimum for bath bomb packaging posted without an outer</li><li><strong>Insert holding contents clear of the corners</strong> &mdash; the drop breaks things, not the squeeze</li><li><strong>Sized to your carrier's tariff band</strong>, which saves money on every shipment forever</li><li><strong>Monthly change on an insert card</strong>, so you never reprint the box itself</li></ul><p>Send your contents list and carrier, and we will work the dimensions back from the band.</p>"
 }

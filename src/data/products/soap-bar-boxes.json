@@ -1,174 +1,178 @@
 {
- "slug": "soap-bar-boxes",
- "name": "Soap Bar Boxes",
- "category": "custom-soap-boxes",
- "categoryName": "Custom Soap Boxes",
- "metaTitle": "Custom Soap Bar Boxes, Tuck-End Folding Cartons",
- "metaDescription": "Folding cartons for single soap bars, cut to your dimensions in kraft, white or recycled board. Ships flat and glued. Get a quote.",
- "h1": "Soap Bar Boxes",
- "primaryQuery": "soap bar boxes",
- "summary": "The standard folding carton for a single bar — the baseline everything else is measured against.",
- "intro": "<p>Soap bar boxes are the default. A tuck-end folding carton holding one bar, printed on the outside, shipped flat and glued. Almost every other item in this catalogue is a variation on this soap bar packaging or a reaction against it.</p><p>Because it is the baseline, it is also the cheapest per unit at any given quantity, and the fastest thing to hand-pack. If you are unsure what you need, start here and add complexity only where it does something.</p>",
- "sections": [
-  {
-   "h": "Straight or reverse tuck",
-   "body": "<p>On a straight tuck end, both closure flaps fold in from the same side. It uses slightly less board, costs marginally less and is quickest to close by hand.</p><p>On a reverse tuck end, the flaps fold from opposite sides. The box sits squarer on a shelf, resists popping open under its own spring, and looks more deliberate from the front. For anything going on a retail shelf, reverse tuck is worth the small difference.</p>"
+  "slug": "soap-bar-boxes",
+  "name": "Soap Bar Boxes",
+  "category": "custom-soap-boxes",
+  "categoryName": "Custom Soap Boxes",
+  "metaTitle": "Custom Soap Bar Boxes, Tuck-End Folding Cartons",
+  "metaDescription": "Folding cartons for single soap bars, cut to your dimensions in kraft, white or recycled board. Ships flat and glued. Get a quote.",
+  "h1": "Soap Bar Boxes",
+  "primaryQuery": "soap bar boxes",
+  "summary": "The standard folding carton for a single bar — the baseline everything else is measured against.",
+  "intro": "<p>Soap bar boxes are the default. A tuck-end folding carton holding one bar, printed on the outside, shipped flat and glued. Almost every other item in this catalogue is a variation on this soap bar packaging or a reaction against it.</p><p>Because it is the baseline, it is also the cheapest per unit at any given quantity, and the fastest thing to hand-pack. If you are unsure what you need, start here and add complexity only where it does something.</p>",
+  "sections": [
+    {
+      "h": "Straight or reverse tuck",
+      "body": "<p>On a straight tuck end, both closure flaps fold in from the same side. It uses slightly less board, costs marginally less and is quickest to close by hand.</p><p>On a reverse tuck end, the flaps fold from opposite sides. The box sits squarer on a shelf, resists popping open under its own spring, and looks more deliberate from the front. For anything going on a retail shelf, reverse tuck is worth the small difference.</p>"
+    },
+    {
+      "h": "Getting the depth right",
+      "body": "<p>Length and width are the easy dimensions. Depth is where boxes go wrong, because it is the axis people measure least carefully and the one that changes most as a bar cures.</p><p>Measure the thickest point, not an average. A bar with a textured or domed top is thicker in the middle than at the edges, and a box built to the edge measurement will bulge. We add 1&ndash;3&nbsp;mm on depth for exactly this reason.</p>"
+    },
+    {
+      "h": "Panels available for print",
+      "body": "<p>A tuck-end carton gives you five usable printed surfaces: front, back, two sides and the top flap. That is the practical advantage over a sleeve.</p><p>The conventional allocation is brand and scent on the front, ingredients and net weight on the back, business details and batch code on one side, and the barcode on the other. Keep the barcode on a flat panel with clear space around it &mdash; codes printed across a crease do not scan reliably.</p>"
+    },
+    {
+      "h": "Board weight for a single bar",
+      "body": "<p>14&nbsp;pt is adequate for a light bar in a small carton. 16&nbsp;pt is the usual choice and feels appreciably more solid when picked up. 18&nbsp;pt suits heavier bars over about 140&nbsp;g, or any box with a window cut in it.</p><p>Going beyond 24&nbsp;pt for a single bar is money spent on stiffness the product does not need. If the concern is transit rather than shelf feel, corrugated construction does more than extra points of solid board.</p>"
+    },
+    {
+      "h": "Flat-packed, and how they go together",
+      "body": "<p>Cartons arrive flat, creased and glued along one seam. You square the tube, fold in the dust flaps, tuck the bottom, drop the bar in and tuck the top. There is no tape and no tool. The first few are slow; after a hundred you will be at roughly six to ten seconds a box, which is the number worth using when you plan a packing session.</p><p>Two things make that faster. A crease that has been properly scored folds without being coaxed, so the board weight and the score depth matter more to your packing time than they do to the finished look. And a reverse tuck &mdash; where the two tucks fold from opposite panels &mdash; is easier to close one-handed than a straight tuck, because the box does not spring open while you are reaching for the bar. If you are packing thousands, ask for a locking bottom rather than a plain tuck; it takes one extra fold and it will not drop the bar out on a shop floor.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Style",
+      "value": "Straight or reverse tuck end"
+    },
+    {
+      "label": "Board",
+      "value": "14–24 pt kraft, white SBS or recycled"
+    },
+    {
+      "label": "Fit allowance",
+      "value": "1–2 mm on length and width, 1–3 mm on depth"
+    },
+    {
+      "label": "Printed panels",
+      "value": "Front, back, two sides, top flap"
+    },
+    {
+      "label": "Printing",
+      "value": "1 colour, CMYK or PMS spot"
+    },
+    {
+      "label": "Finish",
+      "value": "Uncoated, matte or gloss lamination"
+    },
+    {
+      "label": "Barcode",
+      "value": "Flat panel with quiet zone; never across a crease"
+    },
+    {
+      "label": "Options",
+      "value": "Die-cut window, auto-lock bottom, inside print"
+    },
+    {
+      "label": "Assembly",
+      "value": "Ships flat and glued"
+    },
+    {
+      "label": "Ingredient panel",
+      "value": "Rear panel"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Straight or reverse tuck for retail?",
+      "a": "<p>Reverse tuck. It sits squarer, holds closed more reliably and looks more considered from the front, for very little extra cost.</p>"
+    },
+    {
+      "q": "How much clearance should the box have?",
+      "a": "<p>Roughly 1&ndash;2&nbsp;mm on length and width, 1&ndash;3&nbsp;mm on depth, measured from a fully cured bar at its thickest point.</p>"
+    },
+    {
+      "q": "Do the boxes come assembled?",
+      "a": "<p>They ship flat and glued along the side seam. You pop them open and tuck the flaps. Shipping them made up means paying freight on air.</p>"
+    },
+    {
+      "q": "Can I print inside the box?",
+      "a": "<p>Yes, as a second side on press. On a plain retail carton it rarely earns the cost; on a gift item it often does.</p>"
+    },
+    {
+      "q": "What thickness do I need?",
+      "a": "<p>16&nbsp;pt suits most single bars. Move to 18&nbsp;pt for heavier bars or if the box has a window. The <a href=\"/soap-box-materials-and-board-thickness-guide/\">board thickness guide</a> has the detail.</p>"
+    },
+    {
+      "q": "Which tuck style packs fastest by hand?",
+      "a": "<p>Straight tuck end. Both flaps fold the same way, so there is no turning the box between closures. Over a few thousand units that difference is real.</p>"
+    },
+    {
+      "q": "Can I get a box that does not need taping?",
+      "a": "<p>An auto-lock bottom. The base forms as the box is opened out and takes weight without tape. It costs more per unit and saves noticeably more in packing time at volume.</p>"
+    },
+    {
+      "q": "How much does inside printing add?",
+      "a": "<p>A second side on press. On a plain retail carton it rarely repays itself; on anything opened as a gift it is the highest-return upgrade available.</p>"
+    },
+    {
+      "q": "Will a 14 pt box feel too thin?",
+      "a": "<p>For a light bar in a small carton, no. On a wide, shallow box the unsupported front panel flexes and 16&nbsp;pt is the sensible floor.</p>"
+    },
+    {
+      "q": "Can you score the box for easier folding?",
+      "a": "<p>Creasing is part of the die, not an extra. Every folding carton we make is creased where it folds &mdash; that is what stops the board cracking along the fold.</p>"
+    },
+    {
+      "q": "What is the difference between a tuck end and a seal end?",
+      "a": "<p>A tuck end is closed by hand and can be reopened; a seal end is glued shut on a line and is not meant to be. For soap sold at retail, tuck end is almost always right.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/10/custom-soap-bar-boxes.webp",
+    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-bar-boxes.png",
+    "alt": "bar of soap packaging",
+    "title": "custom soap bar boxes"
   },
-  {
-   "h": "Getting the depth right",
-   "body": "<p>Length and width are the easy dimensions. Depth is where boxes go wrong, because it is the axis people measure least carefully and the one that changes most as a bar cures.</p><p>Measure the thickest point, not an average. A bar with a textured or domed top is thicker in the middle than at the edges, and a box built to the edge measurement will bulge. We add 1&ndash;3&nbsp;mm on depth for exactly this reason.</p>"
-  },
-  {
-   "h": "Panels available for print",
-   "body": "<p>A tuck-end carton gives you five usable printed surfaces: front, back, two sides and the top flap. That is the practical advantage over a sleeve.</p><p>The conventional allocation is brand and scent on the front, ingredients and net weight on the back, business details and batch code on one side, and the barcode on the other. Keep the barcode on a flat panel with clear space around it &mdash; codes printed across a crease do not scan reliably.</p>"
-  },
-  {
-   "h": "Board weight for a single bar",
-   "body": "<p>14&nbsp;pt is adequate for a light bar in a small carton. 16&nbsp;pt is the usual choice and feels appreciably more solid when picked up. 18&nbsp;pt suits heavier bars over about 140&nbsp;g, or any box with a window cut in it.</p><p>Going beyond 24&nbsp;pt for a single bar is money spent on stiffness the product does not need. If the concern is transit rather than shelf feel, corrugated construction does more than extra points of solid board.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Style",
-   "value": "Straight or reverse tuck end"
-  },
-  {
-   "label": "Board",
-   "value": "14–24 pt kraft, white SBS or recycled"
-  },
-  {
-   "label": "Fit allowance",
-   "value": "1–2 mm on length and width, 1–3 mm on depth"
-  },
-  {
-   "label": "Printed panels",
-   "value": "Front, back, two sides, top flap"
-  },
-  {
-   "label": "Printing",
-   "value": "1 colour, CMYK or PMS spot"
-  },
-  {
-   "label": "Finish",
-   "value": "Uncoated, matte or gloss lamination"
-  },
-  {
-   "label": "Barcode",
-   "value": "Flat panel with quiet zone; never across a crease"
-  },
-  {
-   "label": "Options",
-   "value": "Die-cut window, auto-lock bottom, inside print"
-  },
-  {
-   "label": "Assembly",
-   "value": "Ships flat and glued"
-  },
-  {
-   "label": "Ingredient panel",
-   "value": "Rear panel"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "Straight or reverse tuck for retail?",
-   "a": "<p>Reverse tuck. It sits squarer, holds closed more reliably and looks more considered from the front, for very little extra cost.</p>"
-  },
-  {
-   "q": "How much clearance should the box have?",
-   "a": "<p>Roughly 1&ndash;2&nbsp;mm on length and width, 1&ndash;3&nbsp;mm on depth, measured from a fully cured bar at its thickest point.</p>"
-  },
-  {
-   "q": "Do the boxes come assembled?",
-   "a": "<p>They ship flat and glued along the side seam. You pop them open and tuck the flaps. Shipping them made up means paying freight on air.</p>"
-  },
-  {
-   "q": "Can I print inside the box?",
-   "a": "<p>Yes, as a second side on press. On a plain retail carton it rarely earns the cost; on a gift item it often does.</p>"
-  },
-  {
-   "q": "What thickness do I need?",
-   "a": "<p>16&nbsp;pt suits most single bars. Move to 18&nbsp;pt for heavier bars or if the box has a window. The <a href=\"/soap-box-materials-and-board-thickness-guide/\">board thickness guide</a> has the detail.</p>"
-  },
-  {
-   "q": "Which tuck style packs fastest by hand?",
-   "a": "<p>Straight tuck end. Both flaps fold the same way, so there is no turning the box between closures. Over a few thousand units that difference is real.</p>"
-  },
-  {
-   "q": "Can I get a box that does not need taping?",
-   "a": "<p>An auto-lock bottom. The base forms as the box is opened out and takes weight without tape. It costs more per unit and saves noticeably more in packing time at volume.</p>"
-  },
-  {
-   "q": "How much does inside printing add?",
-   "a": "<p>A second side on press. On a plain retail carton it rarely repays itself; on anything opened as a gift it is the highest-return upgrade available.</p>"
-  },
-  {
-   "q": "Will a 14 pt box feel too thin?",
-   "a": "<p>For a light bar in a small carton, no. On a wide, shallow box the unsupported front panel flexes and 16&nbsp;pt is the sensible floor.</p>"
-  },
-  {
-   "q": "Can you score the box for easier folding?",
-   "a": "<p>Creasing is part of the die, not an extra. Every folding carton we make is creased where it folds &mdash; that is what stops the board cracking along the fold.</p>"
-  },
-  {
-   "q": "What is the difference between a tuck end and a seal end?",
-   "a": "<p>A tuck end is closed by hand and can be reopened; a seal end is glued shut on a line and is not meant to be. For soap sold at retail, tuck end is almost always right.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/10/custom-soap-bar-boxes.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-bar-boxes.png",
-  "alt": "bar of soap packaging",
-  "title": "custom soap bar boxes"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/10/soap-bar-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-bar-packaging.png",
-   "alt": "soap bar packaging",
-   "title": "soap bar packaging"
-  },
-  {
-   "src": "/images/uploads/2023/10/soap-bar-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-bar-boxes.png",
-   "alt": "soap bar boxes",
-   "title": "soap bar boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/bar-of-soap-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/bar-of-soap-packaging.png",
-   "alt": "bar of soap packaging",
-   "title": "bar of soap packaging"
-  },
-  {
-   "src": "/images/uploads/2023/10/custom-soap-bar-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-bar-boxes.png",
-   "alt": "bar of soap packaging",
-   "title": "custom soap bar boxes"
-  }
- ],
- "related": [
-  "custom-kraft-soap-boxes",
-  "white-soap-boxes",
-  "soap-boxes-with-window",
-  "3x3x1-soap-boxes"
- ],
- "date": "2023-10-24 09:59:18",
- "pitch": "<p>Soap bar boxes are the workhorse &mdash; a tuck-end carton holding one bar. Cheapest per unit at any quantity, fastest to hand-pack, and the baseline every other soap bar packaging option is measured against.</p><ul><li><strong>Five printable panels</strong> for brand, ingredients, business details and barcode</li><li><strong>Straight or reverse tuck</strong> &mdash; reverse sits squarer on a retail shelf</li><li><strong>Ships flat and glued</strong>, so you are not paying freight on air</li><li><strong>14&ndash;24 pt kraft, white SBS or recycled</strong>, cut to your measurements</li></ul><p>Unsure what you need? Start here and add complexity only where it earns its cost.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/10/soap-bar-packaging.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-bar-packaging.png",
+      "alt": "soap bar packaging",
+      "title": "soap bar packaging"
+    },
+    {
+      "src": "/images/uploads/2023/10/soap-bar-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-bar-boxes.png",
+      "alt": "soap bar boxes",
+      "title": "soap bar boxes"
+    },
+    {
+      "src": "/images/uploads/2023/10/bar-of-soap-packaging.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/bar-of-soap-packaging.png",
+      "alt": "bar of soap packaging",
+      "title": "bar of soap packaging"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-soap-bar-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-bar-boxes.png",
+      "alt": "bar of soap packaging",
+      "title": "custom soap bar boxes"
+    }
+  ],
+  "related": [
+    "custom-kraft-soap-boxes",
+    "white-soap-boxes",
+    "soap-boxes-with-window",
+    "3x3x1-soap-boxes"
+  ],
+  "date": "2023-10-24 09:59:18",
+  "pitch": "<p>Soap bar boxes are the workhorse &mdash; a tuck-end carton holding one bar. Cheapest per unit at any quantity, fastest to hand-pack, and the baseline every other soap bar packaging option is measured against.</p><ul><li><strong>Five printable panels</strong> for brand, ingredients, business details and barcode</li><li><strong>Straight or reverse tuck</strong> &mdash; reverse sits squarer on a retail shelf</li><li><strong>Ships flat and glued</strong>, so you are not paying freight on air</li><li><strong>14&ndash;24 pt kraft, white SBS or recycled</strong>, cut to your measurements</li></ul><p>Unsure what you need? Start here and add complexity only where it earns its cost.</p>"
 }

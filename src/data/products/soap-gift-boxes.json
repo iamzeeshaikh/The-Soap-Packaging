@@ -1,178 +1,182 @@
 {
- "slug": "soap-gift-boxes",
- "name": "Soap Gift Boxes",
- "category": "custom-soap-boxes",
- "categoryName": "Custom Soap Boxes",
- "metaTitle": "Soap Gift Boxes and Multi-Bar Presentation Sets",
- "metaDescription": "Gift boxes for soap sets, with fitted inserts and rigid or heavy carton construction. Sized to your bars. Get a quote.",
- "h1": "Soap Gift Boxes",
- "primaryQuery": "soap gift boxes",
- "summary": "Multi-bar presentation boxes with inserts, built around the moment they are opened.",
- "intro": "<p>Soap gift boxes are bought to be given, which means the moment they are opened carries most of their value. Everything about this soap gift packaging &mdash; how the lid comes off, whether the bars sit in ordered rows, what the inside looks like &mdash; is doing work that a single retail carton never has to do.</p><p>It is also a harder engineering problem, because several bars now have to be held apart from each other as well as from the walls.</p>",
- "sections": [
-  {
-   "h": "How many bars, and how they sit",
-   "body": "<p>Three and four bar sets are the common retail counts; six works for a premium range and twelve for a seasonal collection. The count sets the box proportion, so it is worth fixing before any artwork begins.</p><p>Bars should sit in individual cavities with a wall between them. Two bars touching will scuff each other in transit and, more importantly, will look untidy when the lid comes off. Ordered rows read as considered; a jumble does not.</p>"
+  "slug": "soap-gift-boxes",
+  "name": "Soap Gift Boxes",
+  "category": "custom-soap-boxes",
+  "categoryName": "Custom Soap Boxes",
+  "metaTitle": "Soap Gift Boxes and Multi-Bar Presentation Sets",
+  "metaDescription": "Gift boxes for soap sets, with fitted inserts and rigid or heavy carton construction. Sized to your bars. Get a quote.",
+  "h1": "Soap Gift Boxes",
+  "primaryQuery": "soap gift boxes",
+  "summary": "Multi-bar presentation boxes with inserts, built around the moment they are opened.",
+  "intro": "<p>Soap gift boxes are bought to be given, which means the moment they are opened carries most of their value. Everything about this soap gift packaging &mdash; how the lid comes off, whether the bars sit in ordered rows, what the inside looks like &mdash; is doing work that a single retail carton never has to do.</p><p>It is also a harder engineering problem, because several bars now have to be held apart from each other as well as from the walls.</p>",
+  "sections": [
+    {
+      "h": "How many bars, and how they sit",
+      "body": "<p>Three and four bar sets are the common retail counts; six works for a premium range and twelve for a seasonal collection. The count sets the box proportion, so it is worth fixing before any artwork begins.</p><p>Bars should sit in individual cavities with a wall between them. Two bars touching will scuff each other in transit and, more importantly, will look untidy when the lid comes off. Ordered rows read as considered; a jumble does not.</p>"
+    },
+    {
+      "h": "Rigid or heavy carton",
+      "body": "<p>A two-piece rigid box is the gift standard &mdash; wrapped greyboard, a lift-off lid with real weight, and a structure that survives being kept afterwards. It costs several times as much per unit and ships assembled, so freight is higher too.</p><p>A 24&nbsp;pt folding carton with matte lamination and a fitted insert gets a long way towards the same impression at a fraction of the cost. For a seasonal set rather than a permanent premium line, it is usually the right call.</p>"
+    },
+    {
+      "h": "The inside of the lid",
+      "body": "<p>Almost nobody prints it, and it is the first thing the recipient sees. A colour block, a short line of copy or a simple pattern on the inner face costs one extra pass on press and changes the moment the box is opened more than any exterior finish does.</p><p>If you are choosing between an outside embellishment and an inside print on a gift box, the inside print generally wins.</p>"
+    },
+    {
+      "h": "Inserts",
+      "body": "<p>Die-cut board inserts ship flat, fold into cavities and cost the least &mdash; the right answer for most sets. Moulded fibre trays cradle irregular or round bars better and need their own tooling. Foam protects best and looks wrong for a natural product.</p><p>Whatever holds the bars should be in a stock and colour that relates to the box. An insert in raw brown board inside a white printed lid looks like an afterthought, because it is one.</p>"
+    },
+    {
+      "h": "Mixed contents",
+      "body": "<p>Sets increasingly combine a bar with a <a href=\"/product-category/custom-bath-bomb-boxes/\">bath bomb</a>, a small tin or a cloth. Every item needs its own cavity sized to it, and the tallest item sets the depth of the whole box.</p><p>Send dimensions for everything going in, not just the soap. Adding a fourth item after the dieline is approved usually means starting the insert again.</p>"
+    },
+    {
+      "h": "How the box stays shut",
+      "body": "<p>A gift box has to stay closed in a bag and then open cleanly in front of someone, and the closure is what people judge. A lift-off lid is the simplest and it never fails, but it needs a snug tolerance or it slides off in transit; the fit is set by the board thickness, so it has to be specified rather than hoped for.</p><p>A magnetic closure is the one that feels expensive. Two magnets are set into the flap and the front panel of a rigid box, and the lid pulls itself shut with a sound people associate with a bought gift. It adds meaningfully to the unit cost and it puts the box firmly in the rigid category rather than the folding one. A ribbon pull or a belly band sits between the two: cheap, hand-applied, and it can be changed for a season without reprinting the box. Whichever you pick, say so before the dieline is drawn &mdash; a magnet cannot be added to a carton that was not designed with a recess for it.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Construction",
+      "value": "Two-piece rigid, or 24 pt folding carton with insert"
+    },
+    {
+      "label": "Set sizes",
+      "value": "3, 4, 6 or 12 bars; mixed contents supported"
+    },
+    {
+      "label": "Insert",
+      "value": "Die-cut board, moulded fibre or foam, with dividing walls"
+    },
+    {
+      "label": "Rigid board",
+      "value": "2–3 mm greyboard, paper wrapped"
+    },
+    {
+      "label": "Printing",
+      "value": "Full-colour CMYK plus PMS spot"
+    },
+    {
+      "label": "Inside print",
+      "value": "Recommended — the lid interior is seen first"
+    },
+    {
+      "label": "Finish",
+      "value": "Matte, gloss or soft-touch lamination; foil and emboss available"
+    },
+    {
+      "label": "Depth",
+      "value": "Set by the tallest item in the set"
+    },
+    {
+      "label": "Ribbon or closure",
+      "value": "Optional"
+    },
+    {
+      "label": "Delivery",
+      "value": "Rigid ships assembled; cartons and inserts ship flat"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How many bars should a gift set hold?",
+      "a": "<p>Three and four are the common retail counts. Six suits a premium range and twelve a seasonal collection. Decide before artwork, because the count sets the proportions.</p>"
+    },
+    {
+      "q": "Do I need a rigid box?",
+      "a": "<p>Not necessarily. A heavy folding carton with matte lamination and a proper insert presents very well for far less, and ships flat.</p>"
+    },
+    {
+      "q": "Should the inside be printed?",
+      "a": "<p>On a gift box, usually yes. It is the first surface the recipient sees and it costs one extra pass. It is the single highest-return upgrade on this kind of pack.</p>"
+    },
+    {
+      "q": "Can I mix soap with other products?",
+      "a": "<p>Yes. Send dimensions for every item, including the tallest, and the insert is laid out around them. Adding items after approval means rebuilding the insert.</p>"
+    },
+    {
+      "q": "When should I order for the holidays?",
+      "a": "<p>Earlier than a plain carton, because rigid construction and custom insert dies both add steps. Give us your in-hand date at quote stage rather than after artwork.</p>"
+    },
+    {
+      "q": "Can I mix bar sizes in one set?",
+      "a": "<p>Yes, with a cavity cut for each. Send every item's dimensions, including the tallest, since that one sets the depth of the whole box.</p>"
+    },
+    {
+      "q": "Is a lift-off lid better than a hinged one?",
+      "a": "<p>Lift-off is the gift standard and costs less. A hinged lid needs more construction and is worth it mainly where the box is meant to be reused for storage.</p>"
+    },
+    {
+      "q": "What holds bars apart inside the box?",
+      "a": "<p>A die-cut board insert with a wall between each cavity. Two bars touching will scuff each other in transit and look untidy when the lid comes off.</p>"
+    },
+    {
+      "q": "Can the box double as the shipper?",
+      "a": "<p>Only if it is specified in corrugated from the start. A rigid gift box posted bare arrives with dented corners &mdash; pack it inside a mailer or build it in E-flute.</p>"
+    },
+    {
+      "q": "How far in advance should seasonal sets be ordered?",
+      "a": "<p>Earlier than a plain carton. Rigid construction, fitted inserts and foil dies each add a step, and they all land in the weeks when every printer is busiest.</p>"
+    },
+    {
+      "q": "Is printing the inside of the lid worth it?",
+      "a": "<p>On a gift box, more than any exterior finish. It is the first surface a recipient sees and it costs one extra pass on press.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/10/soap-gift-packaging.webp",
+    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-gift-packaging.png",
+    "alt": "soap gift packaging",
+    "title": "soap gift packaging"
   },
-  {
-   "h": "Rigid or heavy carton",
-   "body": "<p>A two-piece rigid box is the gift standard &mdash; wrapped greyboard, a lift-off lid with real weight, and a structure that survives being kept afterwards. It costs several times as much per unit and ships assembled, so freight is higher too.</p><p>A 24&nbsp;pt folding carton with matte lamination and a fitted insert gets a long way towards the same impression at a fraction of the cost. For a seasonal set rather than a permanent premium line, it is usually the right call.</p>"
-  },
-  {
-   "h": "The inside of the lid",
-   "body": "<p>Almost nobody prints it, and it is the first thing the recipient sees. A colour block, a short line of copy or a simple pattern on the inner face costs one extra pass on press and changes the moment the box is opened more than any exterior finish does.</p><p>If you are choosing between an outside embellishment and an inside print on a gift box, the inside print generally wins.</p>"
-  },
-  {
-   "h": "Inserts",
-   "body": "<p>Die-cut board inserts ship flat, fold into cavities and cost the least &mdash; the right answer for most sets. Moulded fibre trays cradle irregular or round bars better and need their own tooling. Foam protects best and looks wrong for a natural product.</p><p>Whatever holds the bars should be in a stock and colour that relates to the box. An insert in raw brown board inside a white printed lid looks like an afterthought, because it is one.</p>"
-  },
-  {
-   "h": "Mixed contents",
-   "body": "<p>Sets increasingly combine a bar with a <a href=\"/product-category/custom-bath-bomb-boxes/\">bath bomb</a>, a small tin or a cloth. Every item needs its own cavity sized to it, and the tallest item sets the depth of the whole box.</p><p>Send dimensions for everything going in, not just the soap. Adding a fourth item after the dieline is approved usually means starting the insert again.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Construction",
-   "value": "Two-piece rigid, or 24 pt folding carton with insert"
-  },
-  {
-   "label": "Set sizes",
-   "value": "3, 4, 6 or 12 bars; mixed contents supported"
-  },
-  {
-   "label": "Insert",
-   "value": "Die-cut board, moulded fibre or foam, with dividing walls"
-  },
-  {
-   "label": "Rigid board",
-   "value": "2–3 mm greyboard, paper wrapped"
-  },
-  {
-   "label": "Printing",
-   "value": "Full-colour CMYK plus PMS spot"
-  },
-  {
-   "label": "Inside print",
-   "value": "Recommended — the lid interior is seen first"
-  },
-  {
-   "label": "Finish",
-   "value": "Matte, gloss or soft-touch lamination; foil and emboss available"
-  },
-  {
-   "label": "Depth",
-   "value": "Set by the tallest item in the set"
-  },
-  {
-   "label": "Ribbon or closure",
-   "value": "Optional"
-  },
-  {
-   "label": "Delivery",
-   "value": "Rigid ships assembled; cartons and inserts ship flat"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "How many bars should a gift set hold?",
-   "a": "<p>Three and four are the common retail counts. Six suits a premium range and twelve a seasonal collection. Decide before artwork, because the count sets the proportions.</p>"
-  },
-  {
-   "q": "Do I need a rigid box?",
-   "a": "<p>Not necessarily. A heavy folding carton with matte lamination and a proper insert presents very well for far less, and ships flat.</p>"
-  },
-  {
-   "q": "Should the inside be printed?",
-   "a": "<p>On a gift box, usually yes. It is the first surface the recipient sees and it costs one extra pass. It is the single highest-return upgrade on this kind of pack.</p>"
-  },
-  {
-   "q": "Can I mix soap with other products?",
-   "a": "<p>Yes. Send dimensions for every item, including the tallest, and the insert is laid out around them. Adding items after approval means rebuilding the insert.</p>"
-  },
-  {
-   "q": "When should I order for the holidays?",
-   "a": "<p>Earlier than a plain carton, because rigid construction and custom insert dies both add steps. Give us your in-hand date at quote stage rather than after artwork.</p>"
-  },
-  {
-   "q": "Can I mix bar sizes in one set?",
-   "a": "<p>Yes, with a cavity cut for each. Send every item's dimensions, including the tallest, since that one sets the depth of the whole box.</p>"
-  },
-  {
-   "q": "Is a lift-off lid better than a hinged one?",
-   "a": "<p>Lift-off is the gift standard and costs less. A hinged lid needs more construction and is worth it mainly where the box is meant to be reused for storage.</p>"
-  },
-  {
-   "q": "What holds bars apart inside the box?",
-   "a": "<p>A die-cut board insert with a wall between each cavity. Two bars touching will scuff each other in transit and look untidy when the lid comes off.</p>"
-  },
-  {
-   "q": "Can the box double as the shipper?",
-   "a": "<p>Only if it is specified in corrugated from the start. A rigid gift box posted bare arrives with dented corners &mdash; pack it inside a mailer or build it in E-flute.</p>"
-  },
-  {
-   "q": "How far in advance should seasonal sets be ordered?",
-   "a": "<p>Earlier than a plain carton. Rigid construction, fitted inserts and foil dies each add a step, and they all land in the weeks when every printer is busiest.</p>"
-  },
-  {
-   "q": "Is printing the inside of the lid worth it?",
-   "a": "<p>On a gift box, more than any exterior finish. It is the first surface a recipient sees and it costs one extra pass on press.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/10/soap-gift-packaging.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-gift-packaging.png",
-  "alt": "soap gift packaging",
-  "title": "soap gift packaging"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/10/soap-gift-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-gift-boxes.png",
-   "alt": "soap gift boxes",
-   "title": "soap gift boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/custom-soap-gift-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-gift-boxes.png",
-   "alt": "custom soap gift boxes",
-   "title": "custom soap gift boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/gift-soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/gift-soap-boxes.png",
-   "alt": "gift soap boxes",
-   "title": "gift soap boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/soap-gift-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-gift-packaging.png",
-   "alt": "soap gift packaging",
-   "title": "soap gift packaging"
-  }
- ],
- "related": [
-  "luxury-soap-packaging",
-  "christmas-soap-boxes",
-  "bath-bomb-gift-boxes",
-  "soap-display-boxes"
- ],
- "date": "2023-10-24 10:37:10",
- "pitch": "<p>Soap gift boxes are bought by one person and opened by another, and almost all the value lands in the seconds between. That is what this soap gift packaging is engineered around.</p><ul><li><strong>Fitted cavities per bar</strong> so contents sit in ordered rows, not a jumble</li><li><strong>Rigid or heavy carton</strong> &mdash; we quote both and say which suits the price point</li><li><strong>Printed inner lid</strong>, the first surface seen and the most-skipped upgrade</li><li><strong>Soap gift boxes wholesale</strong> pricing improves sharply on longer runs</li></ul><p>Send bar dimensions and how many per set, and we will lay out the insert.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/10/soap-gift-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-gift-boxes.png",
+      "alt": "soap gift boxes",
+      "title": "soap gift boxes"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-soap-gift-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-gift-boxes.png",
+      "alt": "custom soap gift boxes",
+      "title": "custom soap gift boxes"
+    },
+    {
+      "src": "/images/uploads/2023/10/gift-soap-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/gift-soap-boxes.png",
+      "alt": "gift soap boxes",
+      "title": "gift soap boxes"
+    },
+    {
+      "src": "/images/uploads/2023/10/soap-gift-packaging.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-gift-packaging.png",
+      "alt": "soap gift packaging",
+      "title": "soap gift packaging"
+    }
+  ],
+  "related": [
+    "luxury-soap-packaging",
+    "christmas-soap-boxes",
+    "bath-bomb-gift-boxes",
+    "soap-display-boxes"
+  ],
+  "date": "2023-10-24 10:37:10",
+  "pitch": "<p>Soap gift boxes are bought by one person and opened by another, and almost all the value lands in the seconds between. That is what this soap gift packaging is engineered around.</p><ul><li><strong>Fitted cavities per bar</strong> so contents sit in ordered rows, not a jumble</li><li><strong>Rigid or heavy carton</strong> &mdash; we quote both and say which suits the price point</li><li><strong>Printed inner lid</strong>, the first surface seen and the most-skipped upgrade</li><li><strong>Soap gift boxes wholesale</strong> pricing improves sharply on longer runs</li></ul><p>Send bar dimensions and how many per set, and we will lay out the insert.</p>"
 }

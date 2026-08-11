@@ -1,174 +1,178 @@
 {
- "slug": "white-soap-boxes",
- "name": "White Soap Boxes",
- "category": "custom-soap-boxes",
- "categoryName": "Custom Soap Boxes",
- "metaTitle": "White Soap Boxes in Coated SBS for Sharp Print",
- "metaDescription": "White SBS soap boxes that hold photographic detail and exact brand colour. Coated or uncoated white. Send your bar size for a quote.",
- "h1": "White Soap Boxes",
- "primaryQuery": "white soap boxes",
- "summary": "Bright white SBS board, the stock to choose when colour has to be exact.",
- "intro": "<p>White soap boxes are made from clay-coated SBS paperboard with a bright printing face. You specify white when the artwork has to look the way it looks on screen &mdash; photography, gradients, fine type, a brand colour that has to match something else.</p><p>Where kraft asks you to design around the board, custom white soap boxes get out of the way. That accuracy is the whole reason to choose them.</p>",
- "sections": [
-  {
-   "h": "Why colour lands accurately",
-   "body": "<p>The clay coating holds ink on the surface instead of letting it soak into the fibre. Dots stay sharp, so detail holds, and because the ground is neutral white there is nothing underneath shifting the colour.</p><p>A Pantone printed on coated white will land within a tight tolerance of the swatch. The same Pantone on uncoated brown board will not, and no amount of press adjustment will make it.</p>"
+  "slug": "white-soap-boxes",
+  "name": "White Soap Boxes",
+  "category": "custom-soap-boxes",
+  "categoryName": "Custom Soap Boxes",
+  "metaTitle": "White Soap Boxes in Coated SBS for Sharp Print",
+  "metaDescription": "White SBS soap boxes that hold photographic detail and exact brand colour. Coated or uncoated white. Send your bar size for a quote.",
+  "h1": "White Soap Boxes",
+  "primaryQuery": "white soap boxes",
+  "summary": "Bright white SBS board, the stock to choose when colour has to be exact.",
+  "intro": "<p>White soap boxes are made from clay-coated SBS paperboard with a bright printing face. You specify white when the artwork has to look the way it looks on screen &mdash; photography, gradients, fine type, a brand colour that has to match something else.</p><p>Where kraft asks you to design around the board, custom white soap boxes get out of the way. That accuracy is the whole reason to choose them.</p>",
+  "sections": [
+    {
+      "h": "Why colour lands accurately",
+      "body": "<p>The clay coating holds ink on the surface instead of letting it soak into the fibre. Dots stay sharp, so detail holds, and because the ground is neutral white there is nothing underneath shifting the colour.</p><p>A Pantone printed on coated white will land within a tight tolerance of the swatch. The same Pantone on uncoated brown board will not, and no amount of press adjustment will make it.</p>"
+    },
+    {
+      "h": "Coated or uncoated white",
+      "body": "<p>Both are white; the difference is the surface. Coated is the technically superior print surface &mdash; more saturated, more detailed, slightly glossy even before any lamination. Uncoated white absorbs a little, so colours sit softer and small type spreads a fraction, but it feels more natural in the hand.</p><p>For a soap brand that wants accurate colour without a commercial gloss, uncoated white is frequently the better-looking choice, and it stays kerbside recyclable because there is no film on it.</p>"
+    },
+    {
+      "h": "Keeping white clean",
+      "body": "<p>White board shows everything kraft hides. Scuffs from transit, marks from handling, and any transfer from the soap itself are all clearly visible on a white panel.</p><p>Matte lamination is the practical answer where boxes will be handled repeatedly before sale. It resists scuffing and does not show fingerprints the way gloss does. The cost is that a laminated carton is a composite and no longer straightforwardly recyclable as paper.</p>"
+    },
+    {
+      "h": "When white is the wrong call",
+      "body": "<p>If your range is positioned as unbleached, natural or minimally processed, a bright white box works against the story before anyone reads a word of it. Kraft or recycled stock does more for that positioning than any amount of copy on the panel.</p><p>White is also unforgiving of a small budget. A one-colour job on kraft looks intentional; the same one-colour job on bright white can look unfinished.</p>"
+    },
+    {
+      "h": "Matte or gloss film on a white box",
+      "body": "<p>A white box is the one place where the lamination changes the product more than the print does. Gloss film raises saturation and makes photography snap, which suits a bright, colourful range; it also mirrors the shop lighting and shows fingerprints on a large white panel. Matte film mutes the colour a shade and kills the reflection, so the box reads as calm and the white looks like paper rather than plastic.</p><p>Soft-touch is a matte film with a rubberised surface. It is the most expensive of the three and the most likely to mark, but on an otherwise plain white carton it is what people notice first. Whichever you choose, laminate the whole carton rather than one panel &mdash; a part-laminated white box shows the join under raking light, and the two surfaces age differently once the boxes have been handled in a shop.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Board",
+      "value": "14–24 pt SBS, coated or uncoated white"
+    },
+    {
+      "label": "Surface",
+      "value": "Clay-coated one side, or uncoated both sides"
+    },
+    {
+      "label": "Style",
+      "value": "Straight or reverse tuck end, auto-lock bottom"
+    },
+    {
+      "label": "Printing",
+      "value": "Full-colour CMYK, PMS spot, or combination"
+    },
+    {
+      "label": "Colour accuracy",
+      "value": "Closest achievable match to a Pantone reference"
+    },
+    {
+      "label": "Detail",
+      "value": "Holds photographic images and fine type"
+    },
+    {
+      "label": "Finish",
+      "value": "Uncoated, matte or gloss lamination, spot UV"
+    },
+    {
+      "label": "Window",
+      "value": "Optional die-cut, open or filmed"
+    },
+    {
+      "label": "Recycling",
+      "value": "Kerbside as paper when left unlaminated"
+    },
+    {
+      "label": "Assembly",
+      "value": "Ships flat and glued"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is white board better than kraft?",
+      "a": "<p>Better at reproducing artwork accurately. Not better in general &mdash; for a natural or unbleached range, kraft communicates more than white does.</p>"
+    },
+    {
+      "q": "Coated or uncoated white for soap?",
+      "a": "<p>Uncoated usually suits the product better and stays recyclable. Choose coated when the artwork is photographic or the colour has to match another item exactly.</p>"
+    },
+    {
+      "q": "Will a white box scuff in transit?",
+      "a": "<p>More visibly than kraft. Matte lamination is the usual protection where boxes are handled repeatedly, at the cost of straightforward recyclability.</p>"
+    },
+    {
+      "q": "Can I get a matte white box that still recycles?",
+      "a": "<p>Yes &mdash; specify uncoated white with no film. It will not have the sheen of a laminate, and it will go in kerbside paper collection.</p>"
+    },
+    {
+      "q": "Does white board cost more than kraft?",
+      "a": "<p>They are broadly comparable at the same thickness. The bigger cost driver is what each stock lets you avoid: pale artwork on kraft needs a white underbase, which white board does not.</p>"
+    },
+    {
+      "q": "Will a photograph print well on white board?",
+      "a": "<p>On coated white, yes &mdash; that is what it is for. On uncoated white a photograph softens slightly as ink absorbs, which some brands prefer and some do not.</p>"
+    },
+    {
+      "q": "Can I match a specific brand colour?",
+      "a": "<p>Closely, with a PMS spot reference on coated white. That is the most accurate combination available; anything else on this site will drift further from the swatch.</p>"
+    },
+    {
+      "q": "Does white board show fingerprints?",
+      "a": "<p>Uncoated white shows handling marks readily. Matte lamination is the usual answer where boxes sit on a shelf being picked up.</p>"
+    },
+    {
+      "q": "Is white or kraft better for a gift range?",
+      "a": "<p>Neither by default. White with a foil detail reads clean and modern; kraft with the same foil reads warm and natural. It is a brand decision, not a quality one.</p>"
+    },
+    {
+      "q": "Can I leave large areas unprinted?",
+      "a": "<p>Yes, and on white it usually looks better than filling them. An unprinted area is the stock itself, so it is perfectly even &mdash; something a printed flat colour rarely is.</p>"
+    },
+    {
+      "q": "What thickness suits a heavier bar?",
+      "a": "<p>18&nbsp;pt over about 140&nbsp;g. Beyond 24&nbsp;pt you are paying for stiffness the product does not need; if transit is the concern, corrugated does more.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/10/white-soap-boxes-with-window.webp",
+    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes-with-window.png",
+    "alt": "white soap boxes with window",
+    "title": "white soap boxes with window"
   },
-  {
-   "h": "Coated or uncoated white",
-   "body": "<p>Both are white; the difference is the surface. Coated is the technically superior print surface &mdash; more saturated, more detailed, slightly glossy even before any lamination. Uncoated white absorbs a little, so colours sit softer and small type spreads a fraction, but it feels more natural in the hand.</p><p>For a soap brand that wants accurate colour without a commercial gloss, uncoated white is frequently the better-looking choice, and it stays kerbside recyclable because there is no film on it.</p>"
-  },
-  {
-   "h": "Keeping white clean",
-   "body": "<p>White board shows everything kraft hides. Scuffs from transit, marks from handling, and any transfer from the soap itself are all clearly visible on a white panel.</p><p>Matte lamination is the practical answer where boxes will be handled repeatedly before sale. It resists scuffing and does not show fingerprints the way gloss does. The cost is that a laminated carton is a composite and no longer straightforwardly recyclable as paper.</p>"
-  },
-  {
-   "h": "When white is the wrong call",
-   "body": "<p>If your range is positioned as unbleached, natural or minimally processed, a bright white box works against the story before anyone reads a word of it. Kraft or recycled stock does more for that positioning than any amount of copy on the panel.</p><p>White is also unforgiving of a small budget. A one-colour job on kraft looks intentional; the same one-colour job on bright white can look unfinished.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Board",
-   "value": "14–24 pt SBS, coated or uncoated white"
-  },
-  {
-   "label": "Surface",
-   "value": "Clay-coated one side, or uncoated both sides"
-  },
-  {
-   "label": "Style",
-   "value": "Straight or reverse tuck end, auto-lock bottom"
-  },
-  {
-   "label": "Printing",
-   "value": "Full-colour CMYK, PMS spot, or combination"
-  },
-  {
-   "label": "Colour accuracy",
-   "value": "Closest achievable match to a Pantone reference"
-  },
-  {
-   "label": "Detail",
-   "value": "Holds photographic images and fine type"
-  },
-  {
-   "label": "Finish",
-   "value": "Uncoated, matte or gloss lamination, spot UV"
-  },
-  {
-   "label": "Window",
-   "value": "Optional die-cut, open or filmed"
-  },
-  {
-   "label": "Recycling",
-   "value": "Kerbside as paper when left unlaminated"
-  },
-  {
-   "label": "Assembly",
-   "value": "Ships flat and glued"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "Is white board better than kraft?",
-   "a": "<p>Better at reproducing artwork accurately. Not better in general &mdash; for a natural or unbleached range, kraft communicates more than white does.</p>"
-  },
-  {
-   "q": "Coated or uncoated white for soap?",
-   "a": "<p>Uncoated usually suits the product better and stays recyclable. Choose coated when the artwork is photographic or the colour has to match another item exactly.</p>"
-  },
-  {
-   "q": "Will a white box scuff in transit?",
-   "a": "<p>More visibly than kraft. Matte lamination is the usual protection where boxes are handled repeatedly, at the cost of straightforward recyclability.</p>"
-  },
-  {
-   "q": "Can I get a matte white box that still recycles?",
-   "a": "<p>Yes &mdash; specify uncoated white with no film. It will not have the sheen of a laminate, and it will go in kerbside paper collection.</p>"
-  },
-  {
-   "q": "Does white board cost more than kraft?",
-   "a": "<p>They are broadly comparable at the same thickness. The bigger cost driver is what each stock lets you avoid: pale artwork on kraft needs a white underbase, which white board does not.</p>"
-  },
-  {
-   "q": "Will a photograph print well on white board?",
-   "a": "<p>On coated white, yes &mdash; that is what it is for. On uncoated white a photograph softens slightly as ink absorbs, which some brands prefer and some do not.</p>"
-  },
-  {
-   "q": "Can I match a specific brand colour?",
-   "a": "<p>Closely, with a PMS spot reference on coated white. That is the most accurate combination available; anything else on this site will drift further from the swatch.</p>"
-  },
-  {
-   "q": "Does white board show fingerprints?",
-   "a": "<p>Uncoated white shows handling marks readily. Matte lamination is the usual answer where boxes sit on a shelf being picked up.</p>"
-  },
-  {
-   "q": "Is white or kraft better for a gift range?",
-   "a": "<p>Neither by default. White with a foil detail reads clean and modern; kraft with the same foil reads warm and natural. It is a brand decision, not a quality one.</p>"
-  },
-  {
-   "q": "Can I leave large areas unprinted?",
-   "a": "<p>Yes, and on white it usually looks better than filling them. An unprinted area is the stock itself, so it is perfectly even &mdash; something a printed flat colour rarely is.</p>"
-  },
-  {
-   "q": "What thickness suits a heavier bar?",
-   "a": "<p>18&nbsp;pt over about 140&nbsp;g. Beyond 24&nbsp;pt you are paying for stiffness the product does not need; if transit is the concern, corrugated does more.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/10/white-soap-boxes-with-window.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes-with-window.png",
-  "alt": "white soap boxes with window",
-  "title": "white soap boxes with window"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/10/custom-white-soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-white-soap-boxes.png",
-   "alt": "custom white soap boxes",
-   "title": "custom white soap boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/white-soap-box-with-window.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-box-with-window.png",
-   "alt": "white soap box with window",
-   "title": "white soap box with window"
-  },
-  {
-   "src": "/images/uploads/2023/10/white-soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes.png",
-   "alt": "white soap boxes",
-   "title": "white soap boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/white-soap-boxes-with-window.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes-with-window.png",
-   "alt": "white soap boxes with window",
-   "title": "white soap boxes with window"
-  }
- ],
- "related": [
-  "soap-bar-boxes",
-  "soap-boxes-with-window",
-  "luxury-soap-packaging",
-  "white-soap-labels"
- ],
- "date": "2023-10-24 10:48:51",
- "pitch": "<p>White soap boxes are bright, clay-coated board that gets out of the way. Specify custom white soap boxes when the artwork has to look on the shelf exactly the way it looks on your screen.</p><ul><li><strong>Accurate colour</strong> &mdash; a Pantone on white lands within a tight tolerance of the swatch</li><li><strong>Holds photographic detail</strong> and fine type that kraft would soften</li><li><strong>Coated or uncoated</strong>, so you can have accuracy without a commercial gloss</li><li><strong>Matte lamination available</strong> where boxes are handled a lot before they sell</li></ul><p>If your range depends on a photograph or an exact brand colour, this is the stock.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/10/custom-white-soap-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-white-soap-boxes.png",
+      "alt": "custom white soap boxes",
+      "title": "custom white soap boxes"
+    },
+    {
+      "src": "/images/uploads/2023/10/white-soap-box-with-window.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-box-with-window.png",
+      "alt": "white soap box with window",
+      "title": "white soap box with window"
+    },
+    {
+      "src": "/images/uploads/2023/10/white-soap-boxes.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes.png",
+      "alt": "white soap boxes",
+      "title": "white soap boxes"
+    },
+    {
+      "src": "/images/uploads/2023/10/white-soap-boxes-with-window.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes-with-window.png",
+      "alt": "white soap boxes with window",
+      "title": "white soap boxes with window"
+    }
+  ],
+  "related": [
+    "soap-bar-boxes",
+    "soap-boxes-with-window",
+    "luxury-soap-packaging",
+    "white-soap-labels"
+  ],
+  "date": "2023-10-24 10:48:51",
+  "pitch": "<p>White soap boxes are bright, clay-coated board that gets out of the way. Specify custom white soap boxes when the artwork has to look on the shelf exactly the way it looks on your screen.</p><ul><li><strong>Accurate colour</strong> &mdash; a Pantone on white lands within a tight tolerance of the swatch</li><li><strong>Holds photographic detail</strong> and fine type that kraft would soften</li><li><strong>Coated or uncoated</strong>, so you can have accuracy without a commercial gloss</li><li><strong>Matte lamination available</strong> where boxes are handled a lot before they sell</li></ul><p>If your range depends on a photograph or an exact brand colour, this is the stock.</p>"
 }

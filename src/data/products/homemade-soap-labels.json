@@ -1,178 +1,182 @@
 {
- "slug": "homemade-soap-labels",
- "name": "Homemade Soap Labels",
- "category": "custom-soap-labels-sticker",
- "categoryName": "Soap Labels and Stickers",
- "metaTitle": "Homemade Soap Labels for Small-Batch Makers",
- "metaDescription": "Labels for homemade and cold-process soap. Short runs, multiple scents in one order, adhesive suited to cured bars. Get a quote.",
- "h1": "Homemade Soap Labels",
- "primaryQuery": "homemade soap labels",
- "summary": "Short-run labels for makers selling several scents in small quantities.",
- "intro": "<p>Homemade soap labels present a different shape of problem from labelling a production range. You have more designs than volume &mdash; a dozen scents, a few dozen bars of each &mdash; and every one still needs an ingredient list, a net weight and your business details on it.</p><p>The economics of handmade soap labels at that scale are what this page is about.</p>",
- "sections": [
-  {
-   "h": "Many designs, small quantities",
-   "body": "<p>The old way of printing labels punished variety: each design needed its own plate, so twelve scents meant twelve setups. Digital printing removed that. A single order can carry a dozen different designs at little or no extra cost, printed together and delivered sorted.</p><p>What that means practically is that you should send the whole range at once rather than reordering scent by scent. One order of 1,200 labels across twelve designs costs far less than twelve orders of 100.</p>"
+  "slug": "homemade-soap-labels",
+  "name": "Homemade Soap Labels",
+  "category": "custom-soap-labels-sticker",
+  "categoryName": "Soap Labels and Stickers",
+  "metaTitle": "Homemade Soap Labels for Small-Batch Makers",
+  "metaDescription": "Labels for homemade and cold-process soap. Short runs, multiple scents in one order, adhesive suited to cured bars. Get a quote.",
+  "h1": "Homemade Soap Labels",
+  "primaryQuery": "homemade soap labels",
+  "summary": "Short-run labels for makers selling several scents in small quantities.",
+  "intro": "<p>Homemade soap labels present a different shape of problem from labelling a production range. You have more designs than volume &mdash; a dozen scents, a few dozen bars of each &mdash; and every one still needs an ingredient list, a net weight and your business details on it.</p><p>The economics of handmade soap labels at that scale are what this page is about.</p>",
+  "sections": [
+    {
+      "h": "Many designs, small quantities",
+      "body": "<p>The old way of printing labels punished variety: each design needed its own plate, so twelve scents meant twelve setups. Digital printing removed that. A single order can carry a dozen different designs at little or no extra cost, printed together and delivered sorted.</p><p>What that means practically is that you should send the whole range at once rather than reordering scent by scent. One order of 1,200 labels across twelve designs costs far less than twelve orders of 100.</p>"
+    },
+    {
+      "h": "Designing one template for a whole range",
+      "body": "<p>The approach that works for small makers is a fixed layout with one variable area. Your name, format, ingredient panel structure and net weight position stay identical across every scent; only the scent name, the colour block and the ingredient text change.</p><p>The range then reads as a range on a market table, and reprinting a single scent does not require redesigning anything.</p>"
+    },
+    {
+      "h": "Adhesive on cold-process bars",
+      "body": "<p>Cold-process soap keeps releasing moisture and moving for weeks after cutting. A label applied to a bar that has not finished curing will lift at the corners, and it will do it after you have packed the box rather than while you watch.</p><p>Wait until the bar is cured and dry to the touch &mdash; commonly four to six weeks. If your process means labelling earlier, say so and we will specify an adhesive suited to it rather than the standard one.</p>"
+    },
+    {
+      "h": "What has to be on it",
+      "body": "<p>Soap sold as a cleansing product in the United States is regulated differently from a cosmetic, and making a skincare claim moves it into a different category with different obligations. Most makers need an identity statement, the net weight, the business name and address, and an ingredient declaration in descending order of quantity.</p><p>Design for that from the start. The most common reprint we see from small makers is a beautiful label with no room left for the ingredient panel &mdash; the information is not optional, so it has to be in the layout before the artwork is finished.</p>"
+    },
+    {
+      "h": "Where labels beat boxes",
+      "body": "<p>For a maker with twelve scents, printed <a href=\"/product/handmade-soap-boxes/\">handmade soap boxes</a> for each one is rarely the right first spend. The usual sequence is a single neutral pack &mdash; a plain kraft sleeve or wrapper carrying only your brand &mdash; plus a per-scent label.</p><p>You buy the expensive item once, in a quantity that earns a sensible unit price, and vary the cheap one as often as you like.</p>"
+    },
+    {
+      "h": "Home printer or press",
+      "body": "<p>Printing your own labels on sheet stock is genuinely the right answer at the start. You can change a design the same afternoon, you carry no stock, and for twenty bars of a new scent nothing else makes sense. What you give up is colour consistency between sheets, any real water resistance without buying laminate pouches, and the cut &mdash; scissors or a craft knife will not produce the identical rounded corner that makes a range look like a range.</p><p>The crossover comes earlier than most people expect. Once a design is settled and you are printing the same label more than a few hundred times a year, the per-label cost of a printed run is usually below what you are paying in ink and sheet stock, before counting the hours. A reasonable staging point is to keep printing your own for new scents you are still testing, and move a design to a press once it has survived two seasons and you have stopped changing it.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Stock",
+      "value": "Uncoated paper, coated paper or white vinyl"
+    },
+    {
+      "label": "Designs per order",
+      "value": "Multiple scent variants in one run, no extra plate cost"
+    },
+    {
+      "label": "Shapes",
+      "value": "Rectangle, rounded rectangle, circle, oval"
+    },
+    {
+      "label": "Adhesive",
+      "value": "Permanent acrylic for cured bars; alternatives on request"
+    },
+    {
+      "label": "Printing",
+      "value": "Full-colour digital"
+    },
+    {
+      "label": "Finish",
+      "value": "Matte or gloss varnish"
+    },
+    {
+      "label": "Ingredient panel",
+      "value": "Plan the space before finalising artwork"
+    },
+    {
+      "label": "Supply",
+      "value": "Sheets for hand application, rolls for dispensers"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector preferred; 300 dpi at final size for raster"
+    },
+    {
+      "label": "Safe margin",
+      "value": "3 mm from the trim edge"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof at final size before print"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector preferred; 300 dpi at final size for images"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Minimum type size",
+      "value": "6 pt, larger on uncoated stock"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I order twelve scent labels in one go?",
+      "a": "<p>Yes, and it is much cheaper than twelve separate orders. Digital printing carries multiple designs through one run and they arrive sorted by design.</p>"
+    },
+    {
+      "q": "How long should I wait before labelling cold-process soap?",
+      "a": "<p>Until the bar is cured and dry to the touch, commonly four to six weeks. Labelling a bar that is still releasing moisture is the usual cause of edges lifting later.</p>"
+    },
+    {
+      "q": "What information is legally required?",
+      "a": "<p>Broadly an identity statement, net weight, business name and address, and an ingredient declaration. What applies to you depends on whether the soap is sold as a cleansing bar or as a cosmetic. <a href=\"/packaging-requirements-for-handmade-soap-brands/\">Packaging requirements for handmade soap brands</a> covers the distinction.</p>"
+    },
+    {
+      "q": "Is a label enough on its own?",
+      "a": "<p>For market and craft-fair selling, often yes. For retail shelves a bare labelled bar looks unfinished next to boxed competitors, and that is usually when makers add a sleeve or a carton.</p>"
+    },
+    {
+      "q": "Will you print from a design I made in Canva?",
+      "a": "<p>Usually. Export as a PDF at the correct size with 3&nbsp;mm bleed, and we will check it before print. Where the file will not hold up we will tell you what needs changing rather than printing it anyway.</p>"
+    },
+    {
+      "q": "What is the cheapest way to label a dozen scents?",
+      "a": "<p>One order, twelve designs. Digital printing carries multiple designs through a single run at little or no extra cost, so twelve orders of 100 is far more expensive than one order of 1,200.</p>"
+    },
+    {
+      "q": "Can I supply artwork from Canva?",
+      "a": "<p>Usually. Export a PDF at the correct size with 3&nbsp;mm bleed. We check it before print and tell you if anything will not reproduce &mdash; low-resolution logos are the common problem.</p>"
+    },
+    {
+      "q": "How do I keep the range looking like a range?",
+      "a": "<p>Fix the layout and vary one element. Brand, format, ingredient panel position and type all stay identical; only the scent name and a colour block change. It reads as a family on a market table and makes reprints trivial.</p>"
+    },
+    {
+      "q": "Do I need a barcode?",
+      "a": "<p>Only if you sell through a retailer that scans. Direct and market sales do not need one. If you might go wholesale later, leave a flat area free for it now rather than redesigning then.</p>"
+    },
+    {
+      "q": "What size label suits a standard bar?",
+      "a": "<p>For a 3.5 &times; 2.5&nbsp;in bar, a front label around 2 &times; 1.5&nbsp;in leaves a generous border. Send your bar dimensions and we will suggest a size that sits square.</p>"
+    },
+    {
+      "q": "Can labels go straight onto the soap without a box?",
+      "a": "<p>Yes, and for market selling that is often all you need. Bear in mind a bare labelled bar photographs poorly next to boxed competitors, which matters once you sell online.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/11/handmade-soap-labels.webp",
+    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/handmade-soap-labels.png",
+    "alt": "handmade soap labels",
+    "title": "handmade soap labels"
   },
-  {
-   "h": "Designing one template for a whole range",
-   "body": "<p>The approach that works for small makers is a fixed layout with one variable area. Your name, format, ingredient panel structure and net weight position stay identical across every scent; only the scent name, the colour block and the ingredient text change.</p><p>The range then reads as a range on a market table, and reprinting a single scent does not require redesigning anything.</p>"
-  },
-  {
-   "h": "Adhesive on cold-process bars",
-   "body": "<p>Cold-process soap keeps releasing moisture and moving for weeks after cutting. A label applied to a bar that has not finished curing will lift at the corners, and it will do it after you have packed the box rather than while you watch.</p><p>Wait until the bar is cured and dry to the touch &mdash; commonly four to six weeks. If your process means labelling earlier, say so and we will specify an adhesive suited to it rather than the standard one.</p>"
-  },
-  {
-   "h": "What has to be on it",
-   "body": "<p>Soap sold as a cleansing product in the United States is regulated differently from a cosmetic, and making a skincare claim moves it into a different category with different obligations. Most makers need an identity statement, the net weight, the business name and address, and an ingredient declaration in descending order of quantity.</p><p>Design for that from the start. The most common reprint we see from small makers is a beautiful label with no room left for the ingredient panel &mdash; the information is not optional, so it has to be in the layout before the artwork is finished.</p>"
-  },
-  {
-   "h": "Where labels beat boxes",
-   "body": "<p>For a maker with twelve scents, printed <a href=\"/product/handmade-soap-boxes/\">handmade soap boxes</a> for each one is rarely the right first spend. The usual sequence is a single neutral pack &mdash; a plain kraft sleeve or wrapper carrying only your brand &mdash; plus a per-scent label.</p><p>You buy the expensive item once, in a quantity that earns a sensible unit price, and vary the cheap one as often as you like.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Stock",
-   "value": "Uncoated paper, coated paper or white vinyl"
-  },
-  {
-   "label": "Designs per order",
-   "value": "Multiple scent variants in one run, no extra plate cost"
-  },
-  {
-   "label": "Shapes",
-   "value": "Rectangle, rounded rectangle, circle, oval"
-  },
-  {
-   "label": "Adhesive",
-   "value": "Permanent acrylic for cured bars; alternatives on request"
-  },
-  {
-   "label": "Printing",
-   "value": "Full-colour digital"
-  },
-  {
-   "label": "Finish",
-   "value": "Matte or gloss varnish"
-  },
-  {
-   "label": "Ingredient panel",
-   "value": "Plan the space before finalising artwork"
-  },
-  {
-   "label": "Supply",
-   "value": "Sheets for hand application, rolls for dispensers"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector preferred; 300 dpi at final size for raster"
-  },
-  {
-   "label": "Safe margin",
-   "value": "3 mm from the trim edge"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof at final size before print"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector preferred; 300 dpi at final size for images"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Minimum type size",
-   "value": "6 pt, larger on uncoated stock"
-  }
- ],
- "faqs": [
-  {
-   "q": "Can I order twelve scent labels in one go?",
-   "a": "<p>Yes, and it is much cheaper than twelve separate orders. Digital printing carries multiple designs through one run and they arrive sorted by design.</p>"
-  },
-  {
-   "q": "How long should I wait before labelling cold-process soap?",
-   "a": "<p>Until the bar is cured and dry to the touch, commonly four to six weeks. Labelling a bar that is still releasing moisture is the usual cause of edges lifting later.</p>"
-  },
-  {
-   "q": "What information is legally required?",
-   "a": "<p>Broadly an identity statement, net weight, business name and address, and an ingredient declaration. What applies to you depends on whether the soap is sold as a cleansing bar or as a cosmetic. <a href=\"/packaging-requirements-for-handmade-soap-brands/\">Packaging requirements for handmade soap brands</a> covers the distinction.</p>"
-  },
-  {
-   "q": "Is a label enough on its own?",
-   "a": "<p>For market and craft-fair selling, often yes. For retail shelves a bare labelled bar looks unfinished next to boxed competitors, and that is usually when makers add a sleeve or a carton.</p>"
-  },
-  {
-   "q": "Will you print from a design I made in Canva?",
-   "a": "<p>Usually. Export as a PDF at the correct size with 3&nbsp;mm bleed, and we will check it before print. Where the file will not hold up we will tell you what needs changing rather than printing it anyway.</p>"
-  },
-  {
-   "q": "What is the cheapest way to label a dozen scents?",
-   "a": "<p>One order, twelve designs. Digital printing carries multiple designs through a single run at little or no extra cost, so twelve orders of 100 is far more expensive than one order of 1,200.</p>"
-  },
-  {
-   "q": "Can I supply artwork from Canva?",
-   "a": "<p>Usually. Export a PDF at the correct size with 3&nbsp;mm bleed. We check it before print and tell you if anything will not reproduce &mdash; low-resolution logos are the common problem.</p>"
-  },
-  {
-   "q": "How do I keep the range looking like a range?",
-   "a": "<p>Fix the layout and vary one element. Brand, format, ingredient panel position and type all stay identical; only the scent name and a colour block change. It reads as a family on a market table and makes reprints trivial.</p>"
-  },
-  {
-   "q": "Do I need a barcode?",
-   "a": "<p>Only if you sell through a retailer that scans. Direct and market sales do not need one. If you might go wholesale later, leave a flat area free for it now rather than redesigning then.</p>"
-  },
-  {
-   "q": "What size label suits a standard bar?",
-   "a": "<p>For a 3.5 &times; 2.5&nbsp;in bar, a front label around 2 &times; 1.5&nbsp;in leaves a generous border. Send your bar dimensions and we will suggest a size that sits square.</p>"
-  },
-  {
-   "q": "Can labels go straight onto the soap without a box?",
-   "a": "<p>Yes, and for market selling that is often all you need. Bear in mind a bare labelled bar photographs poorly next to boxed competitors, which matters once you sell online.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/11/handmade-soap-labels.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/handmade-soap-labels.png",
-  "alt": "handmade soap labels",
-  "title": "handmade soap labels"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/11/Homemade-Soap-Labels.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/Homemade-Soap-Labels.png",
-   "alt": "Homemade Soap Labels",
-   "title": "Homemade Soap Labels"
-  },
-  {
-   "src": "/images/uploads/2023/11/Custom-Homemade-Soap-Labels.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/Custom-Homemade-Soap-Labels.png",
-   "alt": "Custom Homemade Soap Labels",
-   "title": "Custom Homemade Soap Labels"
-  },
-  {
-   "src": "/images/uploads/2023/11/handmade-soap-stickers.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/handmade-soap-stickers.png",
-   "alt": "handmade soap stickers",
-   "title": "handmade soap stickers"
-  },
-  {
-   "src": "/images/uploads/2023/11/handmade-soap-labels.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/handmade-soap-labels.png",
-   "alt": "handmade soap labels",
-   "title": "handmade soap labels"
-  }
- ],
- "related": [
-  "soap-bar-labels",
-  "white-soap-labels",
-  "handmade-soap-boxes",
-  "custom-soap-wrappers"
- ],
- "date": "2023-11-08 10:04:33",
- "pitch": "<p>Homemade soap labels have a shape all their own: more designs than volume. A dozen scents, a few dozen bars of each, and every one still needs its ingredients on it.</p><ul><li><strong>Twelve designs, one order</strong> &mdash; digital printing carries them all at no extra setup</li><li><strong>Handmade soap labels</strong> on one template with a single variable, so the range reads as a range</li><li><strong>Adhesive matched to cured cold-process bars</strong>, which is why edges lift when applied early</li><li><strong>Ingredient panel planned first</strong>, before the pretty part eats the space</li></ul><p>Send the whole range at once rather than reordering scent by scent.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/11/Homemade-Soap-Labels.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/Homemade-Soap-Labels.png",
+      "alt": "Homemade Soap Labels",
+      "title": "Homemade Soap Labels"
+    },
+    {
+      "src": "/images/uploads/2023/11/Custom-Homemade-Soap-Labels.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/Custom-Homemade-Soap-Labels.png",
+      "alt": "Custom Homemade Soap Labels",
+      "title": "Custom Homemade Soap Labels"
+    },
+    {
+      "src": "/images/uploads/2023/11/handmade-soap-stickers.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/handmade-soap-stickers.png",
+      "alt": "handmade soap stickers",
+      "title": "handmade soap stickers"
+    },
+    {
+      "src": "/images/uploads/2023/11/handmade-soap-labels.webp",
+      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/handmade-soap-labels.png",
+      "alt": "handmade soap labels",
+      "title": "handmade soap labels"
+    }
+  ],
+  "related": [
+    "soap-bar-labels",
+    "white-soap-labels",
+    "handmade-soap-boxes",
+    "custom-soap-wrappers"
+  ],
+  "date": "2023-11-08 10:04:33",
+  "pitch": "<p>Homemade soap labels have a shape all their own: more designs than volume. A dozen scents, a few dozen bars of each, and every one still needs its ingredients on it.</p><ul><li><strong>Twelve designs, one order</strong> &mdash; digital printing carries them all at no extra setup</li><li><strong>Handmade soap labels</strong> on one template with a single variable, so the range reads as a range</li><li><strong>Adhesive matched to cured cold-process bars</strong>, which is why edges lift when applied early</li><li><strong>Ingredient panel planned first</strong>, before the pretty part eats the space</li></ul><p>Send the whole range at once rather than reordering scent by scent.</p>"
 }
