@@ -534,6 +534,99 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .chips li { margin: 0; padding: 3px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; font-size: 0.8rem; color: var(--ink-2); }
 
+/* --- 12. Product page ---------------------------------------------------- */
+.product-title { color: var(--teal); text-align: center; font-size: 1.9rem; margin: 28px 0 20px; }
+
+.product-top { display: grid; grid-template-columns: 5fr 4fr 2fr; gap: 30px; align-items: start; }
+@media (max-width: 1023px) { .product-top { grid-template-columns: 1fr 1fr; } .product-benefits { grid-column: 1 / -1; } }
+@media (max-width: 767px) { .product-top { grid-template-columns: 1fr; } }
+
+.product-short { font-size: 1rem; line-height: 1.7; margin: 0 0 16px; }
+
+.product-benefits { display: flex; flex-direction: column; gap: 20px; text-align: center; }
+.product-benefits .f-icon { color: var(--teal); display: flex; justify-content: center; }
+.product-benefits .b-label {
+  color: var(--accent); font-size: 0.85rem; font-weight: 600;
+  font-family: var(--font-heading); margin-top: 6px; line-height: 1.35;
+}
+@media (max-width: 1023px) {
+  .product-benefits { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 24px 30px; }
+  .product-benefits > div { flex: 0 1 140px; }
+}
+
+/* Gallery: thumbnails down the left, active frame on the right */
+.gallery { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: start; }
+.gallery-thumbs { display: flex; flex-direction: column; gap: 8px; overflow: visible; margin: 0; padding: 0; }
+.gallery-thumbs button {
+  width: 76px; height: 76px; border: 1px solid var(--border); background: #fff;
+  padding: 2px; cursor: pointer; flex: 0 0 auto; border-radius: 0;
+}
+.gallery-thumbs button[aria-selected='true'] { border-color: var(--teal); box-shadow: none; }
+.gallery-thumbs button:hover { border-color: var(--teal); }
+.gallery-thumbs img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gallery-main {
+  border: 1px solid var(--border); background: #fff; border-radius: 0;
+  aspect-ratio: auto; overflow: visible;
+}
+.gallery-main img { width: 100%; height: auto; object-fit: contain; }
+.gallery-note { background: var(--grey-bg, var(--surface-2)); font-size: 0.85rem; padding: 14px 16px; margin-top: 14px; }
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery-thumbs { flex-direction: row; overflow-x: auto; order: 2; }
+}
+
+.buy-facts { margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.buy-facts > div { border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.buy-facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.buy-facts dt {
+  font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--accent);
+}
+.buy-facts dd { margin: 2px 0 0; font-size: 0.85rem; color: var(--ink-2); line-height: 1.55; }
+
+/* Tabs */
+.tabs-nav { justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+.tab-panel { padding: 26px 0; }
+.tab-panel > section + section { margin-top: 26px; }
+
+/* Why choose */
+.why-tsp { text-align: center; }
+.why-tsp h2 { color: var(--green); font-size: 1.8rem; }
+.why-tsp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 30px; margin-top: 30px; }
+.why-tsp-item img { width: 110px; height: 110px; margin: 0 auto; }
+.why-tsp-item h3 { font-size: 1.05rem; margin: 12px 0 0; font-weight: 600; }
+@media (max-width: 767px) { .why-tsp-grid { grid-template-columns: repeat(2, 1fr); gap: 26px 18px; } }
+@media (max-width: 420px) { .why-tsp-grid { grid-template-columns: 1fr; } }
+
+.related h2 { font-size: 1.5rem; letter-spacing: 1px; }
+
+/* The buy-box quote form, in the original card treatment */
+.qq {
+  background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--teal);
+  border-radius: 12px; padding: 22px 20px 18px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.09);
+}
+.qq-title {
+  color: var(--teal); text-align: center; font-size: 1.45rem;
+  margin: 0 0 6px; letter-spacing: 1px; font-family: var(--font-heading);
+}
+.qq-note { text-align: center; font-size: 0.85rem; color: var(--ink-2); margin-bottom: 14px; }
+.qq input, .qq textarea, .qq select {
+  border: 1.5px solid #dcdcdc; border-radius: 8px; background: #fafafa;
+  font-size: 16px; padding: 11px 14px;
+}
+.qq input:focus, .qq textarea:focus, .qq select:focus {
+  border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgb(0 172 193 / 0.15);
+}
+.qq button[type='submit'] {
+  width: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: #fff; border: 0; border-radius: 8px; padding: 14px; font-weight: 700;
+  font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase;
+}
+.qq button[type='submit']:hover {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-dark) 100%);
+  box-shadow: 0 6px 18px rgb(97 206 112 / 0.55);
+}
+
 /* --- 11. Utilities + motion --------------------------------------------- */
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;

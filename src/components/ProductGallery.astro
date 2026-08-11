@@ -2,10 +2,13 @@
 import { responsive } from '@utils/img';
 
 /**
- * Product gallery. All frames are in the DOM and swapped by toggling `hidden`,
- * which keeps the markup crawlable and means the first image is a normal LCP
- * candidate. On phones the frames become a scroll-snap strip so a swipe works
- * without any JavaScript at all; the thumbnails are the keyboard path.
+ * Product gallery in the site's original arrangement: a column of thumbnails
+ * down the left, the active frame on the right.
+ *
+ * All frames are in the DOM and swapped by toggling `hidden`, which keeps the
+ * markup crawlable and lets the first image be a normal LCP candidate. The
+ * thumbnails are a tablist with roving tabindex, so arrow keys move between
+ * them.
  */
 interface Img {
   src: string;
@@ -21,24 +24,6 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
 ---
 
 <div class="gallery" data-gallery>
-  <div class="gallery-main" id="gallery-main">
-    {
-      all.map((img, i) => (
-        <img
-          {...responsive(img.src, 620, '(max-width: 767px) 92vw, 560px')}
-          alt={img.alt}
-          width="620"
-          height="620"
-          loading={i === 0 ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchpriority={i === 0 ? 'high' : undefined}
-          data-frame={i}
-          hidden={i !== 0}
-        />
-      ))
-    }
-  </div>
-
   {
     all.length > 1 && (
       <div class="gallery-thumbs" role="tablist" aria-label={`${name} images`}>
@@ -52,15 +37,31 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
             tabindex={i === 0 ? 0 : -1}
           >
             <span class="visually-hidden">{`Image ${i + 1} of ${all.length}: ${img.alt}`}</span>
-            {/* Above the fold on every breakpoint and only a few KB each, so
-                these are eager — lazy-loading them delays the first paint of
-                the control without saving anything meaningful. */}
+            {/* Above the fold and only a few KB each, so these are eager. */}
             <img {...responsive(img.src, 72, '72px')} alt="" width="72" height="72" loading="eager" decoding="async" />
           </button>
         ))}
       </div>
     )
   }
+
+  <div class="gallery-main" id="gallery-main">
+    {
+      all.map((img, i) => (
+        <img
+          {...responsive(img.src, 620, '(max-width: 767px) 92vw, 520px')}
+          alt={img.alt}
+          width="620"
+          height="620"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={i === 0 ? 'high' : undefined}
+          data-frame={i}
+          hidden={i !== 0}
+        />
+      ))
+    }
+  </div>
 </div>
 
 <script>
@@ -70,10 +71,9 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
     if (!thumbs.length) return;
 
     // A lazy image inside a display:none frame is never fetched, so the first
-    // click on a thumbnail used to show an empty box while the file downloaded.
-    // The moment a visitor shows intent — pointer or keyboard on the strip —
-    // every remaining frame starts loading, at low priority so it never
-    // competes with the page's own LCP image.
+    // click on a thumbnail would show an empty box while the file downloaded.
+    // The moment a visitor shows intent, every remaining frame starts loading,
+    // at low priority so it never competes with the page's own LCP image.
     let warmed = false;
     const warm = () => {
       if (warmed) return;
@@ -104,7 +104,7 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
     thumbs.forEach((btn, i) => btn.addEventListener('click', () => select(i)));
 
     // Roving tabindex: arrow keys move between thumbnails, Home/End jump.
-    g.querySelector('.gallery-thumbs')?.addEventListener('keydown', (e) => {
+    strip?.addEventListener('keydown', (e) => {
       const key = (e as KeyboardEvent).key;
       const current = thumbs.findIndex((b) => b.getAttribute('aria-selected') === 'true');
       let next = current;
@@ -118,51 +118,3 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
     });
   });
 </script>
-
-<style>
-  .gallery-main {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-  .gallery-main img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .gallery-thumbs {
-    display: flex;
-    gap: var(--sp-2);
-    margin-top: var(--sp-3);
-    overflow-x: auto;
-    scrollbar-width: thin;
-    padding-bottom: 2px;
-  }
-  .gallery-thumbs button {
-    flex: 0 0 auto;
-    width: 72px;
-    height: 72px;
-    padding: 0;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color var(--dur-1) var(--ease);
-  }
-  .gallery-thumbs button:hover {
-    border-color: var(--border-strong);
-  }
-  .gallery-thumbs button[aria-selected='true'] {
-    border-color: var(--sage);
-    box-shadow: inset 0 0 0 1px var(--sage);
-  }
-  .gallery-thumbs img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-</style>

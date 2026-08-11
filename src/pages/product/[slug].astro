@@ -1,11 +1,12 @@
 ---
+import { responsive } from '@utils/img';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Icon from '@components/Icon.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import ProductGallery from '@components/ProductGallery.astro';
 import ProductCard from '@components/ProductCard.astro';
 import QuickQuoteForm from '@components/QuickQuoteForm.astro';
-import FAQAccordion from '@components/FAQAccordion.astro';
+import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
 import { products, productBySlug, type Product } from '@utils/data';
 import site from '@data/site.json';
@@ -19,6 +20,27 @@ const { product } = Astro.props as { product: Product };
 const url = `/product/${product.slug}/`;
 const abs = new URL(url, site.url).href;
 
+// The six points beside the buy box. Everything here is true of how the
+// business actually operates — the original strip claimed free shipping, 24/7
+// support and no die or plate charges, none of which could be substantiated.
+const benefits = [
+  { icon: 'ruler', label: 'Cut To Your Bar Size' },
+  { icon: 'print', label: 'High Quality Offset Printing' },
+  { icon: 'box-open', label: 'Custom Sizes & Styles' },
+  { icon: 'palette', label: 'Material & Finish Choice' },
+  { icon: 'check', label: 'Artwork Checked Before Print' },
+  { icon: 'comments-dollar', label: 'Quoted Per Project' },
+];
+
+const whyItems = [
+  { img: '/images/uploads/2023/10/Precise-modern-equipment.svg', title: 'Precise modern equipment' },
+  { img: '/images/uploads/2023/10/We-will-make-any-printed-product.svg', title: 'Make any printed boxes & labels' },
+  { img: '/images/uploads/2023/10/Consistent-quality-in-every-run.svg', title: 'Consistent quality in every run' },
+  { img: '/images/uploads/2023/10/We-print-on-the-best-papers-and-materials.svg', title: 'Kraft, SBS, corrugated and rigid stock' },
+  { img: '/images/uploads/2023/10/100-Urgent-Printing.svg', title: 'Dieline supplied with every quote' },
+  { img: '/images/uploads/2023/10/We-love.-We-Know.-How.-We-Practice.svg', title: 'We only package soap' },
+];
+
 const related = product.related
   .map((slug) => productBySlug.get(slug))
   .filter((p): p is Product => Boolean(p));
@@ -29,14 +51,12 @@ const crumbs = [
   { name: product.name },
 ];
 
-// Offer data comes from the merchant's own Google Merchant Center feed
+// Offer data comes from the merchant's own Merchant Center feed
 // (src/data/gmc-items.json) so the page, the schema and the feed always state
-// the same price. The fallback keeps every product offer-bearing: a Product
-// with no offer earns no merchant listing.
+// the same price.
 const gmc = gmcItems.find((i) => i.link === abs);
 const gmcPrice = gmc?.price ?? `${site.priceFrom} USD`;
 
-// The countries the published Refund and Returns Policy covers.
 const RETURN_COUNTRIES = [
   'US', 'AE', 'CH', 'DE', 'DK', 'ES', 'FI', 'FR', 'GB', 'IE', 'IT', 'NL',
   'NO', 'PL', 'SE', 'CA', 'MX', 'PA', 'AU', 'NZ',
@@ -111,15 +131,19 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
   itemCategory={product.categoryName}
 >
   <Breadcrumbs crumbs={crumbs} />
+  <h1 class="product-title container-full">{product.h1}</h1>
 
-  <div class="container product-top">
-    <div class="product-media">
+  <div class="container-full product-top">
+    <div>
       {product.image && <ProductGallery main={product.image} gallery={product.gallery} name={product.name} />}
+      <div class="gallery-note">
+        These are sample designs. Send your artwork, or a rough idea, and we will supply the
+        dieline and a proof before anything goes to press.
+      </div>
     </div>
 
-    <div class="product-buy">
-      <h1>{product.h1}</h1>
-      <p class="lede">{product.summary}</p>
+    <div>
+      <p class="product-short">{product.summary}</p>
 
       <dl class="buy-facts">
         <div>
@@ -130,29 +154,41 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
           <dt>Minimum order</dt>
           <dd>Quoted per style — tell us your run length and we will confirm what is workable.</dd>
         </div>
-        <div>
-          <dt>Artwork</dt>
-          <dd>Send a print-ready file or a rough idea. We supply the dieline and check your files against it.</dd>
-        </div>
       </dl>
 
       <QuickQuoteForm
         sourcePage={url}
         productName={product.name}
         id="buybox-quote"
-        heading={`Quote for ${product.name.toLowerCase()}`}
-        note="Send your bar size and quantity. Attach artwork if you have it."
+        heading="Get Custom Quote"
         headingLevel="h2"
         compact
       />
     </div>
+
+    <aside class="product-benefits" aria-label={`Why order ${product.name.toLowerCase()} from The Soap Packaging`}>
+      {
+        benefits.map((b) => (
+          <div>
+            <div class="f-icon"><Icon name={b.icon} size="28" /></div>
+            <div class="b-label">{b.label}</div>
+          </div>
+        ))
+      }
+    </aside>
   </div>
 
-  <!-- Product-specific copy. Which sections appear, and their order, is set
-       per product in src/data/products/*.json. -->
-  <div class="container product-body">
-    <article class="prose">
-      <div set:html={product.intro} />
+  <div class="container">
+    <div class="tabs-nav" role="tablist" aria-label="Product information">
+      <button role="tab" id="tab-description" aria-controls="panel-description" aria-selected="true">Description</button>
+      <button role="tab" id="tab-specifications" aria-controls="panel-specifications" aria-selected="false">Specifications</button>
+      {product.faqs.length > 0 && (
+        <button role="tab" id="tab-faqs" aria-controls="panel-faqs" aria-selected="false">FAQs</button>
+      )}
+    </div>
+
+    <div class="tab-panel prose" id="panel-description" role="tabpanel" aria-labelledby="tab-description">
+      <Fragment set:html={product.intro} />
       {
         product.sections.map((s) => (
           <section>
@@ -161,201 +197,97 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
           </section>
         ))
       }
-    </article>
+    </div>
 
-    <aside class="product-aside">
-      <div class="spec-card">
-        <h2>Specification</h2>
-        <div class="table-scroll">
-          <table>
-            <caption>{product.name} — what we can produce</caption>
-            <tbody>
-              {
-                product.specs.map((row) => (
-                  <tr>
-                    <th scope="row">{row.label}</th>
-                    <td>{row.value}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
+    <div class="tab-panel prose" id="panel-specifications" role="tabpanel" aria-labelledby="tab-specifications" hidden>
+      <div class="table-scroll">
+        <table>
+          <caption>{product.name} — what we can produce</caption>
+          <tbody>
+            {
+              product.specs.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {
+      product.faqs.length > 0 && (
+        <div class="tab-panel prose" id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
+          {product.faqs.map((f) => (
+            <section>
+              <h2>{f.q}</h2>
+              <Fragment set:html={f.a} />
+            </section>
+          ))}
         </div>
-      </div>
-
-      <div class="help-card">
-        <h2>Not sure yet</h2>
-        <p>
-          Send a photo of the bar next to a ruler and we will tell you what will fit and what it
-          is likely to cost.
-        </p>
-        <p class="help-links">
-          <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">
-            <Icon name="phone" size="14" /> {site.phone}
-          </a>
-          <a href={`mailto:${site.email}`} data-track="email">
-            <Icon name="envelope" size="14" /> {site.email}
-          </a>
-        </p>
-      </div>
-    </aside>
+      )
+    }
   </div>
 
-  {
-    product.faqs.length > 0 && (
-      <section class="section band">
-        <div class="container-narrow">
-          <h2>{product.name} questions</h2>
-          <FAQAccordion faqs={product.faqs} />
-        </div>
-      </section>
-    )
-  }
+  <section class="section container why-tsp">
+    <h2>Why Choose The Soap Packaging</h2>
+    <div class="why-tsp-grid">
+      {
+        whyItems.map((w) => (
+          <div class="why-tsp-item">
+            <img {...responsive(w.img, 110, '110px')} alt="" width="110" height="110" loading="lazy" decoding="async" />
+            <h3>{w.title}</h3>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 
   {
     related.length > 0 && (
-      <section class="section container">
-        <h2>Also worth looking at</h2>
+      <section class="section container related">
+        <h2>Related Products</h2>
         <div class="grid grid-4">
           {related.map((r) => (
-            <ProductCard slug={r.slug} name={r.name} image={r.image} />
+            <ProductCard slug={r.slug} name={r.name} image={r.image} note={r.summary} />
           ))}
         </div>
       </section>
     )
   }
 
+  <FullQuoteForm sourcePage={url} productName={product.name} heading="Ready To Get Packaging? Get Your Free Quote" />
   <FormScript />
+
+  <script>
+    document.querySelectorAll<HTMLElement>('.tabs-nav').forEach((nav) => {
+      const tabs = [...nav.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const show = (tab: HTMLButtonElement) => {
+        tabs.forEach((t) => {
+          const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+          const active = t === tab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.tabIndex = active ? 0 : -1;
+          if (panel) panel.hidden = !active;
+        });
+      };
+      tabs.forEach((tab) => tab.addEventListener('click', () => show(tab)));
+      // Arrow keys move between tabs, as expected of a tablist.
+      nav.addEventListener('keydown', (e) => {
+        const key = (e as KeyboardEvent).key;
+        const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+        let next = i;
+        if (key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (key === 'Home') next = 0;
+        else if (key === 'End') next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        show(tabs[next]);
+        tabs[next].focus();
+      });
+    });
+  </script>
 </BaseLayout>
-
-<style>
-  .product-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-6);
-    padding-block: var(--sp-5) var(--sp-7);
-  }
-  @media (min-width: 900px) {
-    .product-top {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: var(--sp-8);
-      align-items: start;
-    }
-    .product-media {
-      position: sticky;
-      top: 96px;
-    }
-  }
-  .product-buy h1 {
-    font-size: var(--step-4);
-    margin-bottom: var(--sp-3);
-  }
-
-  .buy-facts {
-    margin: var(--sp-5) 0;
-    padding: 0;
-    display: grid;
-    gap: var(--sp-3);
-  }
-  .buy-facts > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-    padding-bottom: var(--sp-3);
-    border-bottom: 1px solid var(--border);
-  }
-  .buy-facts > div:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .buy-facts dt {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-  .buy-facts dd {
-    margin: 0;
-    font-size: var(--step--1);
-    color: var(--ink-2);
-    line-height: 1.55;
-  }
-
-  .product-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-7);
-    padding-bottom: var(--section-y);
-  }
-  @media (min-width: 1000px) {
-    .product-body {
-      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-      gap: var(--sp-8);
-      align-items: start;
-    }
-  }
-  .product-body .prose > section + section {
-    margin-top: var(--sp-7);
-  }
-  .product-body .prose h2 {
-    font-size: var(--step-3);
-  }
-
-  .product-aside {
-    display: grid;
-    gap: var(--sp-5);
-    align-content: start;
-  }
-  .spec-card,
-  .help-card {
-    padding: var(--sp-5);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-  .spec-card h2,
-  .help-card h2 {
-    font-size: var(--step-2);
-    margin-bottom: var(--sp-3);
-  }
-  .spec-card :global(table) {
-    min-width: 0;
-    border: 0;
-  }
-  .spec-card :global(tbody th) {
-    width: 42%;
-    font-size: var(--step--1);
-  }
-  .spec-card :global(td) {
-    font-size: var(--step--1);
-    color: var(--ink-2);
-  }
-  .spec-card :global(.table-scroll) {
-    margin-block: 0;
-  }
-  .help-card {
-    background: var(--sage-tint);
-    border-color: #cddbcd;
-  }
-  .help-card p {
-    font-size: var(--step--1);
-    color: var(--ink-2);
-  }
-  .help-links {
-    display: grid;
-    gap: var(--sp-2);
-    margin-top: var(--sp-4);
-    margin-bottom: 0;
-  }
-  .help-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .help-links a:hover {
-    text-decoration: underline;
-  }
-</style>
