@@ -322,8 +322,20 @@ const lastRedirect = cfg.routes.reduce((acc, r, i) => (r.status === 301 ? i : ac
 if (slashIdx !== -1 && lastRedirect > slashIdx) {
   problem(fail, 'redirect-order', 'a 301 sits after trailing-slash normalisation — two hops');
 }
-if (gone.length && cfg.routes.indexOf(gone[0]) < fsIdx) {
-  problem(fail, '410-order', '410 rules run before the filesystem handler');
+// Only the gambling-token rule can collide with a content-hashed asset name, so
+// only that one has to sit after the filesystem phase. The WordPress-surface
+// rules are literal prefixes and belong *before* trailing-slash normalisation,
+// or an extensionless path like /wp-json/wp/v2/posts gets a 308 first and only
+// reaches its 410 on a second request.
+const tokenRule = gone.find((r) => r.src.includes('gacor'));
+if (tokenRule && cfg.routes.indexOf(tokenRule) < fsIdx) {
+  problem(fail, '410-order', 'the gambling-token 410 runs before the filesystem handler');
+}
+for (const r of gone) {
+  if (r === tokenRule) continue;
+  if (cfg.routes.indexOf(r) > slashIdx && slashIdx !== -1) {
+    problem(fail, '410-order', `${r.src} sits after trailing-slash normalisation — costs an extra hop`);
+  }
 }
 
 // robots.txt sanity

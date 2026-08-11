@@ -205,12 +205,23 @@ const spamTokens = [
 // /_astro/about-us.BLLiF2te.css could contain one of these tokens by chance.
 goneSources.push(`^/(?!_astro/|images/|fonts/|api/).*(?:${spamTokens.join('|')}).*$`);
 
-const goneRoutes = goneSources.map((src) => ({
+const asGone = (src) => ({
   src,
   status: 410,
   // 410 needs a body a person can read; the 404 page doubles as it.
   dest: '/404.html',
-}));
+});
+
+// The WordPress surfaces are literal path prefixes and cannot collide with a
+// content-hashed asset filename, so they run BEFORE Astro's trailing-slash
+// normalisation. Without that, an extensionless path like /wp-json/wp/v2/posts
+// gets a 308 to add a slash and only reaches its 410 on the second request.
+const goneEarly = goneSources.filter((s) => !s.includes(spamTokens[0])).map(asGone);
+
+// The gambling-token rule is the one with collision risk — a hash such as
+// /_astro/x.BsLotQ2f.css contains "slot" — so it runs after the filesystem
+// phase, where a real file has already been served.
+const goneLate = goneSources.filter((s) => s.includes(spamTokens[0])).map(asGone);
 
 // ---------------------------------------------------------------------------
 // Assemble
@@ -237,13 +248,12 @@ cfg.routes.unshift(
   fontCacheRoute,
   wpUploadsRedirect,
   ...redirects,
+  ...goneEarly,
 );
 
-// The 410s go after the filesystem phase so a real file is always served first,
-// whatever its name happens to contain.
 const fsIndex = cfg.routes.findIndex((r) => r.handle === 'filesystem');
 if (fsIndex === -1) throw new Error('patch-vercel-config: no filesystem handler in config.json');
-cfg.routes.splice(fsIndex + 1, 0, ...goneRoutes);
+cfg.routes.splice(fsIndex + 1, 0, ...goneLate);
 
 await fs.writeFile(cfgPath, JSON.stringify(cfg, null, 1));
 
@@ -255,5 +265,6 @@ await fs.writeFile(
 );
 
 console.log(
-  `patch-vercel-config: ${redirects.length} redirects, ${goneRoutes.length} 410 rules, security headers + CSP applied`,
+  `patch-vercel-config: ${redirects.length} redirects, ${goneEarly.length + goneLate.length} 410 rules ` +
+    `(${goneEarly.length} pre-filesystem, ${goneLate.length} post-filesystem), security headers + CSP applied`,
 );
