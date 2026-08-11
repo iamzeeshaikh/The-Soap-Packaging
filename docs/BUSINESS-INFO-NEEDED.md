@@ -75,14 +75,40 @@ is supplied.
 environment (Project → Settings → Environment Variables), then redeploy. Nothing
 else is required — with the variable unset, no gtag call is emitted at all.
 
-## 5. Returns policy countries
+## 5. Cloudflare is blocking AI crawlers
+
+Verified on the live site after deploy. Cloudflare's **managed robots.txt** is
+prepending its own rules ahead of the site's, and they disallow:
+
+```
+GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider,
+Amazonbot, Applebot-Extended, meta-externalagent
+Content-Signal: search=yes, ai-train=no, use=reference
+```
+
+The site's own robots.txt is still served underneath and Google's normal crawler
+is unaffected, so indexing is fine. What is affected is AI visibility:
+`Google-Extended` withdraws the site from Gemini and AI Overviews grounding, and
+the GPTBot and ClaudeBot blocks remove it from those assistants' answers.
+
+For a site being recovered from a spam association, appearing in AI answers for
+"custom soap packaging" is visibility worth having. Whether to allow it is a
+business decision about content licensing, not a technical one — so it has been
+left alone and flagged rather than changed.
+
+**If you want it off:** Cloudflare dashboard → the `thesoappackaging.com` zone →
+Security → Settings → turn off AI Crawl Control / block AI bots. It cannot be
+changed from the repository; editing `src/pages/robots.txt.ts` has no effect on
+the injected block.
+
+## 6. Returns policy countries
 
 The Product schema declares free returns within 10 days by mail for 20
 countries, carried over from the previous build. Confirm this matches your actual
 policy — it is a structured-data claim Google can act on, and Merchant Center
 checks it against the landing page.
 
-## 6. Testimonials and reviews
+## 7. Testimonials and reviews
 
 The old site carried "Review snippet" appearances in Search Console (28,704
 impressions) with **no visible reviews on any page**. No review or rating schema
