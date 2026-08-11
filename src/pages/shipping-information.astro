@@ -1,0 +1,115 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import FormScript from '@components/FormScript.astro';
+import FullQuoteForm from '@components/FullQuoteForm.astro';
+import site from '@data/site.json';
+
+const url = '/shipping-information/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shipping information' }];
+---
+
+<BaseLayout
+  title="Shipping Information for Custom Soap Packaging"
+  description="How custom soap packaging orders are shipped, what affects delivery time, how boxes arrive, and what to do if a shipment is damaged."
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+  pageType="policy"
+>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <article class="container-narrow page-head prose">
+    <h1>Shipping Information</h1>
+    <p class="lede">
+      Custom packaging is manufactured to order, so shipping is quoted per job rather than set by a
+      flat rate table. This page explains what determines the cost and the timing, and what to do
+      if something arrives damaged.
+    </p>
+
+    <h2>How your order is quoted</h2>
+    <p>
+      Shipping is calculated from the finished weight and volume of the run and the delivery
+      address, and it is included in the quote we send you rather than added at a later stage. That
+      is why we ask for a ZIP or postal code on the quote form — without it any shipping figure is
+      a guess.
+    </p>
+    <p>
+      Most of our work is delivered within the United States. We also quote for Canada, the United
+      Kingdom and Europe. Duties and import taxes on shipments outside the US are the buyer's
+      responsibility unless your quote states otherwise in writing.
+    </p>
+
+    <h2>How the packaging arrives</h2>
+    <ul>
+      <li>
+        <strong>Folding cartons</strong> ship flat and glued. You open them out and tuck the flaps.
+        Shipping assembled boxes means paying freight on air, so it is not the default.
+      </li>
+      <li>
+        <strong>Sleeves and wrappers</strong> ship flat in banded stacks.
+      </li>
+      <li>
+        <strong>Rigid gift boxes</strong> arrive assembled, because their construction does not
+        fold flat. They take more volume in transit and that is reflected in the shipping quote.
+      </li>
+      <li>
+        <strong>Labels</strong> ship on rolls or in sheets. Tell us which your applicator needs.
+      </li>
+    </ul>
+
+    <h2>What affects the timeline</h2>
+    <p>
+      Production time is quoted per order, because it depends on the construction, the finishing
+      and the press schedule at the time you approve. We do not publish a universal turnaround
+      figure, because one that held for a plain kraft sleeve would be wrong for a foiled rigid box.
+    </p>
+    <p>The parts of the timeline you control are:</p>
+    <ol>
+      <li>How quickly print-ready artwork reaches us.</li>
+      <li>How quickly the digital proof is approved — nothing goes on press until it is.</li>
+      <li>Whether changes are requested after approval, which restarts that step.</li>
+    </ol>
+    <p>
+      If you have a fixed deadline — a launch, a trade show, a seasonal range — say so on the quote
+      request. It is much easier to plan around a date at the start than to compress a schedule
+      later.
+    </p>
+
+    <h2>Damage in transit</h2>
+    <p>
+      Inspect the shipment when it arrives and keep the outer packaging. If cartons are crushed or
+      water damaged, photograph the outer box and the contents before unpacking further and email
+      the images to <a href={`mailto:${site.email}`} data-track="email">{site.email}</a> within
+      five business days of delivery. Carrier claims depend on that evidence, and they are much
+      harder to make once the outer packaging has been discarded.
+    </p>
+    <p>
+      Shortages should be reported in the same window. Count against the packing list rather than
+      the order confirmation, since a run can be split across more than one shipment.
+    </p>
+
+    <h2>Returns on custom work</h2>
+    <p>
+      Custom-manufactured packaging is made to your approved artwork and dieline, so it cannot be
+      resold and is not returnable simply because it is no longer wanted. Manufacturing defects,
+      material faults and shipments that do not match the approved proof are a different matter and
+      are covered by the <a href="/refund_returns/">refund and returns policy</a>.
+    </p>
+
+    <h2>Shipping soap in your packaging</h2>
+    <p>
+      A retail carton is not a shipping box. If you post individual bars to customers, either
+      specify E-flute corrugated construction or pack the retail cartons inside a separate mailer.
+      We cover the failure points and the fixes in
+      <a href="/shipping-handmade-soap-without-packaging-damage/">shipping handmade soap without damage</a>.
+    </p>
+  </article>
+
+  <FullQuoteForm sourcePage={url} heading="Ask for a delivered price" />
+  <FormScript />
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--section-y);
+  }
+</style>

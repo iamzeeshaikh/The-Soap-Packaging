@@ -35,3 +35,25 @@ export function responsive(src: string, displayWidth: number, sizes?: string) {
   const fallback = candidates.find(({ w }) => w >= displayWidth)?.url ?? src;
   return { src: fallback, srcset, sizes: sizesAttr };
 }
+
+/**
+ * The best existing rendition of `src` at or above `width`, for <link rel=preload>.
+ *
+ * Blindly rewriting a path to `-800.webp` names a file the pipeline may never
+ * have emitted — small masters have no larger renditions — and the browser then
+ * warns about an unused preload while the real LCP image loads unprioritised.
+ */
+export function preloadSrc(src: string, width = 800): string | undefined {
+  const pub = path.join(process.cwd(), 'public');
+  const exists = (u: string) => existsSync(path.join(pub, u.replace(/^\//, '')));
+
+  const rendition = [200, 400, 800]
+    .filter((w) => w >= width)
+    .map((w) => src.replace(/\.(png|jpe?g|webp)$/i, `-${w}.webp`))
+    .find(exists);
+  if (rendition) return rendition;
+
+  const webpMaster = src.replace(/\.(png|jpe?g)$/i, '.webp');
+  if (exists(webpMaster)) return webpMaster;
+  return exists(src) ? src : undefined;
+}

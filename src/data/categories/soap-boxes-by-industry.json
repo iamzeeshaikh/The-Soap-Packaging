@@ -1,24 +1,56 @@
 {
  "slug": "soap-boxes-by-industry",
- "name": "Soap Boxes By Industry",
- "metaTitle": "Get Custom Soap Boxes By Industry | The Soap Packaging",
- "metaDescription": "Custom soap boxes by industry: handmade, kraft, luxury, window, sleeve and gift styles printed wholesale with free design help.",
- "h1": "Soap Boxes By Industry",
+ "name": "Soap Packaging by Industry",
+ "metaTitle": "Soap Packaging by Industry, Handmade to Hospitality",
+ "metaDescription": "Soap packaging matched to how you sell — handmade, private label, hotel amenity, retail and gift. What each model needs.",
+ "h1": "Soap Packaging by Industry",
+ "primaryQuery": "soap packaging manufacturer",
+ "image": "/images/uploads/2023/10/Handmade-Soap-Packaging.webp",
+ "intro": "<p>Two businesses can sell an identical bar of soap and need completely different packaging. A maker selling forty bars a week at a farmers' market has different constraints from a private-label plant running the same formulation for six different brands.</p><p>This page groups our packaging by how you actually sell, rather than by box style. If you already know you want a window box or a sleeve, the <a href=\"/product-category/custom-soap-boxes/\">custom soap boxes</a> and <a href=\"/product-category/soap-sleeves-and-wrappers/\">sleeves and wrappers</a> pages are the faster route.</p>",
  "products": [
-  "eco-friendly-soap-packaging",
-  "custom-soap-wrappers",
   "handmade-soap-boxes",
-  "custom-kraft-soap-boxes",
-  "luxury-soap-packaging",
-  "soap-bar-boxes",
-  "soap-boxes-with-window",
-  "soap-gift-boxes",
-  "soap-sleeve-packaging",
-  "white-soap-boxes",
-  "3x3x1-soap-boxes",
+  "private-soap-labels",
   "bathroom-soap-boxes",
+  "soap-display-boxes",
+  "soap-gift-boxes",
+  "luxury-soap-packaging",
   "christmas-soap-boxes",
-  "round-soap-packaging",
-  "soap-display-boxes"
+  "bath-bomb-subscription-boxes"
+ ],
+ "guidance": [
+  {
+   "h": "Handmade and small-batch makers",
+   "body": "<p>The defining constraint is variation. Hand-cut bars are not identical, and packaging built to a nominal size will fit some of the batch and not the rest. Sleeves and wrappers tolerate that better than close-fitting cartons.</p><p>The second constraint is order size. A short run carries the same die and setup cost as a long one, so unit prices are higher and the sensible move is often one neutral printed pack plus per-scent labels rather than a separate box per fragrance.</p>"
+  },
+  {
+   "h": "Private label and contract manufacturers",
+   "body": "<p>Here the packaging has to be repeatable rather than distinctive. The same dieline, the same board and the same colour standard, run after run, sometimes for several clients from one production line.</p><p>What matters is a locked specification: a fixed board grade, a documented Pantone reference and a stored dieline, so a reorder in eight months matches the run before it. We keep the approved dieline and print spec on file for exactly that reason.</p>"
+  },
+  {
+   "h": "Hotels and hospitality suppliers",
+   "body": "<p>Amenity soap is a volume and cost problem. The bars are small, the quantities are large and the packaging is usually a printed wrapper or a light sleeve rather than a carton &mdash; a full box per 15&nbsp;g bar is difficult to justify.</p><p>Property groups usually need the same pack in several sizes across bar, shampoo and lotion, so the practical work is building one artwork system that scales down cleanly rather than designing each item separately.</p>"
+  },
+  {
+   "h": "Retail, gift and subscription",
+   "body": "<p>Retail wants shelf presence and a barcode that scans first time, which means a flat, well-laminated or well-printed panel and enough quiet zone around the code. Gift wants structure &mdash; rigid boxes, inserts, and an opening experience.</p><p>Subscription is a transit problem before it is a design problem. Anything that goes through a courier network unaccompanied needs corrugated construction or an outer mailer, and inserts that stop the contents moving.</p>"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Do you work with private-label manufacturers?",
+   "a": "<p>Yes. Repeat runs against a stored dieline and a fixed print specification are a normal part of the work. Send the spec you are working to and we will quote against it rather than proposing something different.</p>"
+  },
+  {
+   "q": "Can you match packaging across a whole product range?",
+   "a": "<p>Yes, and it is worth planning as one job. Boxes, sleeves and labels printed together on the same stock and the same press run will match each other far more closely than the same items ordered separately over six months.</p>"
+  },
+  {
+   "q": "What packaging suits hotel amenity soap?",
+   "a": "<p>Almost always a printed wrapper or a light sleeve. The bars are small enough that a carton adds cost and bulk without adding much protection. <a href=\"/product/bathroom-soap-boxes/\">Bathroom and guest soap packaging</a> covers the formats.</p>"
+  },
+  {
+   "q": "Do you quote differently for wholesale volumes?",
+   "a": "<p>Pricing is per project and scales with run length &mdash; the setup, die and press time are spread across the order, so unit cost falls as quantity rises. Send the annual volume as well as the first order and we will quote both.</p>"
+  }
  ]
 }

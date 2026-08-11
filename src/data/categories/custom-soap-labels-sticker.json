@@ -1,14 +1,53 @@
 {
  "slug": "custom-soap-labels-sticker",
- "name": "Custom Soap Labels Sticker",
- "metaTitle": "Custom Soap Labels & Sticker, Wholesale | The Soap Packaging",
- "metaDescription": "Buy custom soap labels & stickers at wholesale price from The Soap Packaging. Ejnoy free design & shipping also. Get a free quote!",
- "h1": "Custom Soap Labels Sticker",
+ "name": "Soap Labels and Stickers",
+ "metaTitle": "Custom Soap Labels and Stickers, Cut to Any Shape",
+ "metaDescription": "Printed soap labels and stickers on paper or vinyl, die-cut to shape. Front, wrap-around and ingredient panels.",
+ "h1": "Custom Soap Labels and Stickers",
+ "primaryQuery": "soap labels",
+ "image": "/images/uploads/2023/11/custom-soap-bar-labels.webp",
+ "intro": "<p>Labels are how most soap brands start and how a lot of them stay. They cost a fraction of a printed carton, they can be reprinted for a new scent without changing your packaging, and they carry the information a regulator expects to find.</p><p>The choice on this page is between stocks and formats rather than between products. Paper looks and feels closer to the soap; vinyl survives a damp bathroom. A single front label brands the bar; a wrap-around carries the whole ingredient panel. Most ranges end up using two: one on the face, one on the back.</p>",
  "products": [
-  "hand-soap-sticker",
+  "soap-bar-labels",
   "homemade-soap-labels",
   "private-soap-labels",
-  "soap-bar-labels",
-  "white-soap-labels"
+  "white-soap-labels",
+  "hand-soap-sticker"
+ ],
+ "guidance": [
+  {
+   "h": "Paper or vinyl",
+   "body": "<p>Uncoated and textured paper stocks look right on a handmade bar, take a matte varnish well and recycle with the packaging. They are not waterproof. On a bar that sits by a sink, a paper label will cockle and lift within days of first use.</p><p>Vinyl and polypropylene resist water and oils and will still be legible at the end of the bar's life. They read as more industrial and they do not recycle with paper. Bath and hand-wash products where the label must survive use are the case for vinyl; boxed gift bars are the case for paper.</p>"
+  },
+  {
+   "h": "What has to go on a soap label",
+   "body": "<p>Where soap is sold as a cleansing product in the United States it is regulated differently from a cosmetic, and the moment you make a skincare claim the labelling obligations change. In practice most brands need an identity statement, net weight, the business name and address, and an ingredient declaration in descending order.</p><p>Plan for it at the artwork stage rather than after. The most common reprint we see is a beautiful front label that left no room for an ingredient panel. Our guide to <a href=\"/label-information-for-soap-packaging/\">what belongs on a soap label</a> sets out the fields and where they usually sit.</p>"
+  },
+  {
+   "h": "Shapes, sizes and cutting",
+   "body": "<p>Rectangles and rounded rectangles are the cheapest because they cut on standard tooling. A genuinely custom shape needs its own die, which is a one-off cost worth carrying only if the shape is part of the brand.</p><p>Keep type and logos at least 3&nbsp;mm inside the trim edge. Roll and sheet cutting both move very slightly, and artwork that sits tight to the edge on screen is what produces labels that look shaved on one side.</p>"
+  },
+  {
+   "h": "Labels with sleeves and boxes",
+   "body": "<p>A label does not have to be the whole packaging. A common and economical setup is a plain kraft <a href=\"/product/soap-sleeve-packaging/\">printed soap sleeve</a> printed once with your brand, plus a small scent label applied per batch. You print the expensive item in one long run and vary the cheap one.</p><p>The same logic works with cartons: neutral printed boxes plus per-scent labels lets a range of a dozen fragrances run off a single box order.</p>"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Will a paper label survive in the shower?",
+   "a": "<p>No. Paper stock is for the bar as sold, not the bar in use. If the label has to stay legible while the soap is being used, specify vinyl or polypropylene.</p>"
+  },
+  {
+   "q": "Do you supply labels on rolls or sheets?",
+   "a": "<p>Both. Sheets suit hand-application in small batches. Rolls are what you want if you are applying with a hand dispenser or a semi-automatic applicator; tell us the core size and unwind direction your applicator needs and we will match it.</p>"
+  },
+  {
+   "q": "Can I get a different design on each label in one order?",
+   "a": "<p>Yes, digital printing handles multiple designs in a single run at little or no extra cost, which is how a range of eight scents gets printed together. It is worth saying so up front, because it changes which press the job goes on.</p>"
+  },
+  {
+   "q": "What resolution does my artwork need to be?",
+   "a": "<p>Vector artwork is ideal. If you are supplying raster images they need to be 300&nbsp;dpi at final printed size &mdash; a logo lifted from a website will be about a quarter of that and will look soft. <a href=\"/how-to-prepare-artwork-for-custom-soap-boxes/\">Preparing artwork for print</a> covers file setup in detail.</p>"
+  }
  ]
 }

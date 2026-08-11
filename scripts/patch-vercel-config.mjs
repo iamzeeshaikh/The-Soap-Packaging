@@ -1,36 +1,51 @@
-// Inject security + caching headers into the Build Output API config.
-// (vercel.json headers are ignored for prebuilt deploys; routes in
-// .vercel/output/config.json are authoritative.)
+// Rewrites .vercel/output/config.json — the authoritative routing table for a
+// prebuilt Vercel deploy (vercel.json headers are ignored for these).
+//
+// Everything here is derived from the routes Astro actually emitted, so a rule
+// can never shadow a real page: the legitimate route list is read off disk
+// rather than hand-maintained.
+//
+// Route groups, in the order they are evaluated:
+//   1. canonical host (www -> apex)
+//   2. security + cache headers (continue)
+//   3. legacy WordPress media -> migrated /images/ copies
+//   4. one-hop redirects: AMP, WooCommerce query params, paginated archives
+//   5. 410 Gone: dead WordPress surfaces and gambling-spam URL shapes
+//   6. Astro's own trailing-slash normalisation, filesystem, SSR endpoints
+//   7. 404 for anything else (a genuine typo is not "gone")
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const cfgPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '.vercel', 'output', 'config.json');
-const cfg = JSON.parse(await fs.readFile(cfgPath, 'utf8'));
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const outDir = path.join(root, '.vercel', 'output');
+const cfgPath = path.join(outDir, 'config.json');
+const staticDir = path.join(outDir, 'static');
 
-const securityRoute = {
-  src: '^/.*$',
-  headers: {
-    'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'SAMEORIGIN',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  },
-  continue: true,
-};
-const imageCacheRoute = {
-  src: '^/images/.*$',
-  headers: { 'cache-control': 'public, max-age=31536000, immutable' },
-  continue: true,
-};
-// Legacy WordPress media URLs (Google Merchant Center feed images, old backlinks)
-// permanently redirect to the migrated copies.
-const wpUploadsRedirect = {
-  src: '^/wp-content/uploads/(.*)$',
-  headers: { Location: '/images/uploads/$1' },
-  status: 301,
-};
-// www → apex (canonical host)
+/** Every directory-format route Astro emitted, e.g. "/product/soap-bar-boxes/". */
+async function collectRoutes(dir, base = '') {
+  const routes = [];
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (entry.name === '_astro' || entry.name === 'images' || entry.name === 'fonts') continue;
+      routes.push(...(await collectRoutes(path.join(dir, entry.name), `${base}/${entry.name}`)));
+    } else if (entry.name === 'index.html') {
+      routes.push(`${base}/`);
+    }
+  }
+  return routes;
+}
+
+const routesOnDisk = (await collectRoutes(staticDir)).sort();
+// "/" is emitted as static/index.html, which the walk records as "/".
+const knownPaths = new Set(routesOnDisk);
+console.log(`patch-vercel-config: ${knownPaths.size} static routes discovered`);
+
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// ---------------------------------------------------------------------------
+// 1 + 2. Host canonicalisation, security headers, immutable asset caching
+// ---------------------------------------------------------------------------
 const wwwRedirect = {
   src: '^/(.*)$',
   has: [{ type: 'host', value: 'www.thesoappackaging.com' }],
@@ -38,15 +53,207 @@ const wwwRedirect = {
   status: 308,
 };
 
-// Remove any previous injection, then prepend ours.
-cfg.routes = cfg.routes.filter(
-  (r) =>
-    !(r.headers && r.headers['X-Content-Type-Options']) &&
-    r.src !== '^/images/.*$' &&
-    r.src !== '^/wp-content/uploads/(.*)$' &&
-    !(r.has && r.has[0]?.value === 'www.thesoappackaging.com')
+// script-src pins the only three third parties the site loads (Zendesk chat,
+// Cloudflare's email-address decoder, Google Analytics). It is the control that
+// matters most after a compromise: injected markup pointing at an attacker's
+// host cannot execute. 'unsafe-inline' is unavoidable while Astro emits inline
+// island bootstrap code without a nonce.
+const csp = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  "script-src 'self' 'unsafe-inline' https://*.zopim.com https://*.zdassets.com https://www.googletagmanager.com https://www.google-analytics.com",
+  "connect-src 'self' https://*.zopim.com https://*.zdassets.com https://*.zendesk.com wss://*.zopim.com https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline' https://*.zopim.com https://*.zdassets.com",
+  "img-src 'self' data: https://*.zopim.com https://*.zdassets.com https://www.googletagmanager.com https://www.google-analytics.com",
+  "font-src 'self' data: https://*.zopim.com https://*.zdassets.com",
+  "media-src 'self'",
+  "worker-src 'self' blob:",
+  'upgrade-insecure-requests',
+].join('; ');
+
+const securityRoute = {
+  src: '^/.*$',
+  headers: {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+    'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Content-Security-Policy': csp,
+  },
+  continue: true,
+};
+
+const imageCacheRoute = {
+  src: '^/images/.*$',
+  headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+  continue: true,
+};
+const fontCacheRoute = {
+  src: '^/fonts/.*$',
+  headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+  continue: true,
+};
+
+// ---------------------------------------------------------------------------
+// 3. Legacy WordPress media. Google Merchant Center and old backlinks still
+//    reference /wp-content/uploads/ paths; those files were migrated verbatim.
+// ---------------------------------------------------------------------------
+const wpUploadsRedirect = {
+  src: '^/wp-content/uploads/(.*)$',
+  headers: { Location: '/images/uploads/$1' },
+  status: 301,
+};
+
+// ---------------------------------------------------------------------------
+// 4. One-hop redirects
+// ---------------------------------------------------------------------------
+const redirects = [];
+
+// AMP. Search Console attributes 30,582 impressions to "AMP non-rich results",
+// so these URLs are still indexed even though the AMP plugin is long gone.
+// Each legitimate route gets an explicit one-hop 301 to its canonical page;
+// /amp/ under anything else is handled by the 410 block below.
+for (const route of routesOnDisk) {
+  if (route === '/') continue;
+  const clean = route.slice(0, -1); // drop trailing slash
+  redirects.push({
+    src: `^${esc(clean)}/amp/?$`,
+    headers: { Location: `${route}` },
+    status: 301,
+  });
+}
+redirects.push({ src: '^/amp/?$', headers: { Location: '/' }, status: 301 });
+
+// ?amp / ?amp=1 variants of any page collapse onto the clean URL.
+redirects.push({
+  src: '^/(.*)$',
+  has: [{ type: 'query', key: 'amp' }],
+  headers: { Location: '/$1' },
+  status: 301,
+});
+
+// WooCommerce and WordPress query parameters that generated duplicate URLs.
+// Search Console still lists /shop/?shop_view=list&per_page=-1&add-to-cart=4633
+// and several /product/<slug>/?gQT=1 variants.
+for (const key of ['add-to-cart', 'shop_view', 'per_page', 'orderby', 'gQT', 'replytocom', 'attachment_id', 'p', 'cat', 'tag']) {
+  redirects.push({
+    src: '^/(.*)$',
+    has: [{ type: 'query', key }],
+    headers: { Location: '/$1' },
+    status: 301,
+  });
+}
+
+// Paginated WordPress archives (/shop/page/2/, /our-blog/page/3/, ...).
+redirects.push(
+  { src: '^/shop/page/\\d+/?$', headers: { Location: '/shop/' }, status: 301 },
+  { src: '^/our-blog/page/\\d+/?$', headers: { Location: '/our-blog/' }, status: 301 },
+  { src: '^/product-category/([a-z0-9-]+)/page/\\d+/?$', headers: { Location: '/product-category/$1/' }, status: 301 },
+  { src: '^/category/([a-z0-9-]+)/page/\\d+/?$', headers: { Location: '/category/$1/' }, status: 301 },
 );
-cfg.routes.unshift(wwwRedirect, securityRoute, imageCacheRoute, wpUploadsRedirect);
+
+// "admin" is not a real author. The single indexed author archive moves to the
+// editorial page, which states who actually reviews the content.
+redirects.push({ src: '^/author/admin/?$', headers: { Location: '/editorial-team/' }, status: 301 });
+redirects.push({ src: '^/author/[^/]+/?$', headers: { Location: '/editorial-team/' }, status: 301 });
+
+// ---------------------------------------------------------------------------
+// 5. 410 Gone
+// ---------------------------------------------------------------------------
+// Dead WordPress surfaces. None of these can collide with an Astro route.
+const goneSources = [
+  '^/wp-admin(?:/.*)?$',
+  '^/wp-includes/.*$',
+  '^/wp-json(?:/.*)?$',
+  '^/wp-content/(?:plugins|themes|cache|upgrade)(?:/.*)?$',
+  '^/wp-login\\.php$',
+  '^/wp-cron\\.php$',
+  '^/wp-signup\\.php$',
+  '^/wp-trackback\\.php$',
+  '^/xmlrpc\\.php$',
+  '^/.*\\.php$',
+  '^/feed/?$',
+  '^/comments/feed/?$',
+  '^/.*/feed/?$',
+  '^/tag/.*$',
+  '^/attachment/.*$',
+  '^/\\?attachment_id=.*$',
+  // Any remaining /<something>/amp/ — every legitimate one was redirected above.
+  '^/.*/amp/?$',
+];
+
+// Gambling-spam URL shapes. Search Console records 399 clicks and 13,816
+// impressions across ultra777 / royal188 / slot / gacor style queries, none of
+// which map to a page in the Pages report — the injected URLs are gone from the
+// origin but still in Google's index. No legitimate soap-packaging URL contains
+// any of these tokens, so matching on them cannot affect a real page.
+const spamTokens = [
+  'ultra7\\d\\d', 'ultra8\\d', 'ultra\\d{2,4}', 'ultraslot', 'ultra-slot',
+  'royal1\\d\\d', 'royal-?188', 'roya188',
+  'slot', 'gacor', 'judi', 'togel', 'toto', 'maxwin', 'jackpot',
+  'casino', 'bandar', 'situs', 'sbobet', 'pragmatic', 'bocoran',
+  'rtp', 'poker', 'taruhan', 'betting', 'depo(?:sit)?-?pulsa',
+  'link-?alternatif', 'daftar', 'hoki', 'cuan', 'zeus', 'mahjong',
+  'olympus', 'scatter', 'anti-?rungkad', 'anti-?boncos', 'paket77',
+];
+// Asset directories are excluded by hand: a content-hashed filename such as
+// /_astro/about-us.BLLiF2te.css could contain one of these tokens by chance.
+goneSources.push(`^/(?!_astro/|images/|fonts/|api/).*(?:${spamTokens.join('|')}).*$`);
+
+const goneRoutes = goneSources.map((src) => ({
+  src,
+  status: 410,
+  // 410 needs a body a person can read; the 404 page doubles as it.
+  dest: '/404.html',
+}));
+
+// ---------------------------------------------------------------------------
+// Assemble
+// ---------------------------------------------------------------------------
+const cfg = JSON.parse(await fs.readFile(cfgPath, 'utf8'));
+
+const isOurs = (r) =>
+  (r.headers && (r.headers['X-Content-Type-Options'] || r.headers['Content-Security-Policy'])) ||
+  r.src === '^/images/.*$' ||
+  r.src === '^/fonts/.*$' ||
+  r.src === '^/wp-content/uploads/(.*)$' ||
+  r.status === 410 ||
+  r.status === 301 ||
+  (r.has && r.has[0]?.value === 'www.thesoappackaging.com');
+
+cfg.routes = cfg.routes.filter((r) => !isOurs(r));
+
+// Redirects go in front of Astro's trailing-slash normalisation so that
+// /about-us/amp and /about-us/amp/ both resolve in a single hop.
+cfg.routes.unshift(
+  wwwRedirect,
+  securityRoute,
+  imageCacheRoute,
+  fontCacheRoute,
+  wpUploadsRedirect,
+  ...redirects,
+);
+
+// The 410s go after the filesystem phase so a real file is always served first,
+// whatever its name happens to contain.
+const fsIndex = cfg.routes.findIndex((r) => r.handle === 'filesystem');
+if (fsIndex === -1) throw new Error('patch-vercel-config: no filesystem handler in config.json');
+cfg.routes.splice(fsIndex + 1, 0, ...goneRoutes);
 
 await fs.writeFile(cfgPath, JSON.stringify(cfg, null, 1));
-console.log('patched .vercel/output/config.json with security + image cache headers');
+
+// A machine-readable copy of the routing decisions, so REDIRECT-MAP.md and the
+// QA crawler are generated from the same source as the deployed config.
+await fs.writeFile(
+  path.join(root, 'routes-manifest.json'),
+  JSON.stringify({ routes: routesOnDisk, redirects, gone: goneSources }, null, 2),
+);
+
+console.log(
+  `patch-vercel-config: ${redirects.length} redirects, ${goneRoutes.length} 410 rules, security headers + CSP applied`,
+);

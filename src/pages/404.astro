@@ -1,26 +1,52 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ProductCard from '@components/ProductCard.astro';
-import { productsAlpha } from '@utils/data';
+import { productBySlug, type Product } from '@utils/data';
 
-const suggestions = productsAlpha.slice(0, 4);
+/**
+ * Serves both 404 and 410. The routing table returns this body with a 410
+ * status for dead WordPress surfaces and gambling-spam URL shapes, and with a
+ * 404 for anything else, so the copy has to make sense either way.
+ */
+const suggestions = ['soap-sleeve-packaging', 'custom-kraft-soap-boxes', 'soap-boxes-with-window', 'soap-bar-labels']
+  .map((s) => productBySlug.get(s))
+  .filter((p): p is Product => Boolean(p));
 ---
+
 <BaseLayout
-  title="Page Not Found - The Soap Packaging"
-  description="The page you were looking for does not exist on The Soap Packaging."
+  title="Page Not Found | The Soap Packaging"
+  description="That page is not on this site. Browse soap packaging by type, or send us a bar size for a quote."
   noindex={true}
+  pageType="404"
+  stickyCta={false}
 >
-  <section class="section container center">
-    <h1 class="page-title">404 — Page Not Found</h1>
-    <p>The page you were looking for doesn't exist or may have moved.</p>
-    <p><a class="btn btn-teal" href="/">Go to the homepage</a> <a class="btn btn-teal" href="/shop/" style="margin-left:8px">Browse products</a></p>
+  <section class="section container-narrow center">
+    <p class="eyebrow">404</p>
+    <h1>That page is not here</h1>
+    <p class="lede" style="margin-inline:auto">
+      The link may be broken, or it may point at a page from the old version of this site that no
+      longer exists. Everything we make is reachable from the links below.
+    </p>
+    <p class="actions">
+      <a class="btn btn-primary" href="/shop/">Browse all packaging</a>
+      <a class="btn btn-secondary" href="/get-quote/" data-track="quote-cta">Get a quote</a>
+    </p>
   </section>
-  <section class="section container">
-    <h2 class="center">Popular products</h2>
-    <div class="products-grid" style="margin-top:20px">
-      {suggestions.map((p) => (
-        <ProductCard slug={p.slug} name={p.name} image={p.image} />
-      ))}
+
+  <section class="section-tight container">
+    <h2 class="center">Popular packaging</h2>
+    <div class="grid grid-4" style="margin-top:var(--sp-5)">
+      {suggestions.map((p) => <ProductCard slug={p.slug} name={p.name} image={p.image} note={p.summary} />)}
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    justify-content: center;
+    margin-top: var(--sp-5);
+  }
+</style>

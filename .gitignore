@@ -7,3 +7,6 @@ dist/
 .env.production
 .DS_Store
 .vercel
+
+# Build artifact written by scripts/patch-vercel-config.mjs
+routes-manifest.json

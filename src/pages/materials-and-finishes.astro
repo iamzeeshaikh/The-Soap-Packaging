@@ -1,0 +1,230 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import FAQAccordion from '@components/FAQAccordion.astro';
+import FullQuoteForm from '@components/FullQuoteForm.astro';
+import FormScript from '@components/FormScript.astro';
+import site from '@data/site.json';
+
+const url = '/materials-and-finishes/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Materials and finishes' }];
+
+const boards = [
+  {
+    name: 'Kraft board',
+    thickness: '12–24 pt',
+    surface: 'Uncoated, brown, visible fibre',
+    printing: 'Ink absorbs; colours print darker and softer. White ink needed for pale elements.',
+    recycling: 'Kerbside paper recycling when left unlaminated',
+    use: 'Cold-process, botanical and unbleached ranges',
+  },
+  {
+    name: 'White SBS cardstock',
+    thickness: '14–24 pt',
+    surface: 'Clay-coated one side, bright white',
+    printing: 'Holds fine type, photography and accurate Pantone matches',
+    recycling: 'Kerbside when unlaminated; film lamination usually disqualifies it',
+    use: 'Photographic artwork and exact brand colours',
+  },
+  {
+    name: 'Recycled cardstock',
+    thickness: '14–22 pt',
+    surface: 'Grey-flecked from recovered fibre',
+    printing: 'Behaves like kraft; slight batch-to-batch colour variation',
+    recycling: 'Kerbside when unlaminated',
+    use: 'Brands leading on recycled content',
+  },
+  {
+    name: 'E-flute corrugated',
+    thickness: '≈1.5 mm wall',
+    surface: 'Fluted inner wall with printed liner',
+    printing: 'Litho-laminated for good print, or direct-print for a rougher look',
+    recycling: 'Widely recycled as cardboard',
+    use: 'Heavy bars, multi-bar packs, direct-to-customer shipping',
+  },
+  {
+    name: 'Rigid greyboard',
+    thickness: '2–3 mm',
+    surface: 'Wrapped in printed paper',
+    printing: 'Printed on the wrap, so almost any finish is possible',
+    recycling: 'Depends on the wrap; not usually kerbside',
+    use: 'Gift sets and premium single-bar presentation',
+  },
+];
+
+const finishes = [
+  ['Matte lamination', 'A soft, non-reflective film. Hides fingerprints, mutes colour slightly, adds scuff resistance.', 'Adds a plastic film — the box is no longer plain paper for recycling purposes.'],
+  ['Gloss lamination', 'A reflective film. Deepens colour and makes photography look richer.', 'Same recycling caveat as matte. Shows fingerprints on dark artwork.'],
+  ['Soft-touch lamination', 'A velvet-feeling film. The most tactile option and the most expensive.', 'Marks easily with oils, which matters for a product handled with wet hands.'],
+  ['Uncoated', 'No film at all. The board is left as it is.', 'The only option that keeps a paperboard carton straightforwardly kerbside recyclable.'],
+  ['Spot UV', 'Gloss varnish applied to selected areas only, usually over matte lamination.', 'Needs a separate artwork layer marking exactly where it goes.'],
+  ['Foil stamping', 'Metallic foil pressed into the board with a heated die.', 'A one-off die cost. Works best on simple shapes and type, not fine detail.'],
+  ['Embossing and debossing', 'The board is pressed into relief — raised or recessed.', 'Also needs its own die. Visible from the reverse of the panel.'],
+];
+
+const faqs = [
+  {
+    q: 'What board thickness is right for a soap box?',
+    a: '<p>For a single bar, 14–18 pt suits most jobs. Below 14 pt a full-size carton starts to feel flimsy; above 24 pt you are paying for stiffness the product does not need. Where weight or transit is the issue, moving to E-flute corrugated does more than adding points of board.</p>',
+  },
+  {
+    q: 'Does lamination make a box waterproof?',
+    a: '<p>No. Lamination is a thin film over the printed face that resists scuffing and light moisture on the surface. It is not a barrier, the edges and creases are still exposed board, and it will not protect a carton left in a wet bathroom.</p>',
+  },
+  {
+    q: 'Can I print white ink on kraft?',
+    a: '<p>Yes, and on kraft it is usually necessary. Standard process inks are translucent, so anything intended to look pale will take on the brown of the board underneath. A white underbase costs an extra pass but it is the difference between artwork that reads as designed and artwork that reads as muddy.</p>',
+  },
+  {
+    q: 'Which finish holds up best to handling?',
+    a: '<p>Matte lamination is the most forgiving in practice. Gloss shows fingerprints on dark areas, soft-touch marks where it is handled with oily hands, and uncoated board scuffs. If the packaging will be handled a lot before it sells, matte is the safe answer.</p>',
+  },
+  {
+    q: 'Do you offer FSC-certified board?',
+    a: '<p>Availability depends on the stock and the mill supplying a given run, so it is answered per order rather than as a blanket yes. If you intend to print the FSC mark you need chain-of-custody documentation for that specific job — ask when you request your quote and we will tell you what is available.</p>',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${site.url}${url}#faq`,
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() },
+  })),
+};
+---
+
+<BaseLayout
+  title="Soap Packaging Materials and Finishes Compared"
+  description="Kraft, SBS, recycled, corrugated and rigid board compared for soap packaging, plus how each lamination and finish behaves in use."
+  schema={[breadcrumbSchema(crumbs, site.url), faqSchema]}
+  pageType="resource"
+>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <header class="container page-head">
+    <p class="eyebrow">Reference</p>
+    <h1>Materials and Finishes</h1>
+    <p class="lede">
+      Board and finish decide how your artwork prints, how the pack feels in the hand and what you
+      can honestly say about it on the label. This page is the comparison we send people when they
+      ask which one to pick.
+    </p>
+  </header>
+
+  <section class="section-tight container">
+    <h2>Boards</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>The five stocks we run soap packaging on</caption>
+        <thead>
+          <tr>
+            <th scope="col">Board</th>
+            <th scope="col">Thickness</th>
+            <th scope="col">Surface</th>
+            <th scope="col">How it prints</th>
+            <th scope="col">Recycling</th>
+            <th scope="col">Typical use</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            boards.map((b) => (
+              <tr>
+                <th scope="row">{b.name}</th>
+                <td>{b.thickness}</td>
+                <td>{b.surface}</td>
+                <td>{b.printing}</td>
+                <td>{b.recycling}</td>
+                <td>{b.use}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <h2>Coatings and finishing</h2>
+      <p class="lede">
+        Each of these adds a pass on press or a separate die, so each adds cost. The right question
+        is what the finish is doing for the product, not how premium it sounds.
+      </p>
+      <div class="grid grid-2" style="margin-top:var(--sp-6)">
+        {
+          finishes.map(([name, what, caveat]) => (
+            <article class="fin-card">
+              <h3>{name}</h3>
+              <p>{what}</p>
+              <p class="fin-caveat">{caveat}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section container prose">
+    <h2>Choosing board for soap specifically</h2>
+    <p>
+      Two things about soap change the calculation compared with a general-purpose carton. The
+      first is fragrance oil. Essential and fragrance oils migrate into uncoated board over months,
+      and on a pale kraft carton that shows as a darkened patch where the bar has been sitting. If
+      your soaps are heavily fragranced and likely to sit in stock, that is the argument for an
+      inner wrap or a coated inner face — not for a thicker box.
+    </p>
+    <p>
+      The second is curing. Cold-process soap keeps losing water for weeks, so a bar measured fresh
+      will be smaller by the time it is packed. That is a dimensional issue rather than a material
+      one, but it is the single most common reason a first order does not fit, and it is covered in
+      <a href="/how-to-measure-a-soap-bar-for-custom-packaging/">measuring a soap bar for packaging</a>.
+    </p>
+    <p>
+      What board does not do is make soap last longer or keep moisture out. Paperboard is not a
+      barrier material. Where genuine moisture protection matters — bath bombs especially — the
+      answer is a sealed inner and a printed outer, and we will say so rather than sell you a
+      heavier carton that does not solve it.
+    </p>
+  </section>
+
+  <section class="section band">
+    <div class="container-narrow">
+      <h2>Common questions about board and finish</h2>
+      <FAQAccordion faqs={faqs} />
+    </div>
+  </section>
+
+  <FullQuoteForm sourcePage={url} heading="Ask us which board suits your bar" />
+  <FormScript />
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-6);
+  }
+  .fin-card {
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .fin-card h3 {
+    font-size: var(--step-1);
+  }
+  .fin-card p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .fin-caveat {
+    margin: var(--sp-3) 0 0;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border);
+    color: var(--ink) !important;
+  }
+</style>

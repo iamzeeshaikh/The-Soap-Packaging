@@ -1,0 +1,253 @@
+---
+import site from '@data/site.json';
+
+/**
+ * The detailed specification form used on /get-quote/ and at the foot of
+ * category pages. Grouped into fieldsets so it reads as three short steps
+ * rather than one wall of inputs, and every control is a native element so it
+ * works with keyboard, screen reader and mobile autofill without extra script.
+ */
+interface Props {
+  sourcePage: string;
+  productName?: string;
+  heading?: string;
+}
+const { sourcePage, productName, heading = 'Request a detailed quote' } = Astro.props;
+
+const materials = [
+  'Kraft board',
+  'White SBS cardstock',
+  'Corrugated (E-flute)',
+  'Rigid board',
+  'Recycled cardstock',
+  'Label / wrapper paper',
+  'Not sure — advise me',
+];
+const printing = ['Full colour (CMYK)', 'One colour', 'Two colours', 'PMS spot colour', 'Unprinted'];
+const finishes = ['Matte lamination', 'Gloss lamination', 'Soft-touch lamination', 'Uncoated', 'Spot UV', 'Not sure'];
+const addons = ['Die-cut window', 'Foil stamping', 'Embossing', 'Debossing', 'Insert or divider', 'Custom cut-out'];
+const quantities = ['Under 250', '250 – 500', '500 – 1,000', '1,000 – 5,000', '5,000 – 10,000', 'Over 10,000'];
+const units = ['Inches', 'Centimetres', 'Millimetres'];
+---
+
+<section class="fq" id="quote-form">
+  <div class="fq-inner">
+    <div class="fq-intro">
+      <h2 class="mt-0">{heading}</h2>
+      <p class="muted">
+        The more of this you can fill in, the closer the first number will be. Anything you are
+        unsure about can be left blank — we will come back with options.
+      </p>
+      <p class="small muted">
+        {site.priceNote}
+      </p>
+    </div>
+
+    <form
+      class="fq-form"
+      method="post"
+      action="/api/quote/"
+      enctype="multipart/form-data"
+      data-quote-form
+      data-form-name="full-quote"
+    >
+      <input type="hidden" name="form_type" value="full-quote" />
+      <input type="hidden" name="source_page" value={sourcePage} />
+      <input type="hidden" name="lead_context" value="" />
+      {productName && <input type="hidden" name="product_name" value={productName} />}
+
+      <p class="visually-hidden" aria-hidden="true">
+        <label>
+          Leave this field empty
+          <input type="text" name="company_website" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+
+      <fieldset>
+        <legend>Who you are</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fq-name">Name</label>
+            <input id="fq-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+          </div>
+          <div class="field">
+            <label for="fq-company">Company <span class="label-note">optional</span></label>
+            <input id="fq-company" name="company" type="text" autocomplete="organization" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="fq-email">Business email</label>
+            <input id="fq-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150" />
+          </div>
+          <div class="field">
+            <label for="fq-phone">Phone</label>
+            <input id="fq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What you need made</legend>
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="fq-product">Packaging type</label>
+            <input
+              id="fq-product"
+              name="product"
+              type="text"
+              value={productName}
+              placeholder="Soap sleeve, tuck-end box, wrap-around label…"
+              maxlength="150"
+            />
+          </div>
+
+          <div class="field">
+            <label for="fq-length">Length</label>
+            <input id="fq-length" name="length" type="text" inputmode="decimal" maxlength="12" />
+          </div>
+          <div class="field">
+            <label for="fq-width">Width</label>
+            <input id="fq-width" name="width" type="text" inputmode="decimal" maxlength="12" />
+          </div>
+          <div class="field">
+            <label for="fq-depth">Depth</label>
+            <input id="fq-depth" name="depth" type="text" inputmode="decimal" maxlength="12" />
+          </div>
+          <div class="field">
+            <label for="fq-unit">Unit</label>
+            <select id="fq-unit" name="unit">{units.map((o) => <option>{o}</option>)}</select>
+          </div>
+
+          <div class="field">
+            <label for="fq-quantity">Quantity</label>
+            <select id="fq-quantity" name="quantity">
+              <option value="">Select a range</option>
+              {quantities.map((o) => <option>{o}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="fq-material">Material</label>
+            <select id="fq-material" name="material">
+              <option value="">Select a material</option>
+              {materials.map((o) => <option>{o}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="fq-printing">Printing</label>
+            <select id="fq-printing" name="printing">
+              <option value="">Select printing</option>
+              {printing.map((o) => <option>{o}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="fq-coating">Finish</label>
+            <select id="fq-coating" name="coating">
+              <option value="">Select a finish</option>
+              {finishes.map((o) => <option>{o}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="fq-addons">
+          <legend class="fq-sublegend">Add-ons</legend>
+          <div class="tile-set">
+            {addons.map((a) => (
+              <label class="tile">
+                <input type="checkbox" name="finishes" value={a} />
+                <span class="tile-face">{a}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <fieldset>
+        <legend>Delivery and artwork</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fq-deadline">Needed by <span class="label-note">optional</span></label>
+            <input id="fq-deadline" name="timeframe" type="date" />
+          </div>
+          <div class="field">
+            <label for="fq-zip">Delivery ZIP code</label>
+            <input id="fq-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="12" />
+          </div>
+          <div class="field field-full">
+            <label for="fq-file">
+              Artwork or reference files
+              <span class="label-note">JPG, PNG, PDF, AI, PSD, EPS, SVG, ZIP — up to 10 MB</span>
+            </label>
+            <input
+              id="fq-file"
+              name="artwork"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.ai,.psd,.eps,.svg,.zip"
+            />
+          </div>
+          <div class="field field-full">
+            <label for="fq-message">Anything else we should know</label>
+            <textarea
+              id="fq-message"
+              name="message"
+              rows="4"
+              maxlength="5000"
+              placeholder="Bar shape and weight, whether the soap is wrapped first, shelf or shipping, repeat run or one-off…"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary">Send my request</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .fq {
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    padding-block: var(--section-y);
+  }
+  .fq-inner {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+  @media (min-width: 900px) {
+    .fq-inner {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      gap: var(--sp-8);
+      align-items: start;
+    }
+    .fq-intro {
+      position: sticky;
+      top: 100px;
+    }
+  }
+  .fq-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+  }
+  .fq-form > fieldset + fieldset {
+    border-top: 1px solid var(--border);
+    padding-top: var(--sp-5);
+  }
+  .fq-addons {
+    margin-top: var(--sp-2);
+    margin-bottom: 0;
+  }
+  .fq-sublegend {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: var(--sp-3);
+  }
+</style>

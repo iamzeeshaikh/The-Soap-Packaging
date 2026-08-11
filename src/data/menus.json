@@ -1,124 +1,86 @@
 {
- "main": [
-  {
-   "title": "Home",
-   "url": "/"
-  },
-  {
-   "title": "Soap Boxes By Industry",
-   "url": "/product-category/soap-boxes-by-industry/",
-   "children": [
+  "main": [
     {
-     "title": "Soap Boxes With Window",
-     "url": "/product/soap-boxes-with-window/"
+      "title": "Soap Boxes",
+      "url": "/product-category/custom-soap-boxes/",
+      "allLabel": "All soap boxes",
+      "children": [
+        { "title": "Custom Kraft Soap Boxes", "url": "/product/custom-kraft-soap-boxes/" },
+        { "title": "Soap Boxes With Window", "url": "/product/soap-boxes-with-window/" },
+        { "title": "Handmade Soap Boxes", "url": "/product/handmade-soap-boxes/" },
+        { "title": "White Soap Boxes", "url": "/product/white-soap-boxes/" },
+        { "title": "Luxury Soap Packaging", "url": "/product/luxury-soap-packaging/" },
+        { "title": "Soap Gift Boxes", "url": "/product/soap-gift-boxes/" }
+      ]
     },
     {
-     "title": "Handmade Soap Boxes",
-     "url": "/product/handmade-soap-boxes/"
+      "title": "Sleeves & Wrappers",
+      "url": "/product-category/soap-sleeves-and-wrappers/",
+      "allLabel": "All sleeves and wrappers",
+      "children": [
+        { "title": "Soap Sleeve Packaging", "url": "/product/soap-sleeve-packaging/" },
+        { "title": "Custom Soap Wrappers", "url": "/product/custom-soap-wrappers/" },
+        { "title": "Round Soap Packaging", "url": "/product/round-soap-packaging/" }
+      ]
     },
     {
-     "title": "Soap Bar Boxes",
-     "url": "/product/soap-bar-boxes/"
+      "title": "Soap Labels",
+      "url": "/product-category/custom-soap-labels-sticker/",
+      "allLabel": "All soap labels and stickers",
+      "children": [
+        { "title": "Soap Bar Labels", "url": "/product/soap-bar-labels/" },
+        { "title": "Homemade Soap Labels", "url": "/product/homemade-soap-labels/" },
+        { "title": "Private Soap Labels", "url": "/product/private-soap-labels/" },
+        { "title": "White Soap Labels", "url": "/product/white-soap-labels/" },
+        { "title": "Hand Soap Sticker", "url": "/product/hand-soap-sticker/" }
+      ]
     },
     {
-     "title": "Luxury Soap Packaging",
-     "url": "/product/luxury-soap-packaging/"
+      "title": "Bath Bomb Packaging",
+      "url": "/product-category/custom-bath-bomb-boxes/",
+      "allLabel": "All bath bomb packaging",
+      "children": [
+        { "title": "Single Bath Bomb Packaging", "url": "/product/single-bath-bomb-packaging/" },
+        { "title": "Bath Bomb Gift Boxes", "url": "/product/bath-bomb-gift-boxes/" },
+        { "title": "Bath Bomb Subscription Boxes", "url": "/product/bath-bomb-subscription-boxes/" }
+      ]
     },
+    { "title": "Materials", "url": "/materials-and-finishes/" },
     {
-     "title": "Custom Soap Wrappers",
-     "url": "/product/custom-soap-wrappers/"
+      "title": "Resources",
+      "url": "/our-blog/",
+      "allLabel": "All guides",
+      "children": [
+        { "title": "Measure a soap bar", "url": "/how-to-measure-a-soap-bar-for-custom-packaging/" },
+        { "title": "Board thickness guide", "url": "/soap-box-materials-and-board-thickness-guide/" },
+        { "title": "Sleeves vs full boxes", "url": "/soap-sleeves-vs-full-soap-boxes/" },
+        { "title": "Artwork setup", "url": "/how-to-prepare-artwork-for-custom-soap-boxes/" },
+        { "title": "Costs and quote factors", "url": "/soap-packaging-costs-and-quote-factors/" }
+      ]
     },
-    {
-     "title": "Custom Kraft Soap Boxes",
-     "url": "/product/custom-kraft-soap-boxes/"
-    },
-    {
-     "title": "Soap Gift Boxes",
-     "url": "/product/soap-gift-boxes/"
-    },
-    {
-     "title": "Eco Friendly Soap Packaging",
-     "url": "/product/eco-friendly-soap-packaging/"
-    },
-    {
-     "title": "White Soap Boxes",
-     "url": "/product/white-soap-boxes/"
-    },
-    {
-     "title": "Soap Sleeve Packaging",
-     "url": "/product/soap-sleeve-packaging/"
-    }
-   ]
-  },
-  {
-   "title": "Custom Bath Bomb Boxes",
-   "url": "/product-category/custom-bath-bomb-boxes/",
-   "children": [
-    {
-     "title": "Single Bath Bomb Packaging",
-     "url": "/product/single-bath-bomb-packaging/"
-    },
-    {
-     "title": "Bath Bomb Subscription Boxes",
-     "url": "/product/bath-bomb-subscription-boxes/"
-    },
-    {
-     "title": "Bath Bomb Gift Boxes",
-     "url": "/product/bath-bomb-gift-boxes/"
-    }
-   ]
-  },
-  {
-   "title": "Custom Soap Labels Sticker",
-   "url": "/product-category/custom-soap-labels-sticker/",
-   "children": [
-    {
-     "title": "Hand Soap Sticker",
-     "url": "/product/hand-soap-sticker/"
-    },
-    {
-     "title": "Homemade Soap Labels",
-     "url": "/product/homemade-soap-labels/"
-    },
-    {
-     "title": "Private Soap Labels",
-     "url": "/product/private-soap-labels/"
-    },
-    {
-     "title": "Soap bar Labels",
-     "url": "/product/soap-bar-labels/"
-    },
-    {
-     "title": "White Soap Labels",
-     "url": "/product/white-soap-labels/"
-    }
-   ]
-  },
-  {
-   "title": "Our Blog",
-   "url": "/our-blog/"
-  }
- ],
- "footer": [
-  {
-   "title": "About Us",
-   "url": "/about-us/"
-  },
-  {
-   "title": "Contact",
-   "url": "/contact/"
-  },
-  {
-   "title": "Terms & Conditions",
-   "url": "/terms-conditions/"
-  },
-  {
-   "title": "Refund and Returns Policy",
-   "url": "/refund_returns/"
-  },
-  {
-   "title": "Privacy Policy",
-   "url": "/privacy-policy/"
-  }
- ]
+    { "title": "About", "url": "/about-us/" }
+  ],
+  "footerProducts": [
+    { "title": "Custom Soap Boxes", "url": "/product-category/custom-soap-boxes/" },
+    { "title": "Soap Sleeves & Wrappers", "url": "/product-category/soap-sleeves-and-wrappers/" },
+    { "title": "Soap Labels & Stickers", "url": "/product-category/custom-soap-labels-sticker/" },
+    { "title": "Bath Bomb Packaging", "url": "/product-category/custom-bath-bomb-boxes/" },
+    { "title": "Packaging by Industry", "url": "/product-category/soap-boxes-by-industry/" },
+    { "title": "All Products", "url": "/shop/" }
+  ],
+  "footerResources": [
+    { "title": "Guides & Resources", "url": "/our-blog/" },
+    { "title": "Materials & Finishes", "url": "/materials-and-finishes/" },
+    { "title": "Packaging Configurator", "url": "/packaging-configurator/" },
+    { "title": "Editorial Team", "url": "/editorial-team/" },
+    { "title": "Request a Quote", "url": "/get-quote/" }
+  ],
+  "footerCompany": [
+    { "title": "About Us", "url": "/about-us/" },
+    { "title": "Contact", "url": "/contact/" },
+    { "title": "Shipping Information", "url": "/shipping-information/" },
+    { "title": "Refund and Returns Policy", "url": "/refund_returns/" },
+    { "title": "Terms & Conditions", "url": "/terms-conditions/" },
+    { "title": "Privacy Policy", "url": "/privacy-policy/" }
+  ]
 }

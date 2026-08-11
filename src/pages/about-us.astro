@@ -1,15 +1,123 @@
 ---
-import ContentPage from '@layouts/ContentPage.astro';
-import { pageBySlug } from '@utils/data';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import FullQuoteForm from '@components/FullQuoteForm.astro';
+import FormScript from '@components/FormScript.astro';
+import site from '@data/site.json';
 
-const page = pageBySlug.get('about-us')!;
-// The exported content starts with its own "About Us" h2 duplicate of the page title — drop it.
-const content = page.content.replace(/^<h2>About Us<\/h2>\s*/i, '');
+const url = '/about-us/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'About us' }];
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': `${site.url}${url}#webpage`,
+  name: 'About The Soap Packaging',
+  url: `${site.url}${url}`,
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#organization` },
+  mainEntity: { '@id': `${site.url}/#organization` },
+};
 ---
-<ContentPage
-  title="About Us - The Soap Packaging"
-  description="Who The Soap Packaging is: a US soap packaging supplier printing custom boxes and labels with design support at wholesale prices."
-  h1="About Us"
+
+<BaseLayout
+  title="About The Soap Packaging | Custom Soap Packaging"
+  description="A specialist supplier of custom soap boxes, sleeves, wrappers and labels. How we quote, what we check, and what we will not claim."
+  schema={[breadcrumbSchema(crumbs, site.url), aboutSchema]}
+  pageType="about"
 >
-  <Fragment set:html={content} />
-</ContentPage>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <header class="container-narrow page-head">
+    <p class="eyebrow">About us</p>
+    <h1>We Only Package Soap</h1>
+    <p class="lede">
+      The Soap Packaging is a custom packaging supplier working with soap, bath and skincare
+      brands in the United States. Boxes, sleeves, wrappers and labels, printed to order, quoted
+      against your bar rather than picked from a catalogue.
+    </p>
+  </header>
+
+  <article class="container-narrow prose about-body">
+    <h2>Why the specialism matters</h2>
+    <p>
+      A general packaging supplier will make you a small box. They will not tell you that a
+      cold-process bar loses a millimetre in every direction while it cures, so the dimensions you
+      sent from a fresh batch will produce packaging that rattles on the shelf. They will not
+      mention that fragrance oil migrates into uncoated board over a few months and leaves a
+      shadow, or that a barcode printed across a crease will fail at the till.
+    </p>
+    <p>
+      Those are not exotic problems. They are the three things that go wrong most often with soap
+      packaging, and they come up because soap is a product that keeps changing after it is made.
+      Working only on this category means we raise them before you pay for a run rather than after.
+    </p>
+
+    <h2>How we actually work</h2>
+    <p>
+      There is no add-to-cart button on this site, and that is deliberate. Every job is cut to a
+      dieline built around your product, so there is nothing to add to a cart. You send dimensions
+      and a rough idea of quantity; we send a price and a flat template showing exactly where the
+      artwork sits, where the board folds and where the glue tab lands.
+    </p>
+    <p>
+      From there your files go onto that template and get checked properly — resolution at final
+      size, colours that will not hold on the board you picked, type sitting too close to a crease.
+      Nothing goes on press until you have approved a proof. The full sequence is set out on the
+      <a href="/get-quote/">quote page</a>.
+    </p>
+
+    <h2>What we will not tell you</h2>
+    <p>
+      This site used to carry a set of claims we could not substantiate: a customer count, a
+      guaranteed turnaround, free worldwide shipping, a satisfaction guarantee, and a range of
+      material claims including biodegradable and food-safe. They have been removed rather than
+      softened.
+    </p>
+    <p>
+      What replaced them is narrower and checkable. Uncoated paperboard goes in kerbside paper
+      recycling across most of the United States — we will say that. Compostable, biodegradable,
+      plastic-free, FSC-certified and any specific recycled percentage need documentation for the
+      exact stock a run was printed on, and where that documentation does not exist we will tell
+      you so instead of printing the word.
+    </p>
+    <p>
+      The same applies to pricing. Price starts from ${site.priceFrom} per piece on large volume
+      orders, and final pricing depends on size, material, printing and quantity. That is a floor
+      on a long run, not a promise about yours, and quoting it any other way would be dishonest
+      about how packaging is costed.
+    </p>
+
+    <h2>Who writes what is on this site</h2>
+    <p>
+      The guides in our resource library are written and reviewed by
+      people who quote and prepare this work rather than by an agency. They are published under a
+      team name because that is genuinely who produces them — there are no invented authors or
+      stock headshots here. The process, and what we refuse to publish, is set out on the
+      <a href="/editorial-team/">editorial team page</a>.
+    </p>
+
+    <h2>Where we are</h2>
+    <p>
+      Our contact address is {site.address}. Most of our work is delivered within the United
+      States, and we quote for Canada, the United Kingdom and Europe against the delivery address
+      and the finished weight of the run.
+    </p>
+    <p>
+      The quickest way to find out whether we are the right supplier for your product is to send
+      a bar size and see what comes back.
+    </p>
+  </article>
+
+  <FullQuoteForm sourcePage={url} heading="Tell us what you are packaging" />
+  <FormScript />
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-4);
+  }
+  .about-body {
+    padding-bottom: var(--section-y);
+  }
+</style>

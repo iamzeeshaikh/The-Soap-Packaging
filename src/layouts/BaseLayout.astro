@@ -1,10 +1,8 @@
 ---
-// Fonts are self-hosted from public/fonts and declared in global.css so the two
-// faces needed for first paint can be preloaded below. Lato (never referenced)
-// and Roboto 500 (no rule uses it) were dropped with the @fontsource imports.
 import '../styles/global.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
+import Analytics from '@components/Analytics.astro';
 import Icon from '@components/Icon.astro';
 import site from '@data/site.json';
 
@@ -17,7 +15,14 @@ interface Props {
   schema?: object[];
   /** Path of the page's LCP image so it can be preloaded at high priority. */
   preloadImage?: string;
+  /** Drives the analytics event layer and page-scoped styling hooks. */
+  pageType?: string;
+  itemName?: string;
+  itemCategory?: string;
+  /** Shows the bottom quote bar on phones. Off for the quote and thank-you pages. */
+  stickyCta?: boolean;
 }
+
 const {
   title,
   description,
@@ -26,12 +31,21 @@ const {
   noindex = false,
   schema = [],
   preloadImage,
+  pageType = 'other',
+  itemName,
+  itemCategory,
+  stickyCta = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageAbs = ogImage ? new URL(ogImage, site.url).href : new URL(site.logo, site.url).href;
 
-// Site-wide structured data
+const waHref = `https://api.whatsapp.com/send/?phone=1${site.phone.replace(/-/g, '')}&text=${encodeURIComponent(
+  `Hi ${site.name}, I would like a quote for custom soap packaging.`,
+)}&type=phone_number&app_absent=0`;
+
+// Site-wide structured data. The address and contact points are the ones
+// published in the footer and on /contact/, so schema and page agree.
 const baseSchema = [
   {
     '@context': 'https://schema.org',
@@ -40,15 +54,25 @@ const baseSchema = [
     name: site.name,
     url: `${site.url}/`,
     logo: new URL(site.logo, site.url).href,
-    telephone: site.phone,
+    image: new URL(site.logo, site.url).href,
+    description:
+      'Custom printed soap boxes, sleeves, wrappers and labels manufactured to order for handmade, artisan and private-label soap brands.',
+    telephone: `+1-${site.phone}`,
     email: site.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '123 E San Carlos St Unit #43',
-      addressLocality: 'San Jose',
-      addressRegion: 'CA',
-      postalCode: '95112',
-      addressCountry: 'US',
+      streetAddress: site.addressParts.street,
+      addressLocality: site.addressParts.city,
+      addressRegion: site.addressParts.region,
+      postalCode: site.addressParts.postalCode,
+      addressCountry: site.addressParts.country,
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: `+1-${site.phone}`,
+      email: site.email,
+      availableLanguage: 'English',
     },
     sameAs: [site.social.facebook, site.social.linkedin],
   },
@@ -63,6 +87,7 @@ const baseSchema = [
 ];
 const allSchema = [...baseSchema, ...schema];
 ---
+
 <!doctype html>
 <html lang="en-US">
   <head>
@@ -71,16 +96,38 @@ const allSchema = [...baseSchema, ...schema];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
-    {/* The two faces the first paint needs: body copy and every h1. */}
-    <link rel="preload" href="/fonts/source-sans-pro-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/roboto-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+      )
+    }
+
+    {/* Both variable faces are needed for first paint: Fraunces sets every h1,
+        Inter sets everything else. */}
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     {preloadImage && <link rel="preload" href={preloadImage} as="image" fetchpriority="high" />}
     <slot name="head" />
+
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fbf9f5" />
     <meta name="generator" content={Astro.generator} />
+
+    {/* Gates the scroll reveal. Without it the content is painted as-is, so a
+        failed or blocked module can never leave a section invisible. */}
+    <script is:inline>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
+
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
@@ -92,16 +139,21 @@ const allSchema = [...baseSchema, ...schema];
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageAbs} />
-    {allSchema.map((s) => (
-      <script type="application/ld+json" set:html={JSON.stringify(s)} />
-    ))}
-    {/* Zendesk web widget. The classic widget pulls ~430KB of JS of which ~60%
-        is never executed, so it is held back until the visitor interacts or the
-        main thread has been idle for 6s — whichever comes first. Loading it in
-        <head> as Zendesk ships it cost ~140ms of blocking time on mobile. */}
+
+    {allSchema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    {/* Zendesk. The classic widget pulls ~430KB of JS, most of it never
+        executed, so it is held back until the visitor interacts or the main
+        thread has been idle for 6s — whichever comes first. */}
     <script is:inline>
       (function () {
         var loaded = false;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        function cleanup() {
+          events.forEach(function (ev) {
+            window.removeEventListener(ev, loadZendesk, { passive: true });
+          });
+        }
         function loadZendesk() {
           if (loaded) return;
           loaded = true;
@@ -126,36 +178,109 @@ const allSchema = [...baseSchema, ...schema];
               e.parentNode.insertBefore($, e);
             })(document, 'script');
         }
-        var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
-        function cleanup() {
-          events.forEach(function (ev) {
-            window.removeEventListener(ev, loadZendesk, { passive: true });
-          });
-        }
         events.forEach(function (ev) {
           window.addEventListener(ev, loadZendesk, { passive: true, once: true });
         });
-        // Fallback for visitors who never interact: 6s after the page settles.
-        addEventListener('load', function () {
-          setTimeout(loadZendesk, 6000);
-        });
+
+        // Fallback for visitors who never interact. The widget is ~1.4MB of
+        // third-party JavaScript, so it is not worth pushing onto a metered or
+        // slow connection, and the idle delay is long enough that it never
+        // competes with the page's own resources.
+        var conn = navigator.connection;
+        var frugal = conn && (conn.saveData || /^([23]g|slow-2g)$/.test(conn.effectiveType || ''));
+        if (!frugal) {
+          addEventListener('load', function () {
+            var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 1); };
+            setTimeout(function () { idle(loadZendesk); }, 15000);
+          });
+        }
       })();
     </script>
   </head>
-  <body>
+
+  <body
+    data-page-type={pageType}
+    data-item-name={itemName}
+    data-item-category={itemCategory}
+    class={stickyCta ? 'has-sticky-cta' : undefined}
+  >
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
-    <a
-      class="float-btn float-wa"
-      href={`https://api.whatsapp.com/send/?phone=1${site.phone.replace(/-/g, '')}&text=${encodeURIComponent(`Hi ${site.name}! I need more info about ${site.name} ${site.url}/`)}&type=phone_number&app_absent=0`}
-      target="_blank"
-      rel="noopener"
-      aria-label="Chat with us on WhatsApp"
-    >
-      <Icon name="whatsapp" size="24" />
-    </a>
+
+    {/* Both floating controls live in one complementary landmark so no
+        content sits outside a landmark region. */}
+    <aside class="quick-contact" aria-label="Quick contact">
+      <a class="float-wa" href={waHref} target="_blank" rel="noopener" data-track="whatsapp" aria-label="Message The Soap Packaging on WhatsApp">
+        <Icon name="whatsapp" size="24" />
+      </a>
+
+      {
+        stickyCta && (
+          <div class="sticky-cta" role="group" aria-label="Contact The Soap Packaging">
+            <a class="btn btn-primary" href="/get-quote/" data-track="quote-cta">Get a quote</a>
+            <a
+              class="btn btn-secondary btn-icon"
+              href={`tel:+1${site.phone.replace(/-/g, '')}`}
+              data-track="phone"
+              aria-label={`Call ${site.phone}`}
+            >
+              <Icon name="phone" size="17" />
+            </a>
+          </div>
+        )
+      }
+    </aside>
+
+    <Analytics />
+
+    <script>
+      // A container that scrolls must be keyboard reachable (WCAG 2.1.1). These
+      // wrappers also come from authored content HTML, so the attributes are
+      // applied here rather than in every template and data file.
+      document.querySelectorAll('.table-scroll').forEach((el) => {
+        const table = el.querySelector('table');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'region');
+        el.setAttribute(
+          'aria-label',
+          table?.querySelector('caption')?.textContent?.trim() || 'Scrollable table',
+        );
+      });
+
+      // Reveal-on-scroll for elements marked .reveal.
+      if (document.documentElement.classList.contains('js-reveal')) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+        // Backstop: anything still hidden after 3s is shown regardless, so a
+        // mis-measured element can never swallow a section of the page.
+        setTimeout(() => {
+          document.querySelectorAll('.reveal:not(.is-in)').forEach((el) => el.classList.add('is-in'));
+        }, 3000);
+      }
+    </script>
   </body>
 </html>
+
+<style>
+  /* The wrapper is a landmark only — it must not create a stacking or layout
+     context, or the fixed children would be positioned relative to it. */
+  .quick-contact {
+    display: contents;
+  }
+  .sticky-cta .btn-icon {
+    flex: 0 0 46px;
+    padding: 0;
+  }
+</style>

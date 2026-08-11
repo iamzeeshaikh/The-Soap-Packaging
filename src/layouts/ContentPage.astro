@@ -1,5 +1,5 @@
 ---
-// Generic layout for static WordPress pages (policies, about, etc.)
+// Layout for standing pages: policies, about, contact, thank-you.
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import site from '@data/site.json';
@@ -8,16 +8,36 @@ interface Props {
   title: string;
   description: string;
   h1: string;
+  lede?: string;
   noindex?: boolean;
+  /** Overrides the schema @type. Defaults to WebPage, or AboutPage/ContactPage by path. */
+  schemaType?: string;
+  stickyCta?: boolean;
+  updated?: string;
 }
-const { title, description, h1, noindex = false } = Astro.props;
-const crumbs = [{ name: 'Home', url: '/' }, { name: h1 }];
+const {
+  title,
+  description,
+  h1,
+  lede,
+  noindex = false,
+  schemaType,
+  stickyCta = true,
+  updated,
+} = Astro.props;
 
+const crumbs = [{ name: 'Home', url: '/' }, { name: h1 }];
 const url = new URL(Astro.url.pathname, site.url).href;
+
+const inferredType = Astro.url.pathname.startsWith('/about-us')
+  ? 'AboutPage'
+  : Astro.url.pathname.startsWith('/contact')
+    ? 'ContactPage'
+    : 'WebPage';
+
 const webPageSchema = {
   '@context': 'https://schema.org',
-  // /about-us/ is an AboutPage rather than a generic WebPage.
-  '@type': Astro.url.pathname.startsWith('/about-us') ? 'AboutPage' : 'WebPage',
+  '@type': schemaType ?? inferredType,
   '@id': `${url}#webpage`,
   name: h1,
   description,
@@ -25,14 +45,35 @@ const webPageSchema = {
   isPartOf: { '@id': `${site.url}/#website` },
   about: { '@id': `${site.url}/#organization` },
   inLanguage: 'en-US',
+  ...(updated ? { dateModified: updated } : {}),
 };
 ---
-<BaseLayout title={title} description={description} noindex={noindex} schema={[breadcrumbSchema(crumbs, site.url), webPageSchema]}>
+
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={noindex}
+  stickyCta={stickyCta}
+  pageType="content"
+  schema={[breadcrumbSchema(crumbs, site.url), webPageSchema]}
+>
   <Breadcrumbs crumbs={crumbs} />
-  <h1 class="page-title">{h1}</h1>
-  <article class="container prose" style="max-width:900px">
-    <div class="table-scroll">
-      <slot />
-    </div>
+  <article class="container-narrow content-page prose">
+    <h1>{h1}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    {updated && <p class="small muted">Last updated {updated}</p>}
+    <slot />
   </article>
 </BaseLayout>
+
+<style>
+  .content-page {
+    padding-block: var(--sp-5) var(--section-y);
+  }
+  .content-page :global(h2) {
+    margin-top: var(--sp-7);
+  }
+  .content-page :global(h2:first-of-type) {
+    margin-top: var(--sp-6);
+  }
+</style>

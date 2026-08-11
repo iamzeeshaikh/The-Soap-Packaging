@@ -1,11 +1,13 @@
 ---
-import { responsive } from '@utils/img';
-// Root-level blog post URLs, preserved exactly as on WordPress (e.g. /how-to-design-ideal-custom-soap-boxes/).
+import { responsive, preloadSrc } from '@utils/img';
+// Root-level article URLs, preserved exactly as WordPress published them
+// (e.g. /how-to-design-ideal-custom-soap-boxes/) so no ranking URL moves.
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
-import QuoteSection from '@components/QuoteSection.astro';
+import ProductCard from '@components/ProductCard.astro';
 import FormScript from '@components/FormScript.astro';
-import { posts, type Post } from '@utils/data';
+import QuickQuoteForm from '@components/QuickQuoteForm.astro';
+import { posts, productBySlug, readingTime, type Post, type Product } from '@utils/data';
 import site from '@data/site.json';
 
 export function getStaticPaths() {
@@ -14,46 +16,153 @@ export function getStaticPaths() {
 
 const { post } = Astro.props as { post: Post };
 const url = `/${post.slug}/`;
+const abs = new URL(url, site.url).href;
 const iso = post.date.replace(' ', 'T');
-const dateFmt = new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const updatedIso = post.updated?.replace(' ', 'T');
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-const crumbs = [
-  { name: 'Home', url: '/' },
-  { name: post.categoryName, url: `/category/${post.category}/` },
-  { name: post.title },
-];
+const mins = post.readingTime ?? readingTime(post.content);
+
+// Two commercially relevant products per article, chosen in the post data
+// rather than generated, so the link is about the reader's next step.
+const related = ((post as Post & { relatedProducts?: string[] }).relatedProducts ?? [])
+  .map((s) => productBySlug.get(s))
+  .filter((p): p is Product => Boolean(p));
+
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Guides', url: '/our-blog/' }, { name: post.title }];
 
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
+  '@id': `${abs}#article`,
   headline: post.title,
+  description: post.metaDescription,
   datePublished: iso,
-  mainEntityOfPage: new URL(url, site.url).href,
-  author: { '@type': 'Organization', name: 'The Soap Packaging' },
+  ...(updatedIso ? { dateModified: updatedIso } : { dateModified: iso }),
+  mainEntityOfPage: abs,
+  url: abs,
+  wordCount: post.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
+  // Attributed to the editorial team, which is who actually writes these.
+  // Inventing a named author with a fabricated biography would be worse.
+  author: {
+    '@type': 'Organization',
+    name: 'The Soap Packaging Editorial Team',
+    url: `${site.url}/editorial-team/`,
+  },
   publisher: { '@id': `${site.url}/#organization` },
+  isPartOf: { '@id': `${site.url}/#website` },
   ...(post.image ? { image: new URL(post.image.src, site.url).href } : {}),
 };
 ---
+
 <BaseLayout
-  title={post.metaTitle || `${post.title} - The Soap Packaging`}
+  title={post.metaTitle}
   description={post.metaDescription}
   ogImage={post.image?.src}
   ogType="article"
   schema={[breadcrumbSchema(crumbs, site.url), articleSchema]}
+  pageType="article"
+  preloadImage={post.image ? preloadSrc(post.image.src, 800) : undefined}
 >
   <Breadcrumbs crumbs={crumbs} />
-  <header class="post-header">
+
+  <header class="container-narrow post-head">
     <h1>{post.title}</h1>
+    <p class="lede">{post.excerpt}</p>
     <p class="post-meta">
-      by <a href="/author/admin/">admin</a> · <a href={`/category/${post.category}/`}>{post.categoryName}</a> · <time datetime={iso}>{dateFmt}</time>
+      <a href="/editorial-team/">The Soap Packaging Editorial Team</a>
+      <span aria-hidden="true">·</span>
+      <time datetime={iso}>{fmt(iso)}</time>
+      {
+        updatedIso && updatedIso !== iso && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>Updated <time datetime={updatedIso}>{fmt(updatedIso)}</time></span>
+          </>
+        )
+      }
+      <span aria-hidden="true">·</span>
+      <span>{mins} min read</span>
     </p>
   </header>
-  <article class="container post-content prose">
-    {post.image && (
-      <img {...responsive(post.image.src, 800, '(max-width: 767px) 92vw, 800px')} alt={post.image.alt} width="800" height="450" loading="eager" fetchpriority="high" decoding="async" />
-    )}
-    <div class="table-scroll" set:html={post.content} />
-  </article>
-  <QuoteSection sourcePage={url} />
+
+  {
+    post.image && (
+      <div class="container-narrow post-hero">
+        <img
+          {...responsive(post.image.src, 820, '(max-width: 860px) 92vw, 820px')}
+          alt={post.image.alt}
+          width="820"
+          height="461"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    )
+  }
+
+  <article class="container-narrow prose post-body" set:html={post.content} />
+
+  {
+    related.length > 0 && (
+      <section class="section container">
+        <h2>Packaging mentioned in this guide</h2>
+        <div class="grid grid-4">
+          {related.map((r) => (
+            <ProductCard slug={r.slug} name={r.name} image={r.image} note={r.summary} cta="See specification" />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section band">
+    <div class="container-narrow">
+      <QuickQuoteForm
+        sourcePage={url}
+        id="article-quote"
+        heading="Have a packaging question this did not answer"
+        note="Send your bar size and what you are trying to do. We will reply with specifics."
+      />
+    </div>
+  </section>
+
   <FormScript />
 </BaseLayout>
+
+<style>
+  .post-head {
+    padding-block: var(--sp-5) var(--sp-5);
+  }
+  .post-head h1 {
+    font-size: var(--step-4);
+  }
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    margin-bottom: 0;
+  }
+  .post-hero img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+  }
+  .post-body {
+    padding-block: var(--sp-6) var(--section-y);
+  }
+  .post-body :global(h2) {
+    margin-top: var(--sp-7);
+  }
+  .post-body :global(h3) {
+    margin-top: var(--sp-6);
+  }
+  .post-body :global(table) {
+    min-width: 0;
+  }
+</style>

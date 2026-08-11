@@ -1,0 +1,82 @@
+---
+/**
+ * Wordmark. Drawn as inline SVG + live text rather than an image because the
+ * original logo file is white-on-transparent — it was made for a dark header
+ * and disappears entirely on this one. Type also stays crisp at any size and
+ * costs no request.
+ */
+interface Props {
+  /** `light` inverts it for the footer and other dark grounds. */
+  variant?: 'dark' | 'light';
+}
+const { variant = 'dark' } = Astro.props;
+---
+
+<span class={`logo logo-${variant}`}>
+  <svg class="logo-mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false">
+    {/* A wrapped bar seen from above: the carton, its band, and two suds. */}
+    <rect x="3.5" y="10.5" width="33" height="21" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+    <path d="M14.5 10.5v21" stroke="currentColor" stroke-width="2.2" />
+    <path d="M25.5 10.5v21" stroke="currentColor" stroke-width="2.2" />
+    <circle cx="20" cy="6" r="2.6" fill="currentColor" opacity="0.85" />
+    <circle cx="27.2" cy="4.4" r="1.5" fill="currentColor" opacity="0.55" />
+  </svg>
+  <span class="logo-type">
+    <span class="logo-the">The</span>
+    <span class="logo-name">Soap Packaging</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .logo-mark {
+    flex-shrink: 0;
+    color: var(--sage);
+  }
+  .logo-light .logo-mark {
+    color: var(--kraft);
+  }
+  .logo-type {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .logo-the {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .logo-light .logo-the {
+    color: #b8b1a4;
+  }
+  .logo-name {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .logo-light .logo-name {
+    color: #fff;
+  }
+
+  @media (max-width: 420px) {
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+    }
+    .logo-name {
+      font-size: 1rem;
+    }
+  }
+</style>

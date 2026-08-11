@@ -1,19 +1,24 @@
 ---
-import Icon from './Icon.astro';
+/**
+ * FAQs as native <details>. No JavaScript is involved, so the answers are in
+ * the DOM for both a crawler and a screen reader, keyboard support is the
+ * browser's own, and there is nothing to hydrate.
+ */
 interface Props {
   faqs: { q: string; a: string }[];
+  /** Opens the first entry — useful where the FAQ is the main content of a section. */
   openFirst?: boolean;
 }
 const { faqs, openFirst = false } = Astro.props;
 ---
-<div class="faq-list">
-  {faqs.map((f, i) => (
-    <details class="faq-item" open={openFirst && i === 0}>
-      <summary>
-        <span>{f.q}</span>
-        <span class="faq-caret"><Icon name="chevron-down" size="14" /></span>
-      </summary>
-      <div class="faq-body prose" set:html={f.a} />
-    </details>
-  ))}
+
+<div class="accordion">
+  {
+    faqs.map((f, i) => (
+      <details open={openFirst && i === 0}>
+        <summary>{f.q}</summary>
+        <div class="acc-body" set:html={f.a} />
+      </details>
+    ))
+  }
 </div>

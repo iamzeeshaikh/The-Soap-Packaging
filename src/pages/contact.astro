@@ -1,41 +1,221 @@
 ---
-import { responsive } from '@utils/img';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
-import QuoteSection from '@components/QuoteSection.astro';
+import QuickQuoteForm from '@components/QuickQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
+import Icon from '@components/Icon.astro';
 import site from '@data/site.json';
 
+const url = '/contact/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Contact' }];
-const webPageSchema = {
+
+const contactSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'Contact Us',
-  url: `${site.url}/contact/`,
+  '@id': `${site.url}${url}#webpage`,
+  name: 'Contact The Soap Packaging',
+  url: `${site.url}${url}`,
   isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#organization` },
+  mainEntity: { '@id': `${site.url}/#organization` },
 };
+
+const routes = [
+  {
+    icon: 'comments-dollar',
+    title: 'A new quote',
+    body: 'Send bar dimensions, roughly how many, and artwork if you have it. That is enough for a real number rather than a range.',
+    link: { href: '/get-quote/', label: 'Quote form' },
+  },
+  {
+    icon: 'ruler',
+    title: 'Not sure what you need',
+    body: 'Describe the product and how you sell it. We will tell you which formats fit and what each one is likely to cost.',
+    link: { href: '/packaging-configurator/', label: 'Work through the options' },
+  },
+  {
+    icon: 'upload',
+    title: 'An order already in progress',
+    body: 'Reply to the email thread your quote came in on so it reaches the person handling the job, rather than starting a new enquiry.',
+  },
+  {
+    icon: 'shield',
+    title: 'Something wrong with a delivery',
+    body: 'Photograph the outer packaging and the contents before unpacking further, and email the images within five business days.',
+    link: { href: '/shipping-information/', label: 'Shipping and damage' },
+  },
+];
 ---
+
 <BaseLayout
-  title="Contact - The Soap Packaging"
-  description="Contact The Soap Packaging in San Jose, CA for custom soap boxes and labels — call 503-358-0443 or send a quote request online."
-  schema={[breadcrumbSchema(crumbs, site.url), webPageSchema]}
+  title="Contact The Soap Packaging | Quotes and Enquiries"
+  description="Reach The Soap Packaging in San Jose, CA for custom soap boxes, sleeves and labels. Call 503-358-0443 or send your bar size online."
+  schema={[breadcrumbSchema(crumbs, site.url), contactSchema]}
+  pageType="contact"
 >
   <Breadcrumbs crumbs={crumbs} />
-  <h1 class="page-title">Contact Us</h1>
-  <section class="container" style="max-width:900px">
-    <div class="why-grid" style="align-items:start">
-      <div>
-        <img {...responsive('/images/uploads/2019/12/17.jpg', 500, '(max-width: 767px) 92vw, 500px')} alt="The Soap Packaging customer support team" width="500" height="500" loading="eager" decoding="async" />
+
+  <header class="container page-head">
+    <p class="eyebrow">Contact</p>
+    <h1>Contact The Soap Packaging</h1>
+    <p class="lede">
+      Everything here reaches the same team. Which route you pick only changes how quickly it gets
+      to the right person.
+    </p>
+  </header>
+
+  <section class="section-tight container contact-grid">
+    <div>
+      <ul class="contact-list">
+        <li>
+          <span class="ci"><Icon name="phone" size="18" /></span>
+          <span>
+            <strong>Phone</strong>
+            <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>
+          </span>
+        </li>
+        <li>
+          <span class="ci"><Icon name="envelope" size="18" /></span>
+          <span>
+            <strong>Email</strong>
+            <a href={`mailto:${site.email}`} data-track="email">{site.email}</a>
+          </span>
+        </li>
+        <li>
+          <span class="ci"><Icon name="whatsapp" size="18" /></span>
+          <span>
+            <strong>WhatsApp</strong>
+            <a href={`https://wa.me/1${site.phone.replace(/-/g, '')}`} rel="noopener" target="_blank" data-track="whatsapp">
+              Message {site.phone}
+            </a>
+          </span>
+        </li>
+        <li>
+          <span class="ci"><Icon name="box-open" size="18" /></span>
+          <span>
+            <strong>Address</strong>
+            <span class="muted">{site.address}</span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="notice" style="margin-top:var(--sp-5)">
+        <Icon name="clock" size="18" />
+        <span>
+          We have not published a guaranteed response time, because we would rather not print one
+          we cannot hold to on every enquiry. Quote requests are worked through in the order they
+          arrive. If yours is urgent, say so and say when you need it by.
+        </span>
       </div>
-      <div class="footer-contact">
-        <h2 class="mt-0">Get in touch</h2>
-        <p>Address: {site.address}</p>
-        <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p>Phone: <a href={`tel:+1${site.phone.replace(/-/g, '')}`}><strong>{site.phone}</strong></a></p>
-        <p>Prefer WhatsApp? <a href={`https://wa.me/1${site.phone.replace(/-/g, '')}`} rel="noopener" target="_blank">Message us directly</a>.</p>
+
+      <h2 style="margin-top:var(--sp-7)">What are you getting in touch about</h2>
+      <div class="routes">
+        {
+          routes.map((r) => (
+            <article class="route">
+              <span class="ci"><Icon name={r.icon} size="17" /></span>
+              <div>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+                {r.link && <a class="link-arrow" href={r.link.href}>{r.link.label}</a>}
+              </div>
+            </article>
+          ))
+        }
       </div>
     </div>
+
+    <div>
+      <QuickQuoteForm
+        sourcePage={url}
+        id="contact-quote"
+        heading="Send a message"
+        note="Whatever the question, this reaches the same inbox."
+      />
+    </div>
   </section>
-  <QuoteSection sourcePage="/contact/" />
+
   <FormScript />
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-4);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--sp-8);
+      align-items: start;
+    }
+  }
+  .contact-list {
+    display: grid;
+    gap: var(--sp-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .contact-list li {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: flex-start;
+    margin: 0;
+  }
+  .contact-list strong {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .contact-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .contact-list a:hover {
+    text-decoration: underline;
+  }
+  .ci {
+    flex-shrink: 0;
+    color: var(--sage);
+    margin-top: 3px;
+  }
+  .routes {
+    display: grid;
+    gap: var(--sp-4);
+  }
+  .route {
+    display: flex;
+    gap: var(--sp-3);
+    padding: var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .route h3 {
+    font-size: var(--step-1);
+    margin-bottom: var(--sp-2);
+  }
+  .route p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin-bottom: var(--sp-2);
+  }
+  .route a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    font-size: var(--step--1);
+  }
+</style>

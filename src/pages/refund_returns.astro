@@ -1,13 +1,150 @@
 ---
 import ContentPage from '@layouts/ContentPage.astro';
-import { pageBySlug } from '@utils/data';
-
-const page = pageBySlug.get('refund_returns')!;
+import site from '@data/site.json';
 ---
+
 <ContentPage
-  title="Refund and Returns Policy - The Soap Packaging"
-  description="The Soap Packaging refund and returns policy: when reprints or refunds apply to custom-printed boxes and how to raise a claim."
+  title="Refund and Returns Policy | The Soap Packaging"
+  description="How returns, defects, colour variation and quantity tolerance work on custom-manufactured soap packaging made to your approved artwork."
   h1="Refund and Returns Policy"
+  lede="Custom packaging is manufactured to your approved artwork and dieline. That changes what can be returned and why, so this policy sets out the position plainly rather than borrowing the wording of a retail store."
+  updated="2026-08-11"
 >
-  <Fragment set:html={page.content} />
+  <h2>Custom manufacture and the right to return</h2>
+  <p>
+    Every item we produce is made to order against dimensions and artwork you supply and approve.
+    It carries your branding, it is cut to your dieline, and it cannot be resold to anyone else.
+    For that reason custom-manufactured packaging is not returnable simply because it is no longer
+    wanted, because a plan changed, or because a different style would have been preferred.
+  </p>
+  <p>
+    What is covered is work that does not match what you approved, or that is defective. Those
+    cases are set out below.
+  </p>
+
+  <h2>What we will put right</h2>
+  <ul>
+    <li>
+      <strong>Manufacturing defects</strong> — misregistered printing, incorrect cutting or
+      creasing, failed gluing, or damage present when the goods left production.
+    </li>
+    <li>
+      <strong>Material faults</strong> — delamination, coating failure, or board that does not
+      match the specification quoted.
+    </li>
+    <li>
+      <strong>Work that does not match the approved proof</strong> — wrong artwork version, wrong
+      dimensions against the approved dieline, or a substituted material.
+    </li>
+    <li>
+      <strong>Shortages</strong> against the quantity stated on your order confirmation, allowing
+      for the production tolerance described below.
+    </li>
+    <li><strong>Damage in transit</strong>, reported within the window set out under shipping damage.</li>
+  </ul>
+
+  <h2>What is not a defect</h2>
+  <p>
+    Several characteristics of commercial printing are normal and expected rather than faults. It
+    is better to know about them before a run than to discover them after it.
+  </p>
+
+  <h3>Colour variation</h3>
+  <p>
+    Printed colour varies within a tolerance between runs, between presses and between batches of
+    the same board. A reprint six months later will be very close to the original but is unlikely
+    to be identical, particularly where the colour was specified as a CMYK build rather than a
+    spot Pantone reference. Unbleached kraft also varies in shade between mill batches, and that
+    shifts every colour printed on it.
+  </p>
+  <p>
+    Screen-to-print differences are not a defect either. A monitor emits light and a printed sheet
+    reflects it, so a colour will not look the same in both. Where an exact colour matters,
+    specify a Pantone reference at quote stage.
+  </p>
+
+  <h3>Production tolerance on quantity</h3>
+  <p>
+    Print runs are set up with allowance for make-ready waste, so the delivered quantity can vary
+    slightly from the ordered figure. Where a run comes in over or under, your order confirmation
+    states the tolerance that applies and you are invoiced for what is delivered. If you need a
+    guaranteed minimum quantity in hand, say so when you order so the run can be planned to it.
+  </p>
+
+  <h3>Dimensional tolerance</h3>
+  <p>
+    Cutting and creasing operate within a small mechanical tolerance, so finished dimensions vary
+    marginally across a run. This is why we build fit allowance into the dieline rather than
+    cutting to an exact nominal size.
+  </p>
+
+  <h3>Errors in approved artwork</h3>
+  <p>
+    We check files technically and flag anything that will not reproduce cleanly — low resolution,
+    type too close to a crease, colours that will not hold on the chosen board. What we cannot
+    verify is whether your content is correct. A misspelling, an out-of-date ingredient list, an
+    incorrect net weight or a wrong barcode number that is present in the artwork you approved is
+    not a manufacturing defect. Proof approval is the point at which content becomes your
+    responsibility, so it is worth having someone else read it before you sign off.
+  </p>
+
+  <h2>Shipping damage and shortages</h2>
+  <p>
+    Inspect your shipment on arrival and keep the outer packaging. If cartons are crushed, water
+    damaged or short, photograph the outer box and the contents before unpacking further and email
+    the images to <a href={`mailto:${site.email}`} data-track="email">{site.email}</a> within five
+    business days of delivery.
+  </p>
+  <p>
+    Carrier claims depend on that evidence and become very difficult once the outer packaging has
+    been discarded. Count shortages against the packing list rather than the order confirmation,
+    since a run may be split across more than one shipment.
+  </p>
+
+  <h2>How to raise a claim</h2>
+  <ol>
+    <li>Email {site.email} with your order reference and what is wrong.</li>
+    <li>
+      Attach photographs showing the problem clearly, including at least one image of the whole
+      item and one close-up of the defect.
+    </li>
+    <li>
+      Keep the goods and the packaging until the claim is resolved. We may ask for samples to be
+      returned so the cause can be identified.
+    </li>
+    <li>
+      We will confirm the outcome in writing. Where a claim is upheld, the remedy is a reprint of
+      the affected quantity, a credit, or a refund, agreed with you before anything is actioned.
+    </li>
+  </ol>
+  <p>
+    Raise defect claims within ten days of delivery. Beyond that it becomes difficult to establish
+    whether a fault originated in production or in storage and handling.
+  </p>
+
+  <h2>Cancellations and changes</h2>
+  <p>
+    An order can be cancelled without charge at any point before you approve the proof. After
+    approval the job enters production scheduling and materials are committed, so cancellation is
+    subject to the costs already incurred — plates, dies, board and press time as applicable.
+  </p>
+  <p>
+    Changes requested after approval restart the proofing step. If you spot something after
+    signing off, tell us immediately rather than waiting; the cost of a change rises sharply once
+    a job is on press.
+  </p>
+
+  <h2>Refunds</h2>
+  <p>
+    Where a refund is agreed it is issued to the original payment method. The time it takes to
+    appear on your statement depends on your bank or card issuer rather than on us.
+  </p>
+
+  <h2>Questions before you order</h2>
+  <p>
+    If any part of this affects a decision you are about to make — a tight quantity requirement, a
+    colour that has to match an existing product, a fixed deadline — raise it at quote stage. Most
+    of what appears in this policy is much easier to plan around than to resolve afterwards. The
+    <a href="/shipping-information/">shipping information page</a> covers delivery and timing.
+  </p>
 </ContentPage>

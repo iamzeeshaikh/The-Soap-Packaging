@@ -3,201 +3,721 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Icon from '@components/Icon.astro';
 import ProductCard from '@components/ProductCard.astro';
 import FAQAccordion from '@components/FAQAccordion.astro';
-import QuoteSection from '@components/QuoteSection.astro';
+import TrustStrip from '@components/TrustStrip.astro';
+import QuickQuoteForm from '@components/QuickQuoteForm.astro';
+import BoxPreview3D from '@components/BoxPreview3D.astro';
 import FormScript from '@components/FormScript.astro';
-import { productsAlpha, posts } from '@utils/data';
-import { responsive } from '@utils/img';
+import { responsive, preloadSrc } from '@utils/img';
+import { productBySlug } from '@utils/data';
 import homepage from '@data/homepage.json';
 import site from '@data/site.json';
 
-const services = [
-  { icon: '/images/uploads/2019/12/9.png', title: 'Best & Competitive Price' },
-  { icon: '/images/uploads/2019/12/10.png', title: 'Free Shipping' },
-  { icon: '/images/uploads/2019/12/11.png', title: 'Custom Sizes & Styles' },
-  { icon: '/images/uploads/2019/12/12.png', title: 'No Die & Plate Charges' },
-  { icon: '/images/uploads/2019/12/13.png', title: 'High-Quality Offset Printing' },
-  { icon: '/images/uploads/2019/12/14.png', title: 'Free Design Support' },
+// The eight products carrying the most Search Console demand, in the order the
+// workbook ranks them. Keeping this list short is deliberate: the old homepage
+// dumped all 23 products into one grid and none of them read as a priority.
+const featuredSlugs = [
+  'soap-sleeve-packaging',
+  'soap-boxes-with-window',
+  'custom-soap-wrappers',
+  'luxury-soap-packaging',
+  'custom-kraft-soap-boxes',
+  'eco-friendly-soap-packaging',
+  'soap-display-boxes',
+  'handmade-soap-boxes',
 ];
+const featured = featuredSlugs.map((s) => productBySlug.get(s)!).filter(Boolean);
 
-const topCategories = [
-  { slug: 'soap-boxes-by-industry', name: 'Soap Boxes By Industry', img: '/images/uploads/2023/10/custom-luxury-soap-boxes.png.png' },
-  { slug: 'custom-soap-labels-sticker', name: 'Custom Soap Labels Sticker', img: '/images/uploads/2023/11/handmade-soap-labels.png' },
-  { slug: 'custom-bath-bomb-boxes', name: 'Custom Bath Bomb Boxes', img: '/images/uploads/2023/11/bath-bomb-subscription-packaging-boxes.png' },
-];
-
-const latestPosts = posts.slice(0, 3);
+const featuredNotes: Record<string, string> = {
+  'soap-sleeve-packaging': 'Printed band, both faces of the bar left open',
+  'soap-boxes-with-window': 'Die-cut opening, filmed or open',
+  'custom-soap-wrappers': 'Fold-around sheet for handmade bars',
+  'luxury-soap-packaging': 'Rigid and finished stock for premium ranges',
+  'custom-kraft-soap-boxes': 'Uncoated brown board, visible fibre',
+  'eco-friendly-soap-packaging': 'Recycled and unlaminated constructions',
+  'soap-display-boxes': 'Counter units that ship flat',
+  'handmade-soap-boxes': 'Sized for bars that vary batch to batch',
+};
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${site.url}/#faq`,
   mainEntity: homepage.faqs.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() },
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+    },
   })),
 };
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${site.url}/#featured`,
+  name: 'Custom soap packaging',
+  itemListElement: featured.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: p.name,
+    url: `${site.url}/product/${p.slug}/`,
+  })),
+};
+
+const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
 ---
+
 <BaseLayout
-  title="Custom Soap Boxes | Wholesale Prices | The Soap Packaging"
-  description="TSP is the leading supplier of custom soap boxes packaging at wholesale price. Quality printing. Free design & Shipping. Get a free quote."
-  schema={[faqSchema]}
+  title="Custom Soap Packaging and Printed Soap Boxes"
+  description="Custom soap boxes, sleeves, wrappers and labels printed to your bar size. Kraft, white board, corrugated and rigid stock."
+  schema={[faqSchema, itemListSchema]}
+  pageType="home"
+  preloadImage={preloadSrc(heroImg, 800)}
 >
-  {/* The hero background is the LCP resource. A CSS background is only
-      discovered after the stylesheet parses, so it is preloaded per breakpoint
-      — phones get a 7KB rendition instead of the 42KB 2000px original. */}
-  <Fragment slot="head">
-    <link
-      rel="preload"
-      as="image"
-      href="/images/uploads/2023/11/soap-boxes-banner-900.webp"
-      media="(max-width: 767px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/images/uploads/2023/11/soap-boxes-banner-1400.webp"
-      media="(min-width: 768px) and (max-width: 1399px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/images/uploads/2023/11/soap-boxes-banner.webp"
-      media="(min-width: 1400px)"
-      fetchpriority="high"
-    />
-  </Fragment>
-
-  <section class="hero hero-home">
-    <p class="hero-sub">At The Soap Packaging</p>
-    <h1>We Provide Custom Soap Boxes &amp; Packaging Solution</h1>
-    <a class="btn btn-teal" href="/get-quote/"><Icon name="phone" size="14" /> Get Instant Quote</a>
-  </section>
-
-  <div class="feature-strip container">
-    <div class="feature-box grey">
-      <div class="f-icon"><Icon name="globe" size="34" /></div>
-      <h2>We work throughout the USA &amp; Europe</h2>
-      <p>More than 1500 customers from USA, as well as from Europe.</p>
-    </div>
-    <div class="feature-box teal">
-      <div class="f-icon"><Icon name="eye" size="34" /></div>
-      <h2>We follow the Quality</h2>
-      <p>At each stage of production, products undergo strict quality control and compliance with the task.</p>
-    </div>
-  </div>
-
-  <section class="section container">
-    <h2 class="mt-0">Our Services</h2>
-    <p>Leading supplier of customized soap labels and packaging at wholesale prices.</p>
-    <div class="services-grid">
-      {services.map((s) => (
-        <div class="service-item">
-          <img src={s.icon} alt="" width="90" height="90" loading="lazy" decoding="async" />
-          <h3>{s.title}</h3>
+  <!-- ── Hero ───────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Soap and bath packaging, made to order</p>
+        <h1>Custom Soap Packaging Built Around Your Bar</h1>
+        <p class="lede">
+          Boxes, sleeves, wrappers and labels printed to the exact dimensions of your soap — on
+          kraft, white board, corrugated or rigid stock. Send us a bar size and artwork and we
+          will come back with a price and a dieline.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/get-quote/" data-track="quote-cta">Get a quote</a>
+          <a class="btn btn-secondary" href="/shop/">See all packaging</a>
         </div>
-      ))}
+        <ul class="hero-facts">
+          <li><Icon name="ruler" size="15" /> Any bar size or shape</li>
+          <li><Icon name="palette" size="15" /> Kraft, SBS, corrugated, rigid</li>
+          <li><Icon name="upload" size="15" /> Artwork checked before print</li>
+        </ul>
+      </div>
+
+      <div class="hero-form">
+        <QuickQuoteForm
+          sourcePage="/"
+          id="hero-quote"
+          heading="Start a quote"
+          note="Five fields. Attach artwork now or send it later."
+        />
+      </div>
+    </div>
+
+    <div class="hero-media" aria-hidden="true">
+      <img
+        {...responsive(heroImg, 640, '(max-width: 1100px) 0px, 520px')}
+        alt=""
+        width="640"
+        height="640"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
     </div>
   </section>
 
+  <TrustStrip />
+
+  <!-- ── Packaging types ────────────────────────────────────────────────── -->
   <section class="section container">
-    <h2 class="center mt-0" style="color:var(--accent)">Top Categories To Choose</h2>
-    <div class="cats-grid" style="margin-top:26px">
-      {topCategories.map((c) => (
-        <a class="cat-card" href={`/product-category/${c.slug}/`}>
-          <img
-            {...responsive(c.img, 300)}
-            alt={`${c.name} — sample products`}
-            width="300"
-            height="300"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="cat-name">{c.name}</span>
-        </a>
-      ))}
+    <div class="section-head">
+      <p class="eyebrow eyebrow-sage">What we make</p>
+      <h2>Nine ways to package a bar of soap</h2>
+      <p class="lede">
+        Each one solves a different problem — cost per unit, shelf visibility, protection in the
+        post, or how the product feels when it is unwrapped.
+      </p>
+    </div>
+
+    <div class="grid grid-3 reveal">
+      {
+        homepage.packagingTypes.map((t) => (
+          <a class="type-card" href={t.url}>
+            <img
+              {...responsive(t.image, 340, '(max-width: 600px) 90vw, (max-width: 1024px) 45vw, 340px')}
+              alt={`${t.title} for soap brands`}
+              width="340"
+              height="230"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="type-card-body">
+              <h3>{t.title}</h3>
+              <p>{t.body}</p>
+            </div>
+          </a>
+        ))
+      }
     </div>
   </section>
 
-  <section class="section container">
-    <h2 class="section-title-lined mt-0"><span>Most Selling Products</span></h2>
-    <div class="products-grid">
-      {productsAlpha.map((p) => (
-        <ProductCard slug={p.slug} name={p.name} image={p.image} />
-      ))}
+  <!-- ── Featured products ──────────────────────────────────────────────── -->
+  <section class="section band">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Most requested</p>
+        <h2>Packaging soap brands ask for most</h2>
+      </div>
+
+      <div class="grid grid-4">
+        {
+          featured.map((p, i) => (
+            <ProductCard
+              slug={p.slug}
+              name={p.name}
+              image={p.image}
+              note={featuredNotes[p.slug]}
+              eager={i < 4}
+            />
+          ))
+        }
+      </div>
+
+      <p class="center" style="margin-top:var(--sp-6)">
+        <a class="btn btn-secondary" href="/shop/">View all 23 products</a>
+      </p>
     </div>
-    <p class="center" style="margin-top:26px"><a class="btn btn-teal" href="/shop/">View All Products</a></p>
   </section>
 
-  <section class="section container prose" set:html={homepage.seoBlock1} />
-
+  <!-- ── Materials ──────────────────────────────────────────────────────── -->
   <section class="section container">
-    <div class="why-box">
-      <div class="why-grid">
-        <div>
-          <h2 class="mt-0">Why Choose Us</h2>
-          <p>We provide eco-friendly solutions to our customers. Best customization options &amp; printing and design Expertise.</p>
-          <div class="why-item">
-            <div class="f-icon"><Icon name="comments-dollar" size="30" /></div>
-            <h3>Flexible Pricing</h3>
-            <p>While quality is important, cost-effectiveness is also a key consideration. A good provider offers competitive &amp; flexible pricing without compromising on the quality of materials or printing.</p>
-          </div>
-          <div class="why-item">
-            <div class="f-icon"><Icon name="headset" size="30" /></div>
-            <h3>Professional Staffs</h3>
-            <p>Exceptional customer service, including responsive communication, assistance with design, and problem-solving, can make the process smoother and more enjoyable.</p>
-          </div>
-        </div>
-        <div>
-          <img src="/images/uploads/2023/10/white-soap-boxes-with-window.png" alt="White soap boxes with die-cut window" width="500" height="500" loading="lazy" decoding="async" />
-        </div>
+    <div class="section-head">
+      <p class="eyebrow eyebrow-sage">Board</p>
+      <h2>Pick the stock before you pick the artwork</h2>
+      <p class="lede">
+        Board decides how your ink looks, how the box holds its shape and what you can honestly
+        claim on pack. It is the first thing worth settling.
+      </p>
+    </div>
+
+    <div class="mat-grid reveal">
+      {
+        homepage.materials.map((m) => (
+          <article class="mat-card">
+            <h3>{m.name}</h3>
+            <p class="mat-spec">{m.spec}</p>
+            <p>{m.body}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mat-more">
+      <a class="link-arrow" href="/materials-and-finishes/">Compare every board, coating and finish</a>
+    </p>
+  </section>
+
+  <!-- ── Box styles ─────────────────────────────────────────────────────── -->
+  <section class="section band-sage">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-sage">Construction</p>
+        <h2>Box styles and what each one is good at</h2>
+      </div>
+
+      <div class="grid grid-3">
+        {
+          homepage.boxStyles.map((s) => (
+            <article class="style-card">
+              <h3>{s.name}</h3>
+              <p>{s.body}</p>
+              <p class="style-best"><span>Best for</span> {s.best}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="section container prose" set:html={homepage.seoBlock2} />
-
+  <!-- ── Configurator ───────────────────────────────────────────────────── -->
   <section class="section container">
-    <h2 class="center mt-0" style="color:var(--accent)">FAQ</h2>
-    <FAQAccordion faqs={homepage.faqs} />
-  </section>
-
-  <section class="consult container" style="background-image:url('/images/uploads/2023/11/Not-sure-what-design-is-needed-for-packaging-your-product-1.webp')">
-    <div class="consult-inner">
-      <h2>Not Sure What Design Is Needed For<br />Packaging Your Product?</h2>
-      <p>We will conduct a short survey about your product in order to offer the ideal package design</p>
-      <form class="consult-form" method="post" action="/api/quote/" data-quote-form>
-        <input type="hidden" name="form_type" value="consultation" />
-        <input type="hidden" name="source_page" value="/" />
-        <p class="visually-hidden" aria-hidden="true">
-          <label>Leave this field empty <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+    <div class="conf-promo">
+      <div>
+        <p class="eyebrow">Build a spec</p>
+        <h2 class="mt-0">Put your packaging together, then send it as a quote</h2>
+        <p>
+          Work through packaging type, bar shape, dimensions, board, printing and finishing.
+          Nothing is priced on screen — a soap carton has too many variables for a slot-machine
+          calculator to be honest about. What you get is a complete specification landing with a
+          real estimator instead of a one-line enquiry.
         </p>
-        <input type="hidden" name="name" value="Consultation request" />
-        <label class="visually-hidden" for="c-email">Your Email</label>
-        <input id="c-email" type="email" name="email" placeholder="You Email" required maxlength="150" />
-        <label class="visually-hidden" for="c-message">Your Message</label>
-        <input id="c-message" type="text" name="message" placeholder="Your Message" maxlength="500" />
-        <button type="submit" class="btn btn-green">To Get A Consultation</button>
-        <p class="form-status" role="status" aria-live="polite" style="flex-basis:100%"></p>
-      </form>
+        <p>
+          <a class="btn btn-primary" href="/packaging-configurator/" data-track="quote-cta">
+            Open the configurator
+          </a>
+        </p>
+      </div>
+      <BoxPreview3D label="YOUR BRAND" />
     </div>
   </section>
 
+  <!-- ── Process ────────────────────────────────────────────────────────── -->
+  <section class="section band">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2>How a soap packaging order runs</h2>
+      </div>
+      <ol class="process">
+        {
+          homepage.process.map((s, i) => (
+            <li>
+              <span class="process-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Industries ─────────────────────────────────────────────────────── -->
   <section class="section container">
-    <h2 class="center mt-0">Read Our Blogs</h2>
-    <div class="posts-grid" style="margin-top:26px">
-      {latestPosts.map((p) => (
-        <a class="post-card" href={`/${p.slug}/`}>
-          {p.image && <img src={p.image.src} alt={p.image.alt} width="400" height="267" loading="lazy" decoding="async" />}
-          <h3>{p.title}</h3>
-          <span class="post-meta">by admin | {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-        </a>
-      ))}
+    <div class="section-head">
+      <p class="eyebrow eyebrow-sage">Who we pack for</p>
+      <h2>Different soap businesses need different packaging</h2>
     </div>
-    <p class="center" style="margin-top:28px"><a class="btn btn-teal" href="/our-blog/">View All Posts</a></p>
+    <div class="grid grid-3">
+      {
+        homepage.industries.map((ind) => (
+          <a class="ind-card" href={ind.url}>
+            <h3>{ind.title}</h3>
+            <p>{ind.body}</p>
+          </a>
+        ))
+      }
+    </div>
   </section>
 
-  <QuoteSection sourcePage="/" />
+  <!-- ── Sustainability ─────────────────────────────────────────────────── -->
+  <section class="section band-sage">
+    <div class="container sus-grid">
+      <div>
+        <p class="eyebrow eyebrow-sage">Materials and claims</p>
+        <h2 class="mt-0">What we will and will not print on your box</h2>
+        <p>
+          Paperboard soap packaging is genuinely one of the easier things to keep out of landfill.
+          An uncoated kraft or SBS carton with no film lamination goes in kerbside paper recycling
+          in most of the United States, and choosing a sleeve over a full carton removes about two
+          thirds of the board from the job.
+        </p>
+        <p>
+          What we will not do is print a claim we cannot evidence. Words like compostable,
+          biodegradable, plastic-free and FSC-certified have specific legal meanings and need
+          documentation for the exact stock a run was made on. If you want one of them on your
+          packaging, ask us for the mill certificate for your material and we will send what
+          exists — or tell you plainly that it does not.
+        </p>
+        <p>
+          <a class="link-arrow" href="/sustainable-soap-packaging-claims-explained/">
+            Which sustainability claims you can actually make
+          </a>
+        </p>
+      </div>
+      <ul class="sus-list">
+        <li><Icon name="check" size="16" /> Uncoated board recycles kerbside in most of the US</li>
+        <li><Icon name="check" size="16" /> Film lamination is optional, not a default</li>
+        <li><Icon name="check" size="16" /> Sleeves use roughly a third of the board of a carton</li>
+        <li><Icon name="check" size="16" /> Recycled stock available on most box styles</li>
+        <li><Icon name="check" size="16" /> Certificates supplied for the exact stock you order</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Expertise ──────────────────────────────────────────────────────── -->
+  <section class="section container">
+    <div class="section-head">
+      <p class="eyebrow">Why soap is its own problem</p>
+      <h2>Soap packaging is not just a small box</h2>
+    </div>
+    <div class="grid grid-2 prose-wide">
+      <div class="stack">
+        <p>
+          Soap moves after it is made. A cold-process bar loses water for weeks and can shrink a
+          millimetre or two in every direction while it cures, so a box cut to a fresh bar ends up
+          loose on the shelf. Hand-cut bars vary across a single batch. Both are the reason we ask
+          for the size of a cured bar and build tolerance into the dieline rather than cutting to
+          a nominal figure.
+        </p>
+        <p>
+          Fragrance oils are the other complication. Essential and fragrance oils migrate into
+          board over time and can stain an uncoated carton or soften an adhesive, which is why an
+          unwrapped bar sitting in a plain kraft box for six months rarely looks the way it did on
+          day one. Where that matters, the answer is usually an inner wrap or a coated stock, not
+          a thicker box.
+        </p>
+      </div>
+      <div class="stack">
+        <p>
+          Then there is the label itself. Soap sold as cosmetic in the United States carries
+          labelling obligations that a generic packaging supplier will not raise with you —
+          ingredient declaration, net weight placement, and the distinction between a cleansing
+          bar and a product making skincare claims. We leave room for it in the dieline and tell
+          you where it usually goes.
+        </p>
+        <p>
+          None of this shows up in a template. It is the difference between packaging that fits
+          your product and packaging that merely arrives.
+          <a href="/packaging-requirements-for-handmade-soap-brands/">
+            What handmade soap brands need on pack
+          </a> covers the labelling side in full.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ────────────────────────────────────────────────────────────── -->
+  <section class="section band">
+    <div class="container-narrow">
+      <div class="section-head">
+        <p class="eyebrow">Questions buyers ask</p>
+        <h2>Soap packaging questions</h2>
+      </div>
+      <FAQAccordion faqs={homepage.faqs} />
+    </div>
+  </section>
+
+  <!-- ── Final CTA ──────────────────────────────────────────────────────── -->
+  <section class="cta-band">
+    <div class="container-narrow center">
+      <h2 class="mt-0">Send us a bar size and we will send you a price</h2>
+      <p class="lede" style="margin-inline:auto">
+        Dimensions, roughly how many, and any artwork you have. That is enough for a real quote.
+      </p>
+      <div class="hero-actions center-actions">
+        <a class="btn btn-primary" href="/get-quote/" data-track="quote-cta">Request a quote</a>
+        <a class="btn btn-ghost-light" href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">
+          Call {site.phone}
+        </a>
+      </div>
+    </div>
+  </section>
+
   <FormScript />
 </BaseLayout>
+
+<style>
+  /* Hero ---------------------------------------------------------------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 12% 0%, var(--kraft-tint) 0%, transparent 62%),
+      var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    padding-block: clamp(2.25rem, 1.4rem + 3.5vw, 4.5rem);
+  }
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--sp-8);
+      align-items: center;
+    }
+  }
+  .hero-copy h1 {
+    margin-bottom: var(--sp-4);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-5);
+  }
+  .center-actions {
+    justify-content: center;
+  }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    list-style: none;
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .hero-facts li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+  }
+  .hero-facts :global(svg) {
+    color: var(--sage);
+    flex-shrink: 0;
+  }
+
+  /* A decorative bleed image behind the hero on wide screens only. It is
+     aria-hidden and never the LCP element on phones, where it is not shown. */
+  .hero-media {
+    display: none;
+  }
+  @media (min-width: 1400px) {
+    .hero-media {
+      display: block;
+      position: absolute;
+      right: -60px;
+      bottom: -80px;
+      width: 520px;
+      z-index: 1;
+      opacity: 0.5;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(60% 60% at 50% 45%, #000 55%, transparent 100%);
+      mask-image: radial-gradient(60% 60% at 50% 45%, #000 55%, transparent 100%);
+    }
+  }
+
+  /* Packaging types ----------------------------------------------------- */
+  .type-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease),
+      transform var(--dur-2) var(--ease);
+  }
+  .type-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    color: inherit;
+  }
+  .type-card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--surface-2);
+  }
+  .type-card-body {
+    padding: var(--sp-4);
+  }
+  .type-card h3 {
+    font-size: var(--step-1);
+    margin-bottom: var(--sp-2);
+  }
+  .type-card p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Materials ----------------------------------------------------------- */
+  .mat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--sp-4);
+  }
+  .mat-card {
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--kraft);
+    border-radius: var(--radius);
+  }
+  .mat-card h3 {
+    font-size: var(--step-1);
+    margin-bottom: var(--sp-1);
+  }
+  .mat-spec {
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--sage);
+    margin-bottom: var(--sp-3);
+    letter-spacing: 0.01em;
+  }
+  .mat-card p:last-child {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .mat-more {
+    margin-top: var(--sp-5);
+  }
+
+  /* Box styles ---------------------------------------------------------- */
+  .style-card {
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid #cddbcd;
+    border-radius: var(--radius);
+  }
+  .style-card h3 {
+    font-size: var(--step-1);
+  }
+  .style-card p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .style-best {
+    margin: var(--sp-3) 0 0;
+    padding-top: var(--sp-3);
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .style-best span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 2px;
+  }
+
+  /* Configurator promo -------------------------------------------------- */
+  .conf-promo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: center;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  @media (min-width: 860px) {
+    .conf-promo {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+      gap: var(--sp-8);
+    }
+  }
+  .conf-promo p {
+    max-width: 62ch;
+    color: var(--ink-2);
+  }
+
+  /* Process ------------------------------------------------------------- */
+  .process {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: var(--sp-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+  }
+  .process li {
+    display: flex;
+    gap: var(--sp-4);
+    margin: 0;
+  }
+  .process-num {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    /* --kraft is a surface tone and only reaches 1.5:1 here. This is the same
+       family darkened to 3.7:1, which clears AA for large text. */
+    color: var(--kraft-ink);
+    line-height: 1;
+  }
+  .process h3 {
+    font-size: var(--step-1);
+    margin-bottom: var(--sp-2);
+  }
+  .process p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Industries ---------------------------------------------------------- */
+  .ind-card {
+    display: block;
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+  }
+  .ind-card:hover {
+    border-color: var(--sage);
+    box-shadow: var(--shadow-sm);
+    color: inherit;
+  }
+  .ind-card h3 {
+    font-size: var(--step-1);
+    margin-bottom: var(--sp-2);
+  }
+  .ind-card p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Sustainability ------------------------------------------------------ */
+  .sus-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+  @media (min-width: 900px) {
+    .sus-grid {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--sp-8);
+      align-items: start;
+    }
+  }
+  .sus-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid #cddbcd;
+    border-radius: var(--radius);
+    font-size: var(--step--1);
+  }
+  .sus-list li {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .sus-list li:last-child {
+    margin-bottom: 0;
+  }
+  .sus-list :global(svg) {
+    color: var(--sage);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* Final CTA ----------------------------------------------------------- */
+  .cta-band {
+    background: var(--charcoal);
+    color: #fff;
+    padding-block: var(--section-y);
+  }
+  .cta-band h2 {
+    color: #fff;
+  }
+  .cta-band .lede {
+    color: #cfc8bb;
+  }
+</style>

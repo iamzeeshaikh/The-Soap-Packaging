@@ -2,21 +2,23 @@
 import { responsive } from '@utils/img';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
-import { posts } from '@utils/data';
+import { posts, readingTime } from '@utils/data';
 import site from '@data/site.json';
 
-const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog' }];
-// The CollectionPage named the page but listed none of the posts it shows.
-const blogPageSchema = {
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Guides' }];
+const [lead, ...rest] = posts;
+
+const blogSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   '@id': `${site.url}/our-blog/#collection`,
-  name: 'Our Blog',
+  name: 'Soap packaging guides',
   url: `${site.url}/our-blog/`,
+  description:
+    'Practical guides to specifying, designing and ordering custom soap packaging, written by the team that quotes and prepares the work.',
   isPartOf: { '@id': `${site.url}/#website` },
   mainEntity: {
     '@type': 'ItemList',
-    name: 'Our Blog',
     numberOfItems: posts.length,
     itemListElement: posts.map((p, i) => ({
       '@type': 'ListItem',
@@ -26,25 +28,172 @@ const blogPageSchema = {
     })),
   },
 };
+
+const fmt = (d: string) =>
+  new Date(d.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
+
 <BaseLayout
-  title="Our Blog - The Soap Packaging"
-  description="Soap packaging ideas, design guides and industry tips from The Soap Packaging team — custom soap boxes, labels, sleeves and bath bomb packaging."
-  schema={[breadcrumbSchema(crumbs, site.url), blogPageSchema]}
+  title="Soap Packaging Guides and Buyer Resources"
+  description="Practical guides to sizing, board, artwork and cost for custom soap packaging — written by the people who quote and prepare the work."
+  schema={[breadcrumbSchema(crumbs, site.url), blogSchema]}
+  pageType="blog"
 >
   <Breadcrumbs crumbs={crumbs} />
-  <h1 class="page-title">Our Blog</h1>
-  <section class="section container">
-    <div class="posts-grid">
-      {posts.map((p, i) => (
-        <a class="post-card" href={`/${p.slug}/`}>
-          {p.image && <img {...responsive(p.image.src, 400, '(max-width: 767px) 92vw, 400px')} alt={p.image.alt} width="400" height="267" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />}
-          <h3>{p.title}</h3>
-          <span class="post-meta">
-            {p.categoryName} · {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </span>
+
+  <header class="container page-head">
+    <p class="eyebrow">Resources</p>
+    <h1>Soap Packaging Guides</h1>
+    <p class="lede">
+      How to measure a bar, which board to pick, what a quote actually depends on, and what you can
+      legitimately claim on pack. Written by the estimators and prepress staff who do the work, and
+      reviewed by <a href="/editorial-team/">our editorial team</a>.
+    </p>
+  </header>
+
+  {
+    lead && (
+      <section class="section-tight container">
+        <a class="lead-post" href={`/${lead.slug}/`}>
+          {lead.image && (
+            <img
+              {...responsive(lead.image.src, 640, '(max-width: 860px) 92vw, 620px')}
+              alt={lead.image.alt}
+              width="640"
+              height="360"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          )}
+          <div>
+            <p class="eyebrow">Latest</p>
+            <h2>{lead.title}</h2>
+            <p class="muted">{lead.excerpt}</p>
+            <p class="post-meta">
+              <time datetime={lead.date.replace(' ', 'T')}>{fmt(lead.date)}</time> ·{' '}
+              {lead.readingTime ?? readingTime(lead.content)} min read
+            </p>
+          </div>
         </a>
-      ))}
+      </section>
+    )
+  }
+
+  <section class="section-tight container">
+    <h2 class="visually-hidden">All guides</h2>
+    <div class="grid grid-3">
+      {
+        rest.map((p, i) => (
+          <a class="post-card" href={`/${p.slug}/`}>
+            {p.image && (
+              <img
+                {...responsive(p.image.src, 380, '(max-width: 600px) 92vw, (max-width: 1024px) 45vw, 360px')}
+                alt={p.image.alt}
+                width="380"
+                height="214"
+                loading={i < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            )}
+            <div class="post-card-body">
+              <h3>{p.title}</h3>
+              <p>{p.excerpt}</p>
+              <span class="post-meta">
+                <time datetime={p.date.replace(' ', 'T')}>{fmt(p.date)}</time> ·{' '}
+                {p.readingTime ?? readingTime(p.content)} min read
+              </span>
+            </div>
+          </a>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-4);
+  }
+  .lead-post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+    align-items: center;
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+  }
+  @media (min-width: 800px) {
+    .lead-post {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--sp-6);
+    }
+  }
+  .lead-post:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+    color: inherit;
+  }
+  .lead-post img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .lead-post h2 {
+    font-size: var(--step-3);
+  }
+
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease),
+      transform var(--dur-2) var(--ease);
+  }
+  .post-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    color: inherit;
+  }
+  .post-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-2);
+  }
+  .post-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-4);
+    flex: 1;
+  }
+  .post-card h3 {
+    font-size: var(--step-1);
+    margin: 0;
+  }
+  .post-card p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .post-meta {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    margin-top: auto;
+    padding-top: var(--sp-2);
+  }
+</style>

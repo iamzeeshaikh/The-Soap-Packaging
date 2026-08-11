@@ -1,13 +1,175 @@
 ---
 import ContentPage from '@layouts/ContentPage.astro';
-import { pageBySlug } from '@utils/data';
-
-const page = pageBySlug.get('terms-conditions')!;
+import site from '@data/site.json';
 ---
+
 <ContentPage
-  title="Terms & Conditions - The Soap Packaging"
-  description="The terms that apply to orders from The Soap Packaging: quotes, artwork approval, production, shipping and payment conditions."
-  h1="Terms & Conditions"
+  title="Terms and Conditions | The Soap Packaging"
+  description="Terms covering quotes, artwork approval, dielines, production tolerance, payment and liability for custom-manufactured soap packaging."
+  h1="Terms and Conditions"
+  lede="These terms cover custom packaging manufactured to order. They describe how a quote becomes an order, who is responsible for what at each stage, and the tolerances commercial printing works within."
+  updated="2026-08-11"
 >
-  <Fragment set:html={page.content} />
+  <h2>Who these terms are with</h2>
+  <p>
+    In this document, "we" and "us" mean The Soap Packaging, {site.address}. "You" means the
+    business or person placing the order. Using this website or requesting a quote means you
+    accept these terms.
+  </p>
+
+  <h2>Quotes</h2>
+  <p>
+    A quote is an offer to supply against a specific set of details: dimensions, material,
+    printing, finishing and quantity. It is not a fixed price for a job that differs from those
+    details. Changing any of them — a larger bar, a different board, a different run length —
+    changes the price, and we will requote rather than absorb it silently.
+  </p>
+  <p>
+    Quotes are valid for the period stated on them. Where no period is stated, thirty days.
+    Material costs move, and a quote from last year cannot be honoured on this year's board.
+  </p>
+  <p>
+    Any price guidance on this website, including the figure of ${site.priceFrom} per piece, refers
+    to large volume orders and is indicative. It is not an offer, and final pricing depends on
+    size, material, printing and quantity.
+  </p>
+
+  <h2>Placing an order</h2>
+  <p>
+    An order exists when you accept a quote in writing and we confirm it. The order confirmation
+    sets out the specification, the quantity, the price, and any tolerance that applies.
+  </p>
+  <p>
+    Nothing on this website is a stock item and there is no checkout. Every job is made to a
+    dieline built for your product.
+  </p>
+
+  <h2>Artwork and dielines</h2>
+  <p>
+    We supply a dieline for your job. It is a flat template showing the trim, the folds, the glue
+    tab and the safe area, and it remains our property although you are free to use it for
+    preparing artwork for this order.
+  </p>
+  <p>You are responsible for supplying artwork that is:</p>
+  <ul>
+    <li>laid out on the dieline we provided;</li>
+    <li>at adequate resolution for the printed size — 300 dpi at final size for raster images;</li>
+    <li>supplied in a usable format, with fonts outlined or embedded;</li>
+    <li>legally yours to use, including any images, fonts and trademarks it contains;</li>
+    <li>accurate in its content, including ingredient declarations, net weights and barcodes.</li>
+  </ul>
+  <p>
+    We carry out a technical check and will tell you about problems we can see. That check does not
+    extend to whether your content is correct or whether your labelling meets the regulatory
+    obligations that apply to your product. Those remain yours.
+  </p>
+
+  <h2>Proofing and approval</h2>
+  <p>
+    We issue a digital proof before production. Nothing goes on press until you approve it in
+    writing. Approval confirms that the artwork, the content, the dimensions and the specification
+    are what you want.
+  </p>
+  <p>
+    After approval, changes are subject to the costs already incurred and may not be possible at
+    all once a job is on press. Read the proof carefully, and have someone who has not seen the
+    artwork before read the text.
+  </p>
+
+  <h2>Production tolerances</h2>
+  <p>
+    Commercial printing works within tolerances that are normal to the process rather than defects:
+  </p>
+  <ul>
+    <li>
+      <strong>Quantity.</strong> Runs are set up with allowance for make-ready waste, so the
+      delivered quantity may vary from the ordered figure within the tolerance stated on your
+      confirmation. You are invoiced for what is delivered.
+    </li>
+    <li>
+      <strong>Colour.</strong> Printed colour varies within tolerance between runs, presses and
+      board batches. Exact matching across separate orders cannot be guaranteed, particularly for
+      CMYK builds. Specify a Pantone reference where colour is critical.
+    </li>
+    <li>
+      <strong>Dimensions.</strong> Cutting and creasing carry a small mechanical tolerance, which
+      is why fit allowance is built into the dieline.
+    </li>
+    <li>
+      <strong>Material shade.</strong> Unbleached and recycled stocks vary in shade between mill
+      batches.
+    </li>
+  </ul>
+
+  <h2>Delivery</h2>
+  <p>
+    Delivery dates given at quote or order stage are estimates based on the production schedule at
+    that time and on receiving approved artwork when expected. Delay caused by late artwork, late
+    approval or changes after approval moves the delivery date accordingly.
+  </p>
+  <p>
+    Risk in the goods passes to you on delivery. Inspection, damage and shortage reporting are
+    covered in the <a href="/refund_returns/">refund and returns policy</a>.
+  </p>
+
+  <h2>Payment</h2>
+  <p>
+    Payment terms are stated on your quote and order confirmation. Custom manufacture generally
+    requires payment or a deposit before production begins, since the goods cannot be resold if an
+    order is abandoned.
+  </p>
+  <p>
+    Title in the goods remains with us until payment has cleared in full. We do not store card
+    details on this website; no payment is taken through this site at all.
+  </p>
+
+  <h2>Cancellation</h2>
+  <p>
+    You may cancel without charge before proof approval. After approval, cancellation is subject to
+    costs already incurred, including plates, dies, materials and press time.
+  </p>
+
+  <h2>Liability</h2>
+  <p>
+    Where we are at fault, our liability is limited to the value of the affected goods: a reprint,
+    a credit or a refund of the amount you paid for them. We are not liable for indirect or
+    consequential losses — lost sales, lost profit, or the cost of a missed launch — arising from
+    a defect or a delay.
+  </p>
+  <p>Nothing in these terms limits liability that cannot be limited by law.</p>
+
+  <h2>Intellectual property</h2>
+  <p>
+    You keep ownership of your artwork, brand and trademarks. By sending them you give us
+    permission to use them for the purpose of producing your order.
+  </p>
+  <p>
+    You confirm you have the right to use everything in the artwork you supply, and you accept
+    responsibility if a third party makes a claim about it. Dielines, templates and production
+    files we create remain ours.
+  </p>
+
+  <h2>This website</h2>
+  <p>
+    Content on this site is provided for general guidance. Specifications, board availability and
+    material properties change, and guidance about labelling requirements is not legal advice —
+    the obligations that apply to your product depend on what it is and where you sell it.
+  </p>
+  <p>
+    Product images show representative samples. Board shade, print colour and finish on your order
+    will not match a photograph exactly.
+  </p>
+
+  <h2>Changes to these terms</h2>
+  <p>
+    We may update these terms. The version that applies to your order is the one in force when the
+    order was confirmed.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about these terms go to
+    <a href={`mailto:${site.email}`} data-track="email">{site.email}</a> or
+    <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>.
+  </p>
 </ContentPage>

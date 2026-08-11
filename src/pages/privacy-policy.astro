@@ -1,13 +1,157 @@
 ---
 import ContentPage from '@layouts/ContentPage.astro';
-import { pageBySlug } from '@utils/data';
-
-const page = pageBySlug.get('privacy-policy')!;
+import site from '@data/site.json';
 ---
+
 <ContentPage
-  title="Privacy Policy - The Soap Packaging"
-  description="How The Soap Packaging collects, uses and protects your personal information when you browse the site or request a quote."
+  title="Privacy Policy | The Soap Packaging"
+  description="What the quote forms collect, how uploaded artwork is handled, which third parties are involved, and how to have data removed."
   h1="Privacy Policy"
+  lede="This site collects data in one place — the quote forms — and uses two third-party services. This policy describes both specifically rather than in general terms."
+  updated="2026-08-11"
 >
-  <Fragment set:html={page.content} />
+  <h2>What we collect, and when</h2>
+
+  <h3>When you request a quote</h3>
+  <p>The quote and configurator forms collect what you type into them:</p>
+  <ul>
+    <li>your name, business email address and phone number;</li>
+    <li>your company name and delivery ZIP or postal code, where you provide them;</li>
+    <li>the packaging specification you select or describe;</li>
+    <li>any artwork or reference file you attach;</li>
+    <li>the page you submitted from, the page you first landed on, the referring site, any UTM campaign parameters in the URL, and whether you were on a phone or a desktop;</li>
+    <li>your IP address and the time of submission.</li>
+  </ul>
+  <p>
+    The last two groups exist so an enquiry can be traced back to its source and so abuse can be
+    rate limited. We use them for those purposes and not to build a profile of you.
+  </p>
+
+  <h3>When you browse</h3>
+  <p>
+    Analytics records page views and interactions such as which quote button was pressed and which
+    configurator options were selected. It does not receive your name, email address, phone number,
+    the contents of any form field, or the name of any file you upload. IP addresses are anonymised
+    before storage and Google Signals is switched off, so no cross-device advertising profile is
+    built from your visit.
+  </p>
+
+  <h2>Artwork files you upload</h2>
+  <p>
+    Uploaded files are validated, attached to the email sent to our quoting team, and are not
+    stored on this website or written to any publicly reachable location. Once delivered they live
+    in our email system and, where the job proceeds, in our production records.
+  </p>
+  <p>
+    Artwork is used only to quote and produce your order. We do not use client artwork in
+    marketing, on this website or in samples without asking you first.
+  </p>
+
+  <h2>Why we are allowed to hold it</h2>
+  <ul>
+    <li>
+      <strong>To answer your enquiry.</strong> You sent it to us for that purpose, and we cannot
+      quote without it.
+    </li>
+    <li>
+      <strong>To perform a contract.</strong> Where an order proceeds, we need your details to
+      produce and deliver it.
+    </li>
+    <li>
+      <strong>Legitimate interests.</strong> Keeping the site secure, preventing spam and abuse,
+      and understanding which pages are useful.
+    </li>
+    <li>
+      <strong>Legal obligation.</strong> Retaining transaction records for the period tax and
+      accounting rules require.
+    </li>
+  </ul>
+
+  <h2>How long it is kept</h2>
+  <p>
+    Enquiries that do not become orders are retained while they are commercially relevant and then
+    deleted. Records relating to completed orders — including approved artwork and dielines — are
+    kept for as long as needed to support reorders and to meet accounting requirements. Analytics
+    data is retained according to the property's configured retention period.
+  </p>
+
+  <h2>Who else is involved</h2>
+  <ul>
+    <li>
+      <strong>Vercel</strong> hosts this site and processes the requests that reach it, including
+      form submissions.
+    </li>
+    <li>
+      <strong>Our email provider</strong> transmits and stores quote notifications and the
+      confirmation sent to you.
+    </li>
+    <li>
+      <strong>Google Analytics</strong> records anonymised usage, as described above.
+    </li>
+    <li>
+      <strong>Zendesk</strong> provides the live chat widget. It loads only after you interact with
+      the page or after the page has been idle, and it sets its own cookies once loaded.
+    </li>
+    <li>
+      <strong>Cloudflare</strong> sits in front of the site and obfuscates email addresses in the
+      page source to reduce scraping.
+    </li>
+  </ul>
+  <p>We do not sell your data, and we do not share it for anyone else's marketing.</p>
+
+  <h2>Cookies</h2>
+  <p>
+    This site sets no cookies of its own. Analytics and the chat widget set their own once loaded,
+    and your browser controls can block them.
+  </p>
+  <p>
+    The configurator and quote forms use your browser's session storage — not a cookie — to
+    remember the options you have selected so you can move between steps without losing them. That
+    data stays in your browser, is never transmitted on its own, and is cleared when you close the
+    tab.
+  </p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us to:</p>
+  <ul>
+    <li>tell you what we hold about you;</li>
+    <li>correct anything inaccurate;</li>
+    <li>delete your enquiry data, where we are not required to keep it;</li>
+    <li>send you a copy of what you provided;</li>
+    <li>stop using your data for a particular purpose.</li>
+  </ul>
+  <p>
+    Email <a href={`mailto:${site.email}`} data-track="email">{site.email}</a> and say which of
+    these you want. We may ask you to confirm your identity before acting, so that we are not
+    handing your enquiry to someone else.
+  </p>
+  <p>
+    Depending on where you live, you may also have rights under laws such as the California
+    Consumer Privacy Act or the UK and EU GDPR, including the right to complain to a supervisory
+    authority.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    The site is served over HTTPS. Form submissions are validated on the server, uploads are
+    checked by both file extension and file signature, submissions are rate limited by IP address,
+    and a content security policy restricts which scripts a page may execute. No credentials or
+    API keys are present in anything sent to your browser.
+  </p>
+  <p>
+    No system is perfectly secure. If you find a vulnerability on this site, please tell us at
+    {site.email} before disclosing it publicly.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This is a business-to-business site and is not directed at children. We do not knowingly
+    collect data from anyone under 16.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    Material changes to this policy will be reflected in the updated date above. Contact
+    {site.email} with any question about it.
+  </p>
 </ContentPage>

@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import site from '@data/site.json';
+
+/**
+ * Four facts that are true of the business as it actually operates. Nothing
+ * here promises a turnaround, a minimum order, free shipping or a guarantee —
+ * those claims were on the old site and none of them could be verified, so
+ * they are listed in BUSINESS-INFO-NEEDED.md instead of being reprinted.
+ */
+const items = [
+  {
+    icon: 'ruler',
+    title: 'Cut to your bar',
+    body: 'Boxes, sleeves and labels are made to the dimensions you supply, not to a fixed catalogue size.',
+  },
+  {
+    icon: 'palette',
+    title: 'Material and finish choice',
+    body: 'Kraft, white SBS, corrugated and rigid board, with matte, gloss, soft-touch or uncoated finishes.',
+  },
+  {
+    icon: 'check',
+    title: 'Artwork checked before print',
+    body: 'We check your files against the dieline and flag anything that will not reproduce cleanly.',
+  },
+  {
+    icon: 'comments-dollar',
+    title: 'Quoted per project',
+    body: site.priceNote,
+  },
+];
+---
+
+<section class="trust-strip" aria-label="How we work">
+  <div class="container">
+    <ul>
+      {
+        items.map((i) => (
+          <li>
+            <span class="trust-icon"><Icon name={i.icon} size="20" /></span>
+            <span>
+              <strong>{i.title}</strong>
+              <span>{i.body}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

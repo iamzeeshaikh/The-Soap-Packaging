@@ -1,27 +1,105 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
-import QuoteSection from '@components/QuoteSection.astro';
+import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
+import Icon from '@components/Icon.astro';
 import site from '@data/site.json';
 
-const crumbs = [{ name: 'Home', url: '/' }, { name: 'Get Quote' }];
-const webPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Get Quote',
-  url: `${site.url}/get-quote/`,
-  isPartOf: { '@id': `${site.url}/#website` },
-};
+const url = '/get-quote/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Get a quote' }];
+
+const needs = [
+  ['Bar dimensions', 'Length, width and depth of a fully cured bar. A photo next to a ruler works.'],
+  ['Roughly how many', 'A range is fine. Quantity moves the unit price more than anything else on the spec.'],
+  ['The style you want', 'Box, sleeve, wrapper, label — or tell us what the product is and we will suggest one.'],
+  ['Artwork, if you have it', 'Vector files are ideal. A rough sketch is enough to start a conversation.'],
+];
 ---
+
 <BaseLayout
-  title="Get Quote - The Soap Packaging"
-  description="Request a free quote for custom soap boxes, labels or bath bomb packaging — share sizes, materials and artwork and hear back fast."
-  schema={[breadcrumbSchema(crumbs, site.url), webPageSchema]}
+  title="Get a Soap Packaging Quote | The Soap Packaging"
+  description="Send your bar size, quantity and artwork for a custom soap packaging quote. Boxes, sleeves, wrappers, labels and bath bomb packs."
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+  pageType="quote"
+  stickyCta={false}
 >
   <Breadcrumbs crumbs={crumbs} />
-  <h1 class="page-title">Ready To Get Packaging?<br />Get Your Free Quote</h1>
-  <p class="center"><strong>Leave your contact details and we will contact you within an hour</strong></p>
-  <QuoteSection sourcePage="/get-quote/" showQuestionsHead={false} />
+
+  <header class="container page-head">
+    <p class="eyebrow">Quote request</p>
+    <h1>Get a Soap Packaging Quote</h1>
+    <p class="lede">
+      There is no order button on this site, because nothing here is a stock item. Every job is
+      priced against your bar, your run length and your artwork. Send what you have and we will
+      come back with a number and a dieline.
+    </p>
+  </header>
+
+  <section class="section-tight container">
+    <div class="grid grid-4 needs">
+      {
+        needs.map(([title, body]) => (
+          <div class="need">
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="notice" style="margin-top:var(--sp-6);max-width:72ch">
+      <Icon name="sparkles" size="18" />
+      <span>
+        Would you rather work through the options one at a time and see the proportions as you go?
+        The <a href="/packaging-configurator/">packaging configurator</a> covers the same ground
+        step by step.
+      </span>
+    </div>
+  </section>
+
+  <FullQuoteForm sourcePage={url} heading="Your packaging request" />
+
+  <section class="section container-narrow center">
+    <h2>Would rather talk it through</h2>
+    <p class="muted">
+      Some jobs are quicker to explain than to type. Both of these reach the same team.
+    </p>
+    <p class="contact-actions">
+      <a class="btn btn-secondary" href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">
+        <Icon name="phone" size="15" /> {site.phone}
+      </a>
+      <a class="btn btn-secondary" href={`mailto:${site.email}`} data-track="email">
+        <Icon name="envelope" size="15" /> {site.email}
+      </a>
+    </p>
+  </section>
+
   <FormScript />
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-4);
+  }
+  .need h2 {
+    font-size: var(--step-1);
+    margin-bottom: var(--sp-2);
+  }
+  .need p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .needs .need {
+    padding-left: var(--sp-4);
+    border-left: 2px solid var(--kraft);
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    justify-content: center;
+  }
+</style>

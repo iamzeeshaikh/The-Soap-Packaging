@@ -1,36 +1,124 @@
+---
+/**
+ * Submit handler shared by every form marked `data-quote-form`.
+ *
+ * Included once per page. It posts to /api/quote/, surfaces the server's own
+ * validation message next to the form, and only navigates to /thank-you/ after
+ * the server confirms the mail was accepted — a visitor never sees a success
+ * page for a lead that was not delivered.
+ */
+---
+
 <script>
-  // Shared submit handler for every quote/contact form (data-quote-form).
-  // Redirects to /thank-you/ only after the server confirms email delivery.
   const MAX_FILE = 10 * 1024 * 1024;
+  const ALLOWED = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'pdf', 'ai', 'psd', 'eps', 'svg', 'zip'];
+
   document.querySelectorAll<HTMLFormElement>('form[data-quote-form]').forEach((form) => {
+    const formName = form.dataset.formName || 'quote';
+    const status = form.querySelector<HTMLElement>('.form-status');
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    let submitting = false;
+
+    const show = (msg: string, ok: boolean) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.className = `form-status ${ok ? 'ok' : 'err'}${status.classList.contains('field-full') ? ' field-full' : ''}`;
+    };
+
+    // Capture the acquisition context once, at first paint, so it survives a
+    // visitor moving between pages before they submit.
+    const ctx = form.querySelector<HTMLInputElement>('input[name="lead_context"]');
+    if (ctx) {
+      let stored = '';
+      try {
+        stored = sessionStorage.getItem('tsp_lead_ctx') || '';
+        if (!stored) {
+          const p = new URLSearchParams(location.search);
+          const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid']
+            .map((k) => (p.get(k) ? `${k}=${p.get(k)}` : ''))
+            .filter(Boolean)
+            .join(' | ');
+          stored = [
+            `landing=${location.pathname}`,
+            document.referrer ? `referrer=${document.referrer.slice(0, 200)}` : '',
+            utm,
+            `device=${matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop'}`,
+          ]
+            .filter(Boolean)
+            .join(' | ');
+          sessionStorage.setItem('tsp_lead_ctx', stored);
+        }
+      } catch {
+        /* private mode — the lead still sends, just without the context line */
+      }
+      ctx.value = stored;
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const status = form.querySelector<HTMLElement>('.form-status');
-      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-      const file = form.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
-      const show = (msg: string, ok: boolean) => {
-        if (status) {
-          status.textContent = msg;
-          status.className = 'form-status ' + (ok ? 'ok' : 'err') + (status.classList.contains('full') ? ' full' : '');
+      // Duplicate-submission guard: a double tap or an Enter keypress while the
+      // request is in flight must not create a second lead.
+      if (submitting) return;
+
+      const fileInput = form.querySelector<HTMLInputElement>('input[type="file"]');
+      const file = fileInput?.files?.[0];
+      if (file) {
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (!ALLOWED.includes(ext)) {
+          fileInput?.setAttribute('aria-invalid', 'true');
+          show(`Files ending .${ext} cannot be attached. Use ${ALLOWED.join(', ')}.`, false);
+          fileInput?.focus();
+          return;
         }
-      };
-      if (file && file.size > MAX_FILE) {
-        show('The attached file is larger than 10 MB. Please attach a smaller file or share a download link in the message.', false);
-        return;
+        if (file.size > MAX_FILE) {
+          fileInput?.setAttribute('aria-invalid', 'true');
+          show('That file is over 10 MB. Attach a smaller file, or paste a download link in the message.', false);
+          fileInput?.focus();
+          return;
+        }
+        fileInput?.removeAttribute('aria-invalid');
       }
-      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent || ''; btn.textContent = 'Sending…'; }
+
+      submitting = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.dataset.label = btn.textContent || '';
+        btn.textContent = 'Sending…';
+      }
+
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-        const data = await res.json().catch(() => ({}));
+        const data = await res.json().catch(() => ({}) as { ok?: boolean; error?: string });
+
+        document.dispatchEvent(
+          new CustomEvent('quoteform:result', {
+            detail: { ok: Boolean(res.ok && data.ok), form: formName, error: data.error },
+          }),
+        );
+
         if (res.ok && data.ok) {
+          // Left submitting=true on purpose: the page is navigating away.
           window.location.assign('/thank-you/');
           return;
         }
-        show(data.error || 'Sorry, your request could not be sent. Please email us at info@thesoappackaging.com or call 503-358-0443.', false);
+        show(
+          data.error ||
+            'Your request could not be sent. Please email info@thesoappackaging.com or call 503-358-0443.',
+          false,
+        );
       } catch {
-        show('Network error — your request was not sent. Please try again or email info@thesoappackaging.com.', false);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || 'Send'; }
+        document.dispatchEvent(
+          new CustomEvent('quoteform:result', {
+            detail: { ok: false, form: formName, error: 'network' },
+          }),
+        );
+        show('Network error — nothing was sent. Please try again, or email info@thesoappackaging.com.', false);
+      }
+
+      submitting = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.label || 'Send';
       }
     });
   });

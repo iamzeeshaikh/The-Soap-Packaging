@@ -1,32 +1,40 @@
 ---
 import { responsive } from '@utils/img';
+import type { ProductImage } from '@utils/data';
 
 interface Props {
   slug: string;
   name: string;
-  image: { src: string; alt: string } | null;
-  categoryName?: string;
-  loading?: 'lazy' | 'eager';
+  image: ProductImage | null;
+  /** One line describing what the product actually is — not a marketing strap. */
+  note?: string;
+  cta?: string;
+  /** Set on the first row of a grid so those images are not lazy-loaded. */
+  eager?: boolean;
 }
-const { slug, name, image, categoryName, loading = 'lazy' } = Astro.props;
-// Cards are laid out at 300px on desktop and roughly 45vw on phones.
-const r = image ? responsive(image.src, 300) : null;
+const { slug, name, image, note, cta = 'View details', eager = false } = Astro.props;
+const href = `/product/${slug}/`;
 ---
-<a class="product-card" href={`/product/${slug}/`}>
-  <span class="pc-imgwrap">
-    {image && r && (
-      <img
-        src={r.src}
-        srcset={r.srcset}
-        sizes={r.sizes}
-        alt={image.alt || name}
-        width="300"
-        height="300"
-        loading={loading}
-        decoding="async"
-      />
-    )}
-  </span>
-  <span class="pc-name">{name}</span>
-  {categoryName && <span class="pc-cat">{categoryName}</span>}
+
+<a class="p-card" href={href} data-track="product-card" data-track-item={name}>
+  <div class="p-card-media">
+    {
+      image && (
+        <img
+          {...responsive(image.src, 300, '(max-width: 600px) 45vw, (max-width: 1024px) 30vw, 280px')}
+          alt={image.alt}
+          width="300"
+          height="300"
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : undefined}
+          decoding="async"
+        />
+      )
+    }
+  </div>
+  <div class="p-card-body">
+    <h3 class="p-card-title">{name}</h3>
+    {note && <p class="p-card-note">{note}</p>}
+    <span class="p-card-cta">{cta} →</span>
+  </div>
 </a>

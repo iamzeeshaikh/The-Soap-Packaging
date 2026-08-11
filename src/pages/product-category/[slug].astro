@@ -1,103 +1,145 @@
 ---
-import { responsive } from '@utils/img';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import ProductCard from '@components/ProductCard.astro';
-import QuoteSection from '@components/QuoteSection.astro';
+import FAQAccordion from '@components/FAQAccordion.astro';
+import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
-import { categories, productBySlug, type Product } from '@utils/data';
+import { categories, productBySlug, type Category, type Product } from '@utils/data';
 import site from '@data/site.json';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
 }
 
-const { category } = Astro.props;
+const { category } = Astro.props as { category: Category };
 const url = `/product-category/${category.slug}/`;
-const items = category.products
-  .map((s) => productBySlug.get(s))
-  .filter((p): p is Product => Boolean(p))
-  .sort((a, b) => a.name.localeCompare(b.name));
+const abs = new URL(url, site.url).href;
 
-const benefits = [
-  {
-    img: '/images/uploads/2023/11/PRINTING-WITHOUT-INTERMEDIARIES.svg',
-    title: 'Quality Printing',
-    text: 'We print ourselves, so it turns out efficiently and with high quality.',
-  },
-  {
-    img: '/images/uploads/2023/11/FREE-PICKUP.svg',
-    title: 'Free Delivery',
-    text: 'Issuance of orders for free. In the shortest possible time.',
-  },
-  {
-    img: '/images/uploads/2023/11/POLYGRAPHIC-DESIGN.svg',
-    title: 'Free Design',
-    text: 'We will prepare design layouts for approval before printing.',
-  },
-  {
-    img: '/images/uploads/2023/11/WE-HAVE-BEEN-WORKING-SINCE-2012.svg',
-    title: 'Working Since 2015',
-    text: 'Printing services of any complexity, we have experience in everything.',
-  },
-];
+const items = category.products
+  .map((slug) => productBySlug.get(slug))
+  .filter((p): p is Product => Boolean(p));
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: category.name }];
 
-// The list of the category's products, wrapped in the CollectionPage that owns
-// it. Previously this shipped as a bare ItemList with no page behind it, which
-// left search engines with a list and nothing to attach it to.
 const collectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  '@id': new URL(`/product-category/${category.slug}/`, site.url).href + '#collection',
-  url: new URL(`/product-category/${category.slug}/`, site.url).href,
-  name: category.name,
-  ...(category.metaDescription ? { description: category.metaDescription } : {}),
+  '@id': abs,
+  name: category.h1,
+  description: category.metaDescription,
+  url: abs,
+  isPartOf: { '@id': `${site.url}/#website` },
   mainEntity: {
     '@type': 'ItemList',
-    name: category.name,
     numberOfItems: items.length,
     itemListElement: items.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: p.name,
-      url: new URL(`/product/${p.slug}/`, site.url).href,
+      url: `${site.url}/product/${p.slug}/`,
     })),
   },
 };
+
+const faqSchema = category.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${abs}#faq`,
+      mainEntity: category.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+        },
+      })),
+    }
+  : null;
 ---
+
 <BaseLayout
-  title={category.metaTitle || `${category.name} - The Soap Packaging`}
+  title={category.metaTitle}
   description={category.metaDescription}
-  schema={[breadcrumbSchema(crumbs, site.url), collectionSchema]}
+  ogImage={category.image}
+  schema={[breadcrumbSchema(crumbs, site.url), collectionSchema, ...(faqSchema ? [faqSchema] : [])]}
+  pageType="category"
+  itemCategory={category.name}
 >
   <Breadcrumbs crumbs={crumbs} />
-  <div class="cat-hero">
+
+  <header class="container page-head">
     <h1>{category.h1}</h1>
-    <p class="cat-sub">WE MAKE A PACKAGING FROM Minimal PCS. CUSTOMIZED AND DESIGNED FOR YOUR PRODUCTS.</p>
-  </div>
+    <div class="prose cat-intro" set:html={category.intro} />
+  </header>
 
-  <section class="section container">
-    <div class="products-grid">
-      {items.map((p, i) => (
-        <ProductCard slug={p.slug} name={p.name} image={p.image} loading={i < 4 ? 'eager' : 'lazy'} />
-      ))}
+  <section class="section-tight container">
+    <h2 class="visually-hidden">Products in {category.name}</h2>
+    <div class="grid grid-4">
+      {items.map((p, i) => <ProductCard slug={p.slug} name={p.name} image={p.image} note={p.summary} eager={i < 4} />)}
     </div>
   </section>
 
-  <section class="section container">
-    <div class="cat-benefits">
-      {benefits.map((b) => (
-        <div>
-          <img {...responsive(b.img, 84, '84px')} alt="" width="84" height="84" loading="lazy" decoding="async" />
-          <h3>{b.title}</h3>
-          <p>{b.text}</p>
-        </div>
-      ))}
+  <section class="section band">
+    <div class="container cat-guide">
+      {
+        category.guidance.map((g) => (
+          <article>
+            <h2>{g.h}</h2>
+            <Fragment set:html={g.body} />
+          </article>
+        ))
+      }
     </div>
   </section>
 
-  <QuoteSection sourcePage={url} />
+  {
+    category.faqs.length > 0 && (
+      <section class="section container-narrow">
+        <h2>Questions about {category.name.toLowerCase()}</h2>
+        <FAQAccordion faqs={category.faqs} />
+      </section>
+    )
+  }
+
+  <FullQuoteForm sourcePage={url} heading={`Get a quote for ${category.name.toLowerCase()}`} />
   <FormScript />
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-6);
+  }
+  .cat-intro {
+    max-width: 72ch;
+  }
+  .cat-intro :global(p) {
+    font-size: var(--step-1);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .cat-intro :global(p + p) {
+    font-size: var(--step-0);
+  }
+
+  .cat-guide {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--sp-6) var(--sp-7);
+  }
+  .cat-guide h2 {
+    font-size: var(--step-2);
+  }
+  .cat-guide :global(p),
+  .cat-guide :global(li) {
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .cat-guide :global(table) {
+    min-width: 0;
+  }
+  .cat-guide :global(.table-scroll) {
+    margin-block: var(--sp-4) 0;
+  }
+</style>

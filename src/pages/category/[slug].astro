@@ -1,6 +1,15 @@
 ---
 import { responsive } from '@utils/img';
-// Blog category archives: /category/ideas/ and /category/information/
+/**
+ * Legacy WordPress blog taxonomy archives: /category/ideas/ and
+ * /category/information/.
+ *
+ * Search Console gives these 2 clicks and 40 impressions between them across
+ * twelve months, and neither targets an intent that /our-blog/ does not already
+ * serve. They stay reachable at 200 so the handful of old backlinks still land
+ * somewhere useful, but they are noindexed and excluded from the sitemap rather
+ * than kept as thin duplicate archives. Nothing on the site links to them.
+ */
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import { posts } from '@utils/data';
@@ -16,50 +25,59 @@ export function getStaticPaths() {
 }
 
 const { name, items } = Astro.props;
-const crumbs = [{ name: 'Home', url: '/' }, { name: 'Our Blog', url: '/our-blog/' }, { name }];
-
-// These archives listed their posts on the page but described nothing in
-// schema beyond a breadcrumb.
-const url = `${site.url}/category/${Astro.params.slug}/`;
-const collectionSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  '@id': `${url}#collection`,
-  name: `${name} Archives`,
-  url,
-  description: `All soap packaging articles filed under ${name} on The Soap Packaging blog.`,
-  isPartOf: { '@id': `${site.url}/#website` },
-  mainEntity: {
-    '@type': 'ItemList',
-    name,
-    numberOfItems: items.length,
-    itemListElement: items.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: p.title,
-      url: `${site.url}/${p.slug}/`,
-    })),
-  },
-};
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Guides', url: '/our-blog/' }, { name }];
 ---
+
 <BaseLayout
-  title={`${name} Archives - The Soap Packaging`}
-  description={`All soap packaging articles filed under ${name} on The Soap Packaging blog — guides, tips and inspiration for soap brands.`}
-  schema={[breadcrumbSchema(crumbs, site.url), collectionSchema]}
+  title={`${name} — Soap Packaging Guides`}
+  description={`Soap packaging articles filed under ${name}. The full library lives on the guides index.`}
+  schema={[breadcrumbSchema(crumbs, site.url)]}
+  noindex={true}
+  pageType="archive"
 >
   <Breadcrumbs crumbs={crumbs} />
-  <h1 class="page-title">{name}</h1>
-  <section class="section container">
-    <div class="posts-grid">
-      {items.map((p) => (
-        <a class="post-card" href={`/${p.slug}/`}>
-          {p.image && <img {...responsive(p.image.src, 400, '(max-width: 767px) 92vw, 400px')} alt={p.image.alt} width="400" height="267" loading="lazy" decoding="async" />}
-          <h3>{p.title}</h3>
-          <span class="post-meta">
-            {new Date(p.date.replace(' ', 'T')).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-          </span>
-        </a>
-      ))}
+
+  <header class="container page-head">
+    <h1>{name}</h1>
+    <p class="lede">
+      An older tag from the previous site. Everything we publish now lives on the
+      <a href="/our-blog/">soap packaging guides index</a>.
+    </p>
+  </header>
+
+  <section class="section-tight container">
+    <div class="grid grid-3">
+      {
+        items.map((p) => (
+          <a class="p-card" href={`/${p.slug}/`}>
+            {p.image && (
+              <div class="p-card-media">
+                <img
+                  {...responsive(p.image.src, 380, '(max-width: 600px) 92vw, 360px')}
+                  alt={p.image.alt}
+                  width="380"
+                  height="214"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="p-card-body">
+              <h2 class="p-card-title">{p.title}</h2>
+              <p class="p-card-note">{p.excerpt}</p>
+            </div>
+          </a>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-4);
+  }
+  .p-card-media {
+    aspect-ratio: 16 / 9;
+  }
+</style>

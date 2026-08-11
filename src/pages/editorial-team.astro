@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import { posts } from '@utils/data';
+import site from '@data/site.json';
+
+const url = '/editorial-team/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Editorial team' }];
+
+// This page exists because /author/admin/ was indexed and "admin" is not a
+// person. Rather than invent a byline, the guides are attributed to the team
+// that actually produces them and the review process is described plainly.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': `${site.url}${url}`,
+  name: 'The Soap Packaging Editorial Team',
+  url: `${site.url}${url}`,
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#organization` },
+};
+---
+
+<BaseLayout
+  title="Editorial Team and Content Policy | The Soap Packaging"
+  description="Who writes and reviews our soap packaging guides, how claims are checked, and how to tell us when something on the site is wrong."
+  schema={[breadcrumbSchema(crumbs, site.url), schema]}
+  pageType="about"
+>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <article class="container-narrow page-head prose">
+    <p class="eyebrow">About our content</p>
+    <h1>The Soap Packaging Editorial Team</h1>
+
+    <p class="lede">
+      Our guides are written and reviewed by the people who quote, prepare and check soap packaging
+      jobs — estimators and prepress staff rather than a marketing agency. We publish under a team
+      name because that is genuinely who produces them.
+    </p>
+
+    <h2>Why there is no author photograph</h2>
+    <p>
+      Until recently these articles carried the byline "admin", which is a WordPress default and
+      not a person. The honest options were to invent a writer or to describe the actual process.
+      We have taken the second. Nobody on this site has a fabricated biography, a stock headshot or
+      a made-up credential, and we would rather say that plainly than dress it up.
+    </p>
+
+    <h2>How a guide gets written</h2>
+    <ol>
+      <li>
+        A topic is chosen from questions buyers actually ask when they request a quote, or from
+        what people search for and do not find a straight answer to.
+      </li>
+      <li>
+        A draft is written against real production constraints — board grades we run, tolerances
+        we work to, and the things that genuinely go wrong on press.
+      </li>
+      <li>
+        Anyone quoting or preparing this kind of work reads it and corrects anything that does not
+        match how the job is actually done.
+      </li>
+      <li>
+        Claims that need evidence are either supported or removed. If we cannot substantiate
+        something, it does not go on the page.
+      </li>
+    </ol>
+
+    <h2>What we will not publish</h2>
+    <ul>
+      <li>Material claims we cannot evidence for the specific stock a run is made on — compostable, biodegradable, plastic-free, FSC-certified and recycled percentages all fall in this group.</li>
+      <li>Reviews, ratings or testimonials that are not from identifiable customers.</li>
+      <li>Turnaround times, minimum order quantities or shipping terms stated as universal when they are quoted per project.</li>
+      <li>Claims that packaging will increase your sales by a particular amount.</li>
+    </ul>
+
+    <h2>Corrections</h2>
+    <p>
+      If something here is wrong, tell us and we will fix it. Email
+      <a href={`mailto:${site.email}`} data-track="email">{site.email}</a> with the page and what is
+      inaccurate. Substantive corrections change the article's updated date; a typo fix does not.
+    </p>
+
+    <h2>Guides published so far</h2>
+    <p>There are {posts.length} articles in the library.</p>
+    <ul>
+      {posts.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--section-y);
+  }
+</style>

@@ -2,50 +2,123 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import ProductCard from '@components/ProductCard.astro';
-import QuoteSection from '@components/QuoteSection.astro';
 import FormScript from '@components/FormScript.astro';
-import { productsAlpha } from '@utils/data';
+import FullQuoteForm from '@components/FullQuoteForm.astro';
+import { categories, productBySlug, products, type Product } from '@utils/data';
 import site from '@data/site.json';
 
-const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shop' }];
+const url = '/shop/';
+const abs = new URL(url, site.url).href;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'All packaging' }];
 
-// Was a bare ItemList with no page owning it.
-const collectionSchema = {
+// Grouped by category rather than one flat wall of 23 cards. A product that
+// belongs to more than one category is shown under each — the canonical page is
+// the product's own URL either way.
+const groups = categories.map((c) => ({
+  category: c,
+  items: c.products.map((s) => productBySlug.get(s)).filter((p): p is Product => Boolean(p)),
+}));
+
+const listSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  '@id': new URL('/shop/', site.url).href + '#collection',
-  url: new URL('/shop/', site.url).href,
-  name: 'Shop',
-  description:
-    'Browse every custom soap box, soap label and bath bomb packaging product The Soap Packaging prints wholesale.',
+  '@id': abs,
+  name: 'Soap packaging supplies',
+  description: 'Every custom soap box, sleeve, wrapper, label and bath bomb pack we produce.',
+  url: abs,
   isPartOf: { '@id': `${site.url}/#website` },
   mainEntity: {
     '@type': 'ItemList',
-    name: 'Shop',
-    numberOfItems: productsAlpha.length,
-    itemListElement: productsAlpha.map((p, i) => ({
+    numberOfItems: products.length,
+    itemListElement: products.map((p, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: p.name,
-      url: new URL(`/product/${p.slug}/`, site.url).href,
+      url: `${site.url}/product/${p.slug}/`,
     })),
   },
 };
 ---
+
 <BaseLayout
-  title="Shop - The Soap Packaging"
-  description="Browse every custom soap box, soap label and bath bomb packaging product The Soap Packaging prints wholesale with free design support."
-  schema={[breadcrumbSchema(crumbs, site.url), collectionSchema]}
+  title="Soap Packaging Supplies — Every Box, Sleeve and Label"
+  description="All 23 custom soap packaging products in one place — boxes, sleeves, wrappers, labels and bath bomb packs, grouped by what they do."
+  schema={[breadcrumbSchema(crumbs, site.url), listSchema]}
+  pageType="shop"
+  itemCategory="All products"
 >
   <Breadcrumbs crumbs={crumbs} />
-  <h1 class="page-title">Shop</h1>
-  <section class="section container">
-    <div class="products-grid">
-      {productsAlpha.map((p, i) => (
-        <ProductCard slug={p.slug} name={p.name} image={p.image} categoryName={p.categoryName} loading={i < 4 ? 'eager' : 'lazy'} />
-      ))}
-    </div>
-  </section>
-  <QuoteSection sourcePage="/shop/" />
+
+  <header class="container page-head">
+    <h1>Soap Packaging Supplies</h1>
+    <p class="lede">
+      Everything we make for soap and bath brands, grouped by the job it does. All of it is cut
+      to your bar rather than sold in stock sizes, so treat each page as a starting specification
+      rather than a product listing.
+    </p>
+    <nav class="jump" aria-label="Jump to a section">
+      {groups.map((g) => <a href={`#${g.category.slug}`}>{g.category.name}</a>)}
+    </nav>
+  </header>
+
+  {
+    groups.map((g) => (
+      <section class="section-tight container" id={g.category.slug}>
+        <div class="group-head">
+          <h2>{g.category.name}</h2>
+          <a class="link-arrow" href={`/product-category/${g.category.slug}/`}>
+            About {g.category.name.toLowerCase()}
+          </a>
+        </div>
+        <div class="grid grid-4">
+          {g.items.map((p) => (
+            <ProductCard slug={p.slug} name={p.name} image={p.image} note={p.summary} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <FullQuoteForm sourcePage={url} heading="Tell us what you are packing" />
   <FormScript />
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: var(--sp-5) var(--sp-4);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-5);
+  }
+  .jump a {
+    padding: 0.35rem 0.85rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .jump a:hover {
+    border-color: var(--sage);
+    color: var(--sage-deep);
+  }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-5);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--border);
+  }
+  .group-head h2 {
+    font-size: var(--step-3);
+    margin: 0;
+  }
+</style>

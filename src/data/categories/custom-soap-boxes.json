@@ -1,0 +1,61 @@
+{
+ "slug": "custom-soap-boxes",
+ "name": "Custom Soap Boxes",
+ "metaTitle": "Custom Soap Boxes Wholesale, Printed to Your Size",
+ "metaDescription": "Custom soap boxes printed to your bar size in kraft, white or corrugated board. Tuck-end, window and rigid styles quoted per run.",
+ "h1": "Custom Soap Boxes",
+ "primaryQuery": "custom soap boxes",
+ "image": "/images/uploads/2023/10/Custom-Soap-Boxes.webp",
+ "intro": "<p>Every box on this page is cut to the bar you are selling rather than to a stock size, which is the whole point of ordering custom. Tell us the finished dimensions of a cured bar and we build a dieline around it.</p><p>What separates the styles below is mostly structure and board. A straight tuck end is the cheapest thing you can put a bar in and takes seconds to pack. A window box costs more and prints the same, but it lets a customer see the colour and swirl before they buy. A rigid gift box does not fold flat and costs several times as much per unit, which is only worth it when the box is part of the product. The rest of this page is about picking between them.</p>",
+ "products": [
+  "soap-bar-boxes",
+  "custom-kraft-soap-boxes",
+  "soap-boxes-with-window",
+  "white-soap-boxes",
+  "handmade-soap-boxes",
+  "luxury-soap-packaging",
+  "soap-gift-boxes",
+  "eco-friendly-soap-packaging",
+  "3x3x1-soap-boxes",
+  "bathroom-soap-boxes",
+  "christmas-soap-boxes",
+  "soap-display-boxes",
+  "round-soap-packaging"
+ ],
+ "guidance": [
+  {
+   "h": "Start with the bar, not the box",
+   "body": "<p>Measure a fully cured bar at its widest point on each axis. Cold-process soap keeps losing water for weeks after it is cut, so a bar measured on day three will be noticeably smaller by day thirty and a box built to the fresh figure will rattle.</p><p>We add roughly 1&ndash;2&nbsp;mm on length and width and 1&ndash;3&nbsp;mm on depth so the bar slides in without scraping the printed inside face. If your bars are hand-cut and vary across a batch, send the largest one you have and we will build the tolerance around that instead.</p>"
+  },
+  {
+   "h": "Board decides how your ink looks",
+   "body": "<p>Kraft is brown, uncoated and absorbent. Ink sinks into it, so every colour prints darker and softer than the file on your screen, and the only way to get a genuinely pale element is to lay down white ink first. It suits unbleached, botanical and cold-process ranges.</p><p>White SBS is clay-coated on the printing face. It holds photographic detail, fine type and an accurate brand colour. If your artwork has a gradient, a photograph or a Pantone you need to match, this is the stock.</p><p>E-flute corrugated adds a fluted inner wall for crush resistance. It is worth the extra thickness for heavy bars, multi-bar packs and anything you post directly to a customer.</p>"
+  },
+  {
+   "h": "Which style fits which shelf",
+   "body": "<div class=\"table-scroll\"><table><thead><tr><th>Style</th><th>Relative unit cost</th><th>Suits</th></tr></thead><tbody><tr><th scope=\"row\">Straight tuck end</th><td>Lowest</td><td>Everyday single bars, fast hand-packing</td></tr><tr><th scope=\"row\">Reverse tuck end</th><td>Low</td><td>Retail shelves, where the box must sit square</td></tr><tr><th scope=\"row\">Window box</th><td>Medium</td><td>Ranges sold on colour, swirl or inclusion</td></tr><tr><th scope=\"row\">Auto-lock bottom</th><td>Medium</td><td>Heavier bars and multi-bar packs</td></tr><tr><th scope=\"row\">Two-piece rigid</th><td>Highest</td><td>Gift sets and premium single bars</td></tr></tbody></table></div>"
+  },
+  {
+   "h": "What moves the price",
+   "body": "<p>Run length moves a soap box quote more than anything else on the spec. Die-cutting and press setup are one-off costs spread across the order, so the same box at 250 pieces and 5,000 pieces is a very different unit price. Print colours come next: one colour on kraft is materially cheaper than four-colour process plus a spot Pantone.</p><p>Finishing is where costs creep. Lamination, foil, embossing and a die-cut window each add a pass. Price starts from $0.30 per piece for large volume orders, and final pricing depends on size, material, printing and quantity. Our breakdown of <a href=\"/soap-packaging-costs-and-quote-factors/\">what actually drives a soap packaging quote</a> goes through each factor in order of impact.</p>"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What is the most common soap box size?",
+   "a": "<p>There is no standard, because bars are not standard. That said, a great many US handmade bars land near 3.5 &times; 2.5 &times; 1&nbsp;in, and the <a href=\"/product/3x3x1-soap-boxes/\">3x3x1 soap box</a> is a common size for square bars. Both are starting points, not defaults &mdash; we cut to whatever you measure.</p>"
+  },
+  {
+   "q": "Can I order soap boxes without printing?",
+   "a": "<p>Yes. Plain kraft or white cartons, die-cut to your size with no ink at all, are a normal order. Many makers start there and add a printed label to the front so the packaging can be reused across several scents.</p>"
+  },
+  {
+   "q": "Do the boxes arrive assembled?",
+   "a": "<p>Folding cartons ship flat and glued, so you pop them open and tuck the flaps. That is what keeps freight sensible &mdash; assembled boxes are mostly air. Rigid gift boxes are the exception and arrive made up, because they cannot fold flat.</p>"
+  },
+  {
+   "q": "How thick should the board be?",
+   "a": "<p>For a single bar, 14&ndash;18&nbsp;pt covers most jobs. Below 14&nbsp;pt a full-size box starts to feel flimsy in the hand; above 24&nbsp;pt you are paying for stiffness a soap bar does not need. Multi-bar packs and mailers are where corrugated earns its place. The <a href=\"/soap-box-materials-and-board-thickness-guide/\">board thickness guide</a> has the full comparison.</p>"
+  }
+ ]
+}

@@ -1,59 +1,152 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import menus from '@data/menus.json';
 import site from '@data/site.json';
 
 const currentPath = Astro.url.pathname;
-const isCurrent = (url: string) =>
-  url === '/' ? currentPath === '/' : currentPath.startsWith(url);
+const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentPath.startsWith(url));
 ---
+
 <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
 <div class="topbar">
   <div class="container">
-    <a class="topbar-pill" href={`mailto:${site.email}`}>{site.email}</a>
-    <a class="topbar-pill" href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a>
-    <div class="topbar-social">
-      <a href={site.social.facebook} aria-label="The Soap Packaging on Facebook" rel="noopener" target="_blank"><Icon name="facebook" size="14" /></a>
-      <a href={site.social.linkedin} aria-label="The Soap Packaging on LinkedIn" rel="noopener" target="_blank"><Icon name="linkedin" size="14" /></a>
-    </div>
+    <span class="topbar-note hide-mobile">Custom soap packaging for handmade, artisan and private-label brands</span>
+    <a href={`mailto:${site.email}`} data-track="email">{site.email}</a>
+    <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>
   </div>
 </div>
-<header class="site-header" id="site-header">
-  <div class="container">
+
+  <div class="container header-bar">
     <a href="/" class="site-logo" aria-label="The Soap Packaging — home">
-      <img src="/images/uploads/2023/10/Logo-The-Soap-Packaging.png" alt="The Soap Packaging" width="500" height="40" />
+      <Logo />
     </a>
+
+    {/* On desktop this wrapper is `display: contents` and the nav lays out as a
+        normal flex child. Below 1024px it becomes a fixed, viewport-sized
+        clipping shell, so the off-canvas drawer cannot widen the page. */}
+    <div class="nav-shell">
     <nav class="main-nav" aria-label="Main menu" id="main-nav">
+      <button class="nav-close btn-icon" id="nav-close" aria-label="Close menu" type="button">
+        <Icon name="xmark" size="20" />
+      </button>
       <ul>
         {menus.main.map((item) => (
           <li class={isCurrent(item.url) ? 'current' : ''}>
             <a href={item.url} aria-current={currentPath === item.url ? 'page' : undefined}>
               {item.title}
-              {'children' in item && item.children?.length ? <span class="nav-caret" aria-hidden="true">▾</span> : null}
+              {'children' in item && item.children?.length ? (
+                <span class="nav-caret" aria-hidden="true">
+                  <Icon name="chevron-down" size="9" />
+                </span>
+              ) : null}
             </a>
             {'children' in item && item.children?.length ? (
               <ul class="sub-menu">
                 {item.children.map((c) => (
                   <li><a href={c.url}>{c.title}</a></li>
                 ))}
+                {'allLabel' in item && item.allLabel ? (
+                  <li class="sub-menu-all"><a href={item.url}>{item.allLabel}</a></li>
+                ) : null}
               </ul>
             ) : null}
           </li>
         ))}
       </ul>
+      <a class="btn btn-primary btn-block hide-desktop" style="margin-top:1.5rem" href="/get-quote/" data-track="quote-cta">
+        Get a Quote
+      </a>
     </nav>
-    <a class="header-cta" href="/get-quote/">Request A Quote</a>
-    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
-      <Icon name="bars" size="22" />
+    </div>
+
+    <a class="btn btn-primary btn-sm header-cta" href="/get-quote/" data-track="quote-cta">Get a Quote</a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu" type="button">
+      <Icon name="bars" size="20" />
     </button>
   </div>
 </header>
+<div class="nav-backdrop" id="nav-backdrop"></div>
+
 <script>
-  const header = document.getElementById('site-header');
+  // Mobile drawer. The panel is a focus trap while open so a keyboard user
+  // cannot tab into the page behind it, and Escape closes it.
   const toggle = document.getElementById('nav-toggle');
-  toggle?.addEventListener('click', () => {
-    const open = header?.classList.toggle('nav-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  const closeBtn = document.getElementById('nav-close');
+  const backdrop = document.getElementById('nav-backdrop');
+  const nav = document.getElementById('main-nav');
+  let lastFocused: HTMLElement | null = null;
+
+  const setOpen = (open: boolean) => {
+    // The class lives on <body> because the backdrop sits outside the header.
+    document.body.classList.toggle('nav-open', open);
+    toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      lastFocused = document.activeElement as HTMLElement;
+      nav?.querySelector<HTMLElement>('a, button')?.focus();
+    } else {
+      lastFocused?.focus();
+    }
+  };
+
+  toggle?.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  backdrop?.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (!document.body.classList.contains('nav-open')) return;
+    if (e.key === 'Escape') {
+      setOpen(false);
+      return;
+    }
+    if (e.key !== 'Tab' || !nav) return;
+    const items = [...nav.querySelectorAll<HTMLElement>('a[href], button')].filter(
+      (el) => el.offsetParent !== null,
+    );
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
+
+  // Below 1024px the top-level entries are links to real category pages, so
+  // their submenus are always expanded rather than hidden behind a tap.
 </script>
+
+<style>
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .nav-caret {
+    display: inline-flex;
+    align-items: center;
+  }
+  /* The global stylesheet hides this above 1024px, but a scoped rule carries
+     the astro-cid attribute and therefore higher specificity — so the desktop
+     override has to live here alongside .btn-icon. */
+  @media (min-width: 1024px) {
+    .nav-close {
+      display: none;
+    }
+  }
+</style>

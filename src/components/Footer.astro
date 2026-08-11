@@ -1,33 +1,82 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import menus from '@data/menus.json';
 import site from '@data/site.json';
 const year = new Date().getFullYear();
 ---
+
 <footer class="site-footer">
   <div class="container footer-main">
-    <div>
-      <h2 class="footer-title">Company</h2>
+    <div class="footer-brand">
+      <a href="/" class="footer-logo" aria-label="The Soap Packaging — home"><Logo variant="light" /></a>
+      <p>
+        Custom printed boxes, sleeves, wrappers and labels made to order for soap and bath
+        brands. Every job is quoted against your bar size, artwork and run length.
+      </p>
+      <p style="margin-top:1rem">
+        <a class="btn btn-primary btn-sm" href="/get-quote/" data-track="quote-cta">Request a quote</a>
+      </p>
+    </div>
+
+    <nav aria-labelledby="footer-products">
+      <h2 class="footer-title" id="footer-products">Packaging</h2>
       <ul class="footer-menu">
-        {menus.footer.map((item) => (
+        {menus.footerProducts.map((item) => (
           <li><a href={item.url}>{item.title}</a></li>
         ))}
       </ul>
-    </div>
+    </nav>
+
+    <nav aria-labelledby="footer-resources">
+      <h2 class="footer-title" id="footer-resources">Resources</h2>
+      <ul class="footer-menu">
+        {menus.footerResources.map((item) => (
+          <li><a href={item.url}>{item.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-company">
+      <h2 class="footer-title" id="footer-company">Company</h2>
+      <ul class="footer-menu">
+        {menus.footerCompany.map((item) => (
+          <li><a href={item.url}>{item.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
     <div class="footer-contact">
-      <h2 class="footer-title mt-0" style="text-transform:none;font-size:0.95rem;">Contact Us</h2>
-      <p>Address: {site.address}</p>
-      <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <p>Phone: <a href={`tel:+1${site.phone.replace(/-/g, '')}`}><strong>{site.phone}</strong></a></p>
+      <h2 class="footer-title">Contact</h2>
+      <p>{site.address}</p>
+      <p>
+        <a href={`mailto:${site.email}`} data-track="email">{site.email}</a>
+      </p>
+      <p>
+        <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>
+      </p>
     </div>
   </div>
+
   <div class="footer-bottom">
     <div class="container">
-      <div style="display:flex;gap:18px;">
-        <a href={site.social.facebook} rel="noopener" target="_blank"><Icon name="facebook" size="13" /> FACEBOOK</a>
-        <a href={site.social.linkedin} rel="noopener" target="_blank"><Icon name="linkedin" size="13" /> LINKEDIN</a>
+      <div class="footer-social">
+        <a href={site.social.facebook} rel="noopener" target="_blank">
+          <Icon name="facebook" size="14" /> <span>Facebook</span>
+        </a>
+        <a href={site.social.linkedin} rel="noopener" target="_blank">
+          <Icon name="linkedin" size="14" /> <span>LinkedIn</span>
+        </a>
       </div>
-      <div class="footer-copy">@{year} - All Right Reserved. Designed and Developed by The Soap Packaging</div>
+      <div>© {year} The Soap Packaging. All rights reserved.</div>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+</style>

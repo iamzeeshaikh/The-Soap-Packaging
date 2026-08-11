@@ -1,12 +1,22 @@
 {
- "name": "The Soap Packaging",
- "url": "https://thesoappackaging.com",
- "phone": "503-358-0443",
- "email": "info@thesoappackaging.com",
- "address": "123 E San Carlos St Unit #43, San Jose, CA 95112, United States",
- "social": {
-  "facebook": "https://www.facebook.com/thesoappackaging",
-  "linkedin": "https://www.linkedin.com/company/thesoappackaging"
- },
- "logo": "/images/uploads/2023/10/Logo-The-Soap-Packaging.png"
+  "name": "The Soap Packaging",
+  "url": "https://thesoappackaging.com",
+  "phone": "503-358-0443",
+  "email": "info@thesoappackaging.com",
+  "address": "123 E San Carlos St Unit #43, San Jose, CA 95112, United States",
+  "addressParts": {
+    "street": "123 E San Carlos St Unit #43",
+    "city": "San Jose",
+    "region": "CA",
+    "postalCode": "95112",
+    "country": "US"
+  },
+  "tagline": "Custom soap packaging made to your bar size",
+  "social": {
+    "facebook": "https://www.facebook.com/thesoappackaging",
+    "linkedin": "https://www.linkedin.com/company/thesoappackaging"
+  },
+  "logo": "/logo-the-soap-packaging.png",
+  "priceFrom": "0.30",
+  "priceNote": "Price starts from $0.30 per piece for large volume orders. Final pricing depends on size, material, printing, and quantity."
 }

@@ -1,0 +1,262 @@
+---
+/**
+ * A rotatable soap carton built from six CSS 3D faces. No library, no canvas,
+ * no WebGL — about 2KB of CSS and 40 lines of script.
+ *
+ * Progressive enhancement, in order of what the visitor gets:
+ *   - no CSS 3D support        → the faces stack and the front face shows flat
+ *   - no JavaScript            → the box renders at its resting angle, static
+ *   - reduced motion requested → no idle spin; drag and buttons still work
+ *   - everything available     → drag, arrow keys, and a slow idle rotation
+ *
+ * The material and print colour are driven by CSS custom properties so the
+ * configurator can restyle the same element without re-rendering it.
+ */
+interface Props {
+  /** Shown centred on the front and side faces. */
+  label?: string;
+  idle?: boolean;
+  class?: string;
+}
+const { label = 'YOUR BRAND', idle = true, class: className = '' } = Astro.props;
+---
+
+<div class={`box3d-wrap ${className}`} data-box3d data-idle={idle ? 'true' : 'false'}>
+  <div class="box3d-stage">
+    <div
+      class="box3d"
+      role="img"
+      aria-label={`Rotating preview of a custom soap carton printed with ${label}`}
+      tabindex="0"
+    >
+      <span class="face front"><span class="brandmark">{label}</span></span>
+      <span class="face back"></span>
+      <span class="face right"><span class="brandmark side">{label}</span></span>
+      <span class="face left"></span>
+      <span class="face top"></span>
+      <span class="face bottom"></span>
+    </div>
+  </div>
+
+  <div class="box3d-controls">
+    <button type="button" data-spin="-1" aria-label="Rotate box left">←</button>
+    <button type="button" data-spin="1" aria-label="Rotate box right">→</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-box3d]').forEach((wrap) => {
+    const box = wrap.querySelector<HTMLElement>('.box3d');
+    if (!box) return;
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let y = -28;
+    let x = -14;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let raf = 0;
+
+    const apply = () => {
+      box.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
+    };
+    apply();
+
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      box.setPointerCapture(e.pointerId);
+      wrap.dataset.dragging = 'true';
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      y += (e.clientX - lastX) * 0.6;
+      x = Math.max(-70, Math.min(70, x - (e.clientY - lastY) * 0.4));
+      lastX = e.clientX;
+      lastY = e.clientY;
+      apply();
+    };
+    const onUp = (e: PointerEvent) => {
+      dragging = false;
+      box.releasePointerCapture?.(e.pointerId);
+      delete wrap.dataset.dragging;
+    };
+
+    box.addEventListener('pointerdown', onDown);
+    box.addEventListener('pointermove', onMove);
+    box.addEventListener('pointerup', onUp);
+    box.addEventListener('pointercancel', onUp);
+
+    box.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 45 : 15;
+      if (e.key === 'ArrowLeft') y -= step;
+      else if (e.key === 'ArrowRight') y += step;
+      else if (e.key === 'ArrowUp') x = Math.min(70, x + step);
+      else if (e.key === 'ArrowDown') x = Math.max(-70, x - step);
+      else return;
+      e.preventDefault();
+      apply();
+    });
+
+    wrap.querySelectorAll<HTMLButtonElement>('[data-spin]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        y += 45 * Number(btn.dataset.spin);
+        apply();
+      });
+    });
+
+    // Idle rotation. Suspended while dragging, while the tab is hidden, and
+    // whenever the element is off screen, so it costs nothing when unseen.
+    if (wrap.dataset.idle === 'true' && !reduced) {
+      let visible = false;
+      const tick = () => {
+        if (visible && !dragging && !document.hidden) {
+          y += 0.16;
+          apply();
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(tick);
+        if (!visible && raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      }).observe(wrap);
+    }
+  });
+</script>
+
+<style>
+  .box3d-wrap {
+    --box-w: 170px;
+    --box-h: 230px;
+    --box-d: 62px;
+    --board: #d9c4a9;
+    --board-dark: #c2ab8d;
+    --board-darker: #ad9678;
+    --print: #4a6350;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+
+  .box3d-stage {
+    perspective: 1100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--sp-6);
+  }
+
+  .box3d {
+    position: relative;
+    width: var(--box-w);
+    height: var(--box-h);
+    transform-style: preserve-3d;
+    transform: rotateX(-14deg) rotateY(-28deg);
+    cursor: grab;
+    touch-action: none;
+    filter: drop-shadow(0 24px 32px rgba(42, 39, 36, 0.22));
+  }
+  .box3d-wrap[data-dragging] .box3d {
+    cursor: grabbing;
+  }
+  .box3d:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 14px;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--board);
+    /* The board's own fibre, so the faces do not read as flat vector shapes. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23f)' opacity='0.16'/%3E%3C/svg%3E");
+    backface-visibility: hidden;
+  }
+
+  .front { transform: translateZ(calc(var(--box-d) / 2)); }
+  .back  { transform: rotateY(180deg) translateZ(calc(var(--box-d) / 2)); background: var(--board-dark); }
+  .right {
+    width: var(--box-d);
+    left: calc(50% - var(--box-d) / 2);
+    transform: rotateY(90deg) translateZ(calc(var(--box-w) / 2));
+    background: var(--board-dark);
+  }
+  .left {
+    width: var(--box-d);
+    left: calc(50% - var(--box-d) / 2);
+    transform: rotateY(-90deg) translateZ(calc(var(--box-w) / 2));
+    background: var(--board-dark);
+  }
+  .top {
+    height: var(--box-d);
+    top: calc(50% - var(--box-d) / 2);
+    transform: rotateX(90deg) translateZ(calc(var(--box-h) / 2));
+    background: var(--board-darker);
+  }
+  .bottom {
+    height: var(--box-d);
+    top: calc(50% - var(--box-d) / 2);
+    transform: rotateX(-90deg) translateZ(calc(var(--box-h) / 2));
+    background: var(--board-darker);
+  }
+
+  .brandmark {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-align: center;
+    color: var(--print);
+    padding: 0.35rem 0.6rem;
+    border-top: 1px solid var(--print);
+    border-bottom: 1px solid var(--print);
+    max-width: 80%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .brandmark.side {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+    border: 0;
+    border-left: 1px solid var(--print);
+    border-right: 1px solid var(--print);
+    max-height: 70%;
+  }
+
+  .box3d-controls {
+    display: flex;
+    gap: var(--sp-2);
+  }
+  .box3d-controls button {
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .box3d-controls button:hover {
+    border-color: var(--sage);
+  }
+
+  /* Without 3D transforms the faces would pile up; show the front one only. */
+  @supports not (transform-style: preserve-3d) {
+    .box3d { transform: none; filter: none; }
+    .face:not(.front) { display: none; }
+    .box3d-controls { display: none; }
+  }
+</style>

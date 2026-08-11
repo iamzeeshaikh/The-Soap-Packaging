@@ -1,6 +1,12 @@
 ---
 import { responsive } from '@utils/img';
 
+/**
+ * Product gallery. All frames are in the DOM and swapped by toggling `hidden`,
+ * which keeps the markup crawlable and means the first image is a normal LCP
+ * candidate. On phones the frames become a scroll-snap strip so a swipe works
+ * without any JavaScript at all; the thumbnails are the keyboard path.
+ */
 interface Img {
   src: string;
   alt: string;
@@ -13,55 +19,129 @@ interface Props {
 const { main, gallery, name } = Astro.props;
 const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
 ---
+
 <div class="gallery" data-gallery>
-  {all.length > 1 && (
-    <div class="gallery-thumbs" role="tablist" aria-label={`${name} images`}>
-      {all.map((img, i) => (
-        <button type="button" data-idx={i} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show image ${i + 1}: ${img.alt}`}>
-          <img
-            {...responsive(img.src, 76, '76px')}
-            alt=""
-            width="76"
-            height="76"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </button>
-      ))}
-    </div>
-  )}
-  <div class="gallery-main">
-    {all.map((img, i) => (
-      <img
-        {...responsive(img.src, 600, '(max-width: 767px) 92vw, 600px')}
-        alt={img.alt}
-        width="600"
-        height="600"
-        loading={i === 0 ? 'eager' : 'lazy'}
-        decoding="async"
-        fetchpriority={i === 0 ? 'high' : undefined}
-        style={i === 0 ? undefined : 'display:none'}
-        data-main-idx={i}
-      />
-    ))}
+  <div class="gallery-main" id="gallery-main">
+    {
+      all.map((img, i) => (
+        <img
+          {...responsive(img.src, 620, '(max-width: 767px) 92vw, 560px')}
+          alt={img.alt}
+          width="620"
+          height="620"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={i === 0 ? 'high' : undefined}
+          data-frame={i}
+          hidden={i !== 0}
+        />
+      ))
+    }
   </div>
+
+  {
+    all.length > 1 && (
+      <div class="gallery-thumbs" role="tablist" aria-label={`${name} images`}>
+        {all.map((img, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-idx={i}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls="gallery-main"
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <span class="visually-hidden">{`Image ${i + 1} of ${all.length}: ${img.alt}`}</span>
+            {/* Above the fold on every breakpoint and only a few KB each, so
+                these are eager — lazy-loading them delays the first paint of
+                the control without saving anything meaningful. */}
+            <img {...responsive(img.src, 72, '72px')} alt="" width="72" height="72" loading="eager" decoding="async" />
+          </button>
+        ))}
+      </div>
+    )
+  }
 </div>
-<div class="gallery-note">
-  These are the only samples; you can get your desired design by contacting us. We have a lot of
-  samples/Artwork/images/templates regarding your products.
-</div>
+
 <script>
-  document.querySelectorAll('[data-gallery]').forEach((g) => {
-    const thumbs = g.querySelectorAll<HTMLButtonElement>('.gallery-thumbs button');
-    const mains = g.querySelectorAll<HTMLImageElement>('[data-main-idx]');
-    thumbs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = btn.dataset.idx;
-        thumbs.forEach((b) => b.setAttribute('aria-current', b === btn ? 'true' : 'false'));
-        mains.forEach((m) => {
-          m.style.display = m.dataset.mainIdx === idx ? '' : 'none';
-        });
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+    const thumbs = [...g.querySelectorAll<HTMLButtonElement>('.gallery-thumbs button')];
+    const frames = [...g.querySelectorAll<HTMLImageElement>('[data-frame]')];
+    if (!thumbs.length) return;
+
+    const select = (idx: number, focus = false) => {
+      thumbs.forEach((b, i) => {
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        b.tabIndex = i === idx ? 0 : -1;
       });
+      frames.forEach((f, i) => {
+        f.hidden = i !== idx;
+      });
+      if (focus) thumbs[idx].focus();
+    };
+
+    thumbs.forEach((btn, i) => btn.addEventListener('click', () => select(i)));
+
+    // Roving tabindex: arrow keys move between thumbnails, Home/End jump.
+    g.querySelector('.gallery-thumbs')?.addEventListener('keydown', (e) => {
+      const key = (e as KeyboardEvent).key;
+      const current = thumbs.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+      let next = current;
+      if (key === 'ArrowRight' || key === 'ArrowDown') next = (current + 1) % thumbs.length;
+      else if (key === 'ArrowLeft' || key === 'ArrowUp') next = (current - 1 + thumbs.length) % thumbs.length;
+      else if (key === 'Home') next = 0;
+      else if (key === 'End') next = thumbs.length - 1;
+      else return;
+      e.preventDefault();
+      select(next, true);
     });
   });
 </script>
+
+<style>
+  .gallery-main {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gallery-thumbs {
+    display: flex;
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 2px;
+  }
+  .gallery-thumbs button {
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--dur-1) var(--ease);
+  }
+  .gallery-thumbs button:hover {
+    border-color: var(--border-strong);
+  }
+  .gallery-thumbs button[aria-selected='true'] {
+    border-color: var(--sage);
+    box-shadow: inset 0 0 0 1px var(--sage);
+  }
+  .gallery-thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
