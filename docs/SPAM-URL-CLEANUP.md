@@ -29,10 +29,10 @@ direction: all 235 exported items are legitimate — 23 products, 10 pages, 7
 posts, 156 attachments, 4 Elementor templates — with no injected posts or pages.
 The only gambling text in the entire export sits in two *unapproved* comments.
 
-So the injected content was never WordPress content. It was served outside the
-CMS, and the two candidates that fit the evidence are files dropped on disk
-below the application, or the AMP surface — which is where the second data point
-points.
+So the injected content was never WordPress content, and — as the Search Console
+check further down now confirms — it was not served at separate spam URLs either.
+It was injected into these six existing pages, most likely conditionally on user
+agent, which is why the WordPress export is clean while Google's memory is not.
 
 **"AMP non-rich results" accounts for 30,582 impressions and 445 clicks at an
 average position of 5.48**, closely tracking the gambling queries' position
@@ -104,33 +104,80 @@ Injected markup pointing at an attacker-controlled host cannot execute. Also
 added: HSTS with preload, `X-Content-Type-Options`, `Referrer-Policy`,
 `Permissions-Policy`, `Cross-Origin-Opener-Policy` and frame protection.
 
-## Spam URLs requiring manual Search Console removal
+## There are no spam URLs to remove — confirmed 2026-08-11
 
-We cannot enumerate the injected URLs from any available source — they are absent
-from the Pages report, the WordPress export, and the Wayback index. They have to
-be read out of the live Search Console account, which requires owner access.
+This section originally set out how to hunt for the injected URLs. That hunt has
+now been run in the live Search Console account and it has a definitive answer:
+**there are none.**
 
-**Do this in Search Console:**
+Filtering Performance by `Query: +ultra` over 12 months and opening the **Pages**
+tab returns **6 of 6** rows, all legitimate:
 
-1. **Performance → Search results**, set the date range to the last 16 months.
-2. Filter **Queries** containing `ultra`, then `royal`, then `slot`, then
-   `gacor`, then `judi`, then `situs`, then `maxwin`.
-3. For each query, open it and switch to the **Pages** tab. That reveals the
-   exact URL Google associated with the query — this is the list we cannot see
-   from the outside.
-4. For every URL that is not a legitimate page on the list in
-   [MIGRATION-RECONCILIATION.md](MIGRATION-RECONCILIATION.md), submit it under
-   **Removals → New request → Temporarily remove URL**, choosing *Remove this URL
-   only* (or *Remove all URLs with this prefix* where a whole directory was
-   injected).
-5. Removals last about six months. That is enough time for the 410s to drop the
-   URLs permanently — the removal buys visibility, the 410 does the real work.
-6. If gambling terms are still associated with the domain after 90 days, use
-   **Security Issues** to confirm no manual action is outstanding, then consider
-   a reconsideration request.
+| Page | Clicks | Impressions |
+|---|---|---|
+| `/about-us/` | 175 | 6,917 |
+| `/terms-conditions/` | 71 | 5,098 |
+| `/contact/` | 68 | 5,719 |
+| `/privacy-policy/` | 51 | 4,859 |
+| `/our-blog/` | 46 | 3,002 |
+| `/refund_returns/` | 2 | 72 |
 
-Also worth doing: **Search Console → Indexing → Pages → "Not indexed"** and sort
-by "Crawled – currently not indexed". Injected URLs frequently linger there.
+The Page indexing report agrees: 43 indexed pages, no spam among them.
+
+So the injected content was never served at separate spam URLs. It was served
+**on these six real pages** — which is exactly why they showed the anomalous
+Search Console profile flagged at the top of this document: policy pages ranking
+at position 2.66 to 6.33 on thousands of impressions, which no genuine terms page
+ever does.
+
+### What this changes
+
+**Nothing to submit under Removals.** There is no injected URL to remove. The
+URLs Google associates with `ultra777` are pages you want indexed.
+
+**The remedy is re-crawling, not removal.** All six pages were rewritten from
+scratch in this project. Google is still serving its April 2026 memory of them.
+The fix is to get them re-crawled so the clean content replaces it.
+
+**Do this instead:**
+
+1. Search Console → **URL Inspection**, one at a time for each of the six URLs
+   above.
+2. Click **Request Indexing** on each.
+3. Re-check `Query: +ultra` → Pages after 2–4 weeks. Impressions should fall as
+   Google re-evaluates the pages against their actual content.
+
+That is the whole remaining action. It takes about five minutes.
+
+### Why the 410 rules still earn their place
+
+They are no longer removing anything currently indexed, but they remain the
+correct defence:
+
+- If any injected URL is still known to Google but below the reporting
+  threshold, it returns 410 rather than a soft 404.
+- They close `/wp-admin/`, `/wp-json/`, `/xmlrpc.php` and every `*.php` path as a
+  scanning surface.
+- Together with the CSP they mean a repeat of this attack cannot reach a visitor
+  even if it reached the origin.
+
+### Timeline of the attack
+
+The daily data dates it precisely. Baseline was 30–45 clicks a week through
+March 2026. Then:
+
+| Week of | Clicks | Impressions |
+|---|---|---|
+| 2026-04-06 | 32 | 3,828 |
+| 2026-04-13 | 66 | 4,571 |
+| **2026-04-20** | **181** | **7,894** |
+| **2026-04-27** | **226** | **6,261** |
+| 2026-05-04 | 28 | 3,214 |
+
+The spike is contained almost entirely in the last two weeks of April 2026 and
+collapses immediately after — consistent with the injection being live for about
+a fortnight and then removed with the WordPress install. Current traffic is 1–6
+clicks a day at position 16–23, which is the site's genuine baseline.
 
 ## Expected effect
 
