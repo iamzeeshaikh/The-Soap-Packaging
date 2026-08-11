@@ -24,6 +24,28 @@ const fmt = (d: string) =>
 
 const mins = post.readingTime ?? readingTime(post.content);
 
+// Give every h2 an id and collect them into a contents list. Done here rather
+// than in the browser so the anchors exist for anyone arriving on a deep link,
+// and so the list is in the HTML for a crawler to read.
+const slugify = (s: string) =>
+  s
+    .replace(/<[^>]+>/g, '')
+    .toLowerCase()
+    .replace(/&[a-z]+;/g, ' ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const toc: { id: string; title: string }[] = [];
+const seenIds = new Set<string>();
+const content = post.content.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (_m, attrs = '', inner) => {
+  const title = String(inner).replace(/<[^>]+>/g, '').trim();
+  let id = slugify(title) || `section-${toc.length + 1}`;
+  while (seenIds.has(id)) id = `${id}-${toc.length + 1}`;
+  seenIds.add(id);
+  toc.push({ id, title });
+  return `<h2 id="${id}"${attrs || ''}>${inner}</h2>`;
+});
+
 // Two commercially relevant products per article, chosen in the post data
 // rather than generated, so the link is about the reader's next step.
 const related = ((post as Post & { relatedProducts?: string[] }).relatedProducts ?? [])
@@ -65,26 +87,29 @@ const articleSchema = {
   pageType="article"
   preloadImage={post.image ? preloadSrc(post.image.src, 800) : undefined}
 >
+  <div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
+
   <Breadcrumbs crumbs={crumbs} />
 
-  <header class="container-narrow post-head">
-    <h1>{post.title}</h1>
-    <p class="lede">{post.excerpt}</p>
-    <p class="post-meta">
-      <a href="/editorial-team/">The Soap Packaging Editorial Team</a>
-      <span aria-hidden="true">·</span>
-      <time datetime={iso}>{fmt(iso)}</time>
-      {
-        updatedIso && updatedIso !== iso && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>Updated <time datetime={updatedIso}>{fmt(updatedIso)}</time></span>
-          </>
-        )
-      }
-      <span aria-hidden="true">·</span>
-      <span>{mins} min read</span>
-    </p>
+  <header class="post-head">
+    <div class="container-narrow">
+      <p class="eyebrow"><a href="/our-blog/">{post.categoryName ?? 'Guides'}</a></p>
+      <h1>{post.title}</h1>
+      <p class="post-lede">{post.excerpt}</p>
+      <div class="post-meta">
+        <span class="pm-by">
+          <span class="pm-mark" aria-hidden="true">TSP</span>
+          <a href="/editorial-team/">The Soap Packaging Editorial Team</a>
+        </span>
+        <span class="pm-chip"><time datetime={iso}>{fmt(iso)}</time></span>
+        {
+          updatedIso && updatedIso !== iso && (
+            <span class="pm-chip">Updated <time datetime={updatedIso}>{fmt(updatedIso)}</time></span>
+          )
+        }
+        <span class="pm-chip">{mins} min read</span>
+      </div>
+    </div>
   </header>
 
   {
@@ -94,7 +119,7 @@ const articleSchema = {
           {...responsive(post.image.src, 820, '(max-width: 860px) 92vw, 820px')}
           alt={post.image.alt}
           width="820"
-          height="461"
+          height="546"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -103,7 +128,23 @@ const articleSchema = {
     )
   }
 
-  <article class="container-narrow prose post-body" set:html={post.content} />
+  <div class="container post-layout">
+    {
+      toc.length >= 3 && (
+        <aside class="post-toc" aria-labelledby="toc-heading">
+          <p class="toc-title" id="toc-heading">On this page</p>
+          <nav>
+            <ol>
+              {toc.map((t) => (
+                <li><a href={`#${t.id}`}>{t.title}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      )
+    }
+    <article class="prose post-body" set:html={content} />
+  </div>
 
   {
     related.length > 0 && (
@@ -130,39 +171,153 @@ const articleSchema = {
   </section>
 
   <FormScript />
+
+  <script>
+    // Reading progress. Measured against the article, not the document, so the
+    // bar reaches the end when the reading does rather than at the footer.
+    const bar = document.getElementById('read-bar');
+    const article = document.querySelector<HTMLElement>('.post-body');
+    if (bar && article) {
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const start = article.offsetTop;
+        const span = article.offsetHeight - window.innerHeight * 0.5;
+        const done = (window.scrollY - start) / Math.max(span, 1);
+        bar.style.transform = `scaleX(${Math.min(Math.max(done, 0), 1)})`;
+      };
+      addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      }, { passive: true });
+      addEventListener('resize', update, { passive: true });
+      update();
+    }
+
+    // Highlight the contents entry for whatever heading is currently on screen.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.post-toc a')];
+    if (links.length) {
+      const byId = new Map(links.map((a) => [a.getAttribute('href')!.slice(1), a]));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            links.forEach((a) => a.classList.remove('is-current'));
+            byId.get(e.target.id)?.classList.add('is-current');
+          }
+        },
+        { rootMargin: '-80px 0px -70% 0px' },
+      );
+      byId.forEach((_a, id) => {
+        const h = document.getElementById(id);
+        if (h) observer.observe(h);
+      });
+    }
+  </script>
 </BaseLayout>
 
 <style>
+  /* A hairline at the very top that fills as the article is read. */
+  .read-progress {
+    position: fixed; inset: 0 0 auto; height: 3px; z-index: 60;
+    background: transparent; pointer-events: none;
+  }
+  .read-progress span {
+    display: block; height: 100%; width: 100%; transform: scaleX(0);
+    transform-origin: 0 50%; background: linear-gradient(90deg, var(--teal), var(--green));
+  }
+
   .post-head {
-    padding-block: var(--sp-5) var(--sp-5);
+    padding-block: 30px 22px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
   }
+  .post-head .eyebrow { margin-bottom: 10px; }
+  /* Both of these are standalone links rather than links inside a sentence, so
+     WCAG 2.2 target size applies to them and 14px of line box is not enough. */
+  .post-head .eyebrow a {
+    display: inline-flex; align-items: center; min-height: 24px;
+    color: var(--teal-dark); text-decoration: none;
+  }
+  .pm-by a { display: inline-flex; align-items: center; min-height: 26px; }
   .post-head h1 {
-    font-size: var(--step-4);
+    font-size: clamp(1.7rem, 1.1rem + 2.4vw, 2.6rem); line-height: 1.18; margin: 0 0 14px;
   }
-  .post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: var(--step--1);
-    color: var(--ink-2);
-    margin-bottom: 0;
+  .post-lede {
+    font-size: 1.06rem; line-height: 1.65; color: var(--ink-2); max-width: 62ch; margin: 0 0 20px;
   }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .pm-by { display: inline-flex; align-items: center; gap: 9px; font-size: 0.85rem; }
+  /* The editorial team has no photograph, and inventing one would be worse than
+     a monogram that says what it is. */
+  .pm-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--teal); color: #fff;
+    font-family: var(--font-heading); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .pm-chip {
+    font-size: 0.75rem; color: var(--ink-2); background: #fff;
+    border: 1px solid var(--border); border-radius: 20px; padding: 4px 11px;
+  }
+
+  .post-hero { margin-top: 26px; }
+  /* Contain rather than cover: most of these are square product renders, and
+     cropping them to a banner cuts the box in half. Capped so a square image
+     does not turn the hero into a 780px block of grey. */
   .post-hero img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
+    display: block; width: 100%; max-width: 720px; margin-inline: auto;
+    aspect-ratio: 16 / 9; object-fit: contain;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
   }
-  .post-body {
-    padding-block: var(--sp-6) var(--section-y);
+
+  /* Contents beside the article on wide screens, above it on narrow ones. */
+  .post-layout {
+    display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 74ch);
+    gap: 46px; justify-content: center; align-items: start;
+    padding-block: 34px var(--section-y);
   }
+  @media (max-width: 1000px) {
+    .post-layout { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 74ch; }
+  }
+
+  .post-toc { position: sticky; top: 22px; order: -1; }
+  @media (max-width: 1000px) {
+    .post-toc {
+      position: static; margin-bottom: 30px; padding: 18px 20px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    }
+  }
+  .toc-title {
+    font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px;
+  }
+  .post-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+  .post-toc li { margin: 0; counter-increment: toc; }
+  .post-toc a {
+    display: block; padding: 6px 0 6px 14px; font-size: 0.84rem; line-height: 1.45;
+    color: var(--ink-2); text-decoration: none;
+    border-left: 2px solid var(--border);
+    transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+  }
+  .post-toc a:hover { color: var(--ink); border-left-color: var(--ink-3); }
+  .post-toc a.is-current {
+    color: var(--teal-dark); border-left-color: var(--teal); font-weight: 600;
+  }
+
+  .post-body { padding-block: 0; font-size: 1.02rem; }
+  .post-body :global(p) { line-height: 1.75; }
+  /* Opening paragraph reads as the lead-in rather than as body copy. */
+  .post-body :global(> p:first-child) { font-size: 1.1rem; color: var(--ink); }
   .post-body :global(h2) {
-    margin-top: var(--sp-7);
+    margin-top: 46px; font-size: 1.55rem; scroll-margin-top: 26px;
   }
-  .post-body :global(h3) {
-    margin-top: var(--sp-6);
-  }
-  .post-body :global(table) {
-    min-width: 0;
+  .post-body :global(h3) { margin-top: 32px; font-size: 1.15rem; }
+  .post-body :global(table) { min-width: 0; }
+  .post-body :global(ul), .post-body :global(ol) { line-height: 1.75; }
+  .post-body :global(li + li) { margin-top: 8px; }
+  .post-body :global(blockquote) {
+    margin: 28px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--teal);
+    font-size: 1.06rem; color: var(--ink); font-style: normal;
   }
 </style>

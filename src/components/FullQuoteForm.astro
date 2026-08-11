@@ -13,14 +13,16 @@ interface Props {
   sourcePage: string;
   productName?: string;
   heading?: string;
-  /** Shown beside the form. Defaults to the stacked-cartons shot. */
+  /** Shown beside the form. Defaults to the range shot — four different sleeve
+   *  and wrap treatments in one frame, which answers "can you make what I
+   *  want" better than a photograph of a single carton does. */
   image?: string;
 }
 const {
   sourcePage,
   productName,
   heading = 'Ready To Get Packaging? Get Your Free Quote',
-  image = '/images/uploads/2023/10/luxury-soap-packaging.webp',
+  image = '/images/uploads/2023/10/custom-luxury-soap-packaging.webp',
 } = Astro.props;
 
 const materials = [
@@ -54,14 +56,17 @@ const units = ['Inches', 'Centimetres', 'Millimetres'];
         unsure about can be left blank — we will come back with options.
       </p>
       <p class="small muted">{site.priceNote}</p>
-      <img
-        {...responsive(image, 320, '(max-width: 767px) 80vw, 320px')}
-        alt="Printed soap cartons produced by The Soap Packaging"
-        width="320"
-        height="320"
-        loading="lazy"
-        decoding="async"
-      />
+      <figure class="quote-shot">
+        <img
+          {...responsive(image, 480, '(max-width: 900px) 92vw, 460px')}
+          alt="Four printed soap sleeves and wraps from one range, laid out together"
+          width="1200"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>One specification, several treatments &mdash; send yours and we will quote the set.</figcaption>
+      </figure>
     </div>
 
     <form
@@ -227,7 +232,15 @@ const units = ['Inches', 'Centimetres', 'Millimetres'];
   @media (max-width: 900px) { .quote-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
   .quote-left h2 { font-size: 1.7rem; }
   .quote-left p { font-size: 0.92rem; }
-  .quote-left img { max-width: min(320px, 100%); height: auto; margin: 20px auto 0; display: block; }
+  /* Full column width rather than a 320px square floating in a wide gap. */
+  .quote-shot { margin: 24px 0 0; }
+  .quote-shot img {
+    width: 100%; height: auto; display: block; border-radius: 12px;
+    border: 1px solid var(--border); box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  }
+  .quote-shot figcaption {
+    margin-top: 10px; font-size: 0.8rem; color: var(--ink-2); line-height: 1.5;
+  }
 
   .fq-form {
     background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--teal);

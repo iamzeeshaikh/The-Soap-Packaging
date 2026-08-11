@@ -77,7 +77,9 @@ const SHOT = {
 const at10 = (n) => `${P10}${n}.webp`;
 const at11 = (n) => `${P11}${n}.webp`;
 const banner = `${P11}soap-boxes-banner.webp`;
-const sleeveIdeas = '/images/uploads/2025/11/6-Eco-Friendly-Soap-Sleeve-Packaging-Ideas.webp';
+// NOTE: 2025/11/6-Eco-Friendly-Soap-Sleeve-Packaging-Ideas.webp is deliberately
+// not used here. It is an AI-generated image and the brand names printed on the
+// sleeves are nonsense words — legible, and embarrassing, at gallery size.
 
 // Six shots per product, most representative first — that one becomes the main
 // frame and the Product schema image.
@@ -89,14 +91,14 @@ const SETS = {
   '3x3x1-soap-boxes': ['bar-of-soap-packaging', 'homemade-soap-packaging', 'luxury-soap-packaging', 'kraft-soap-boxes', 'homemade-soap-wrappers', 'Soap-Boxes'].map(at10),
   'handmade-soap-boxes': ['Handmade-Soap-boxes', 'handcrafted-soap-packaging', 'Handmade-Soap-Packaging', 'custom-Soap-packaging', 'Soap-packaging', 'wholesale-custom-Soap-Boxes'].map(at10),
   'luxury-soap-packaging': ['luxury-soap-packaging', 'luxury-soap-boxes', 'custom-luxury-soap-boxes.png', 'custom-luxury-soap-packaging', 'gift-soap-boxes', 'soap-gift-boxes'].map(at10),
-  'eco-friendly-soap-packaging': [at10('eco-friendly-soap-packaging'), at10('eco-friendly-soap-boxes'), at10('soap-packaging-eco-friendly'), at10('custom-eco-friendly-soap-boxes-packaging'), at10('kraft-soap-boxes-wholesale'), sleeveIdeas],
+  'eco-friendly-soap-packaging': [at10('eco-friendly-soap-packaging'), at10('eco-friendly-soap-boxes'), at10('soap-packaging-eco-friendly'), at10('custom-eco-friendly-soap-boxes-packaging'), at10('kraft-soap-boxes-wholesale'), at10('Soap-packaging')],
   'soap-display-boxes': [at10('custom-soap-gift-boxes'), at10('handcrafted-soap-packaging'), at11('How-to-design-ideal-custom-soap-boxes'), at11('What-kind-of-boxes-should-we-use-for-soap-packaging_'), at10('luxury-soap-packaging'), at10('eco-friendly-soap-packaging')],
   'soap-gift-boxes': ['gift-soap-boxes', 'soap-gift-boxes', 'soap-gift-packaging', 'custom-soap-gift-boxes', 'custom-soap-sleeves', 'handcrafted-soap-packaging'].map(at10),
   'christmas-soap-boxes': ['gift-soap-boxes', 'soap-gift-packaging', 'custom-soap-sleeves', 'luxury-soap-packaging', 'soap-gift-boxes', 'custom-soap-gift-boxes'].map(at10),
-  'soap-sleeve-packaging': [at10('soap-sleeve-packaging'), at10('soap-sleeve-boxes'), at10('cardboard-soap-sleeves'), sleeveIdeas, at10('Handmade-Soap-Packaging'), at10('soap-bar-boxes')],
+  'soap-sleeve-packaging': [at10('soap-sleeve-packaging'), at10('soap-sleeve-boxes'), at10('cardboard-soap-sleeves'), at10('custom-luxury-soap-packaging'), at10('Handmade-Soap-Packaging'), at10('soap-bar-boxes')],
   'custom-soap-wrappers': [at10('custom-soap-wrappers'), at10('soap-wrapping-paper'), at10('soap-bar-packaging'), at11('bathroom-soap-boxes'), at10('bar-soap-wrappers'), at10('Handmade-Soap-boxes')],
   'round-soap-packaging': [at11('round-soap-packaging'), at10('soap-packaging-eco-friendly'), banner, at10('white-soap-boxes-with-window'), at11('What-Options-to-Customize-the-Soap-Boxes'), at10('soap-sleeve-boxes')],
-  'bathroom-soap-boxes': [at11('bathroom-soap-boxes'), at10('soap-sleeve-packaging'), at10('soap-bar-packaging'), at10('soap-wrapping-paper'), at10('Handmade-Soap-Packaging'), sleeveIdeas],
+  'bathroom-soap-boxes': [at11('bathroom-soap-boxes'), at10('soap-sleeve-packaging'), at10('soap-bar-packaging'), at10('soap-wrapping-paper'), at10('Handmade-Soap-Packaging'), at10('custom-soap-wrappers')],
   'soap-bar-labels': [at10('Handmade-Soap-boxes'), at10('wholesale-custom-Soap-Boxes'), at10('soap-bar-boxes'), at10('Handmade-Soap-Packaging'), at10('soap-sleeve-packaging'), at10('bar-soap-wrappers')],
   'white-soap-labels': ['white-soap-box-with-window', 'white-soap-boxes', 'custom-soap-boxes-with-window', 'custom-white-soap-boxes', 'Handmade-Soap-boxes', 'wholesale-custom-Soap-Boxes'].map(at10),
   'homemade-soap-labels': ['wholesale-custom-Soap-Boxes', 'Handmade-Soap-boxes', 'custom-Soap-packaging', 'Handmade-Soap-Packaging', 'soap-wrapping-paper', 'soap-bar-packaging'].map(at10),

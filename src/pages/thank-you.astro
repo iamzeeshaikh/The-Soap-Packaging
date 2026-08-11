@@ -1,57 +1,222 @@
 ---
-import ContentPage from '@layouts/ContentPage.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/Icon.astro';
+import { responsive } from '@utils/img';
 import site from '@data/site.json';
+
+/**
+ * The page a visitor lands on after a quote request goes through. It is the
+ * only page on the site where the visitor has already converted, so it does no
+ * selling — it confirms what happened, says what happens next, and gives them
+ * somewhere useful to go instead of a dead end.
+ */
+
+const steps = [
+  {
+    icon: 'check',
+    title: 'Someone reads the specification',
+    body: 'A person works out what is missing. If a dimension or a quantity is needed before a sensible price can be given, we will ask rather than guess.',
+  },
+  {
+    icon: 'comments-dollar',
+    title: 'You get a price and a dieline',
+    body: 'A price against your run length, with the flat template showing where artwork sits, where the board folds and where the glue tab lands.',
+  },
+  {
+    icon: 'palette',
+    title: 'Artwork is checked against it',
+    body: 'If you sent files, they are placed on the dieline and we tell you about anything that will not reproduce cleanly — before it is printed, not after.',
+  },
+];
+
+const reading = [
+  {
+    url: '/how-to-measure-a-soap-bar-for-custom-packaging/',
+    title: 'Measuring a soap bar',
+    note: 'The single most common reason a first order does not fit.',
+  },
+  {
+    url: '/soap-packaging-costs-and-quote-factors/',
+    title: 'What drives a packaging quote',
+    note: 'Why quantity moves the number more than anything else on the spec.',
+  },
+  {
+    url: '/how-to-prepare-artwork-for-custom-soap-boxes/',
+    title: 'Preparing artwork',
+    note: 'How to get files right before the proof stage rather than after.',
+  },
+];
 ---
 
-<ContentPage
+<BaseLayout
   title="Request Received | The Soap Packaging"
   description="Your soap packaging request has been received."
-  h1="Your request has been sent"
-  lede="It has reached our quoting team, and a confirmation of what you sent is on its way to your inbox."
   noindex={true}
-  stickyCta={false}
+  pageType="thank-you"
 >
-  <h2>What happens next</h2>
-  <ol>
-    <li>
-      Someone reads your specification and works out what is missing. If a dimension or a quantity
-      is needed before a sensible price can be given, we will ask rather than guess.
-    </li>
-    <li>
-      You get a price against your run length, along with a dieline — the flat template showing
-      where artwork sits, where the board folds and where the glue tab lands.
-    </li>
-    <li>
-      If you sent artwork, it is checked against that dieline and we will tell you about anything
-      that will not reproduce cleanly.
-    </li>
-  </ol>
+  <section class="ty-hero">
+    <div class="container">
+      <span class="ty-tick" aria-hidden="true"><Icon name="check" size="34" /></span>
+      <h1>Your request has been sent</h1>
+      <p class="ty-lede">
+        It has reached our quoting team, and a confirmation of what you sent is on its way to your
+        inbox.
+      </p>
+      <p class="ty-sub">If it is not there in a few minutes, check the spam folder before resending.</p>
+    </div>
+  </section>
 
-  <h2>If you need to add something</h2>
-  <p>
-    Reply to the confirmation email rather than sending a second request — it keeps everything on
-    one thread and reaching the same person. That is also the easiest way to attach artwork you
-    did not have to hand, or to correct a dimension.
-  </p>
-  <p>
-    If it is urgent, call <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>
-    or email <a href={`mailto:${site.email}`} data-track="email">{site.email}</a> and mention that
-    you have already submitted a request.
-  </p>
+  <section class="section-tight container">
+    <div class="section-head center">
+      <p class="eyebrow">What happens next</p>
+      <h2 class="mt-0">Three things, in this order</h2>
+    </div>
+    <ol class="ty-steps">
+      {
+        steps.map((s, i) => (
+          <li class="ty-step">
+            <span class="ty-step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ty-step-i" aria-hidden="true"><Icon name={s.icon} size="20" /></span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-  <h2>Worth reading while you wait</h2>
-  <ul>
-    <li>
-      <a href="/how-to-measure-a-soap-bar-for-custom-packaging/">Measuring a soap bar</a> — the
-      single most common reason a first order does not fit.
-    </li>
-    <li>
-      <a href="/soap-packaging-costs-and-quote-factors/">What drives a packaging quote</a> — why
-      quantity moves the number more than anything else on the spec.
-    </li>
-    <li>
-      <a href="/how-to-prepare-artwork-for-custom-soap-boxes/">Preparing artwork</a> — how to get
-      files right before the proof stage rather than after.
-    </li>
-  </ul>
-</ContentPage>
+  <section class="section container">
+    <div class="ty-add">
+      <div>
+        <h2 class="mt-0">Need to add something?</h2>
+        <p>
+          Reply to the confirmation email rather than sending a second request — it keeps everything
+          on one thread and reaching the same person. That is also the easiest way to attach artwork
+          you did not have to hand, or to correct a dimension.
+        </p>
+        <p class="ty-actions">
+          <a class="btn btn-teal" href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">
+            Call {site.phone}
+          </a>
+          <a class="btn btn-secondary" href={`mailto:${site.email}`} data-track="email">Email us</a>
+        </p>
+        <p class="small muted mb-0">
+          If it is urgent, mention on the call that you have already submitted a request.
+        </p>
+      </div>
+      <figure class="ty-shot">
+        <img
+          {...responsive('/images/uploads/2023/10/handcrafted-soap-packaging.webp', 420, '(max-width: 860px) 92vw, 420px')}
+          alt="A kraft mailer box packed with four coloured soap bars"
+          width="1200"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">While you wait</p>
+        <h2 class="mt-0">The three guides that save the most time</h2>
+      </div>
+      <div class="ty-read">
+        {
+          reading.map((r) => (
+            <a class="ty-card" href={r.url}>
+              <h3>{r.title}</h3>
+              <p>{r.note}</p>
+              <span class="ty-card-go" aria-hidden="true">Read it <Icon name="chevron-down" size="11" /></span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="ty-back">
+        Or go back to <a href="/shop/">the full range of soap packaging</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ty-hero {
+    position: relative; overflow: hidden; text-align: center;
+    padding: 54px 0 46px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .ty-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(55% 80% at 50% 0%, rgb(97 206 112 / 0.16) 0%, transparent 62%),
+      radial-gradient(45% 70% at 85% 100%, rgb(0 172 193 / 0.12) 0%, transparent 60%);
+  }
+  .ty-hero > .container { position: relative; }
+  /* The tick is the whole message; everything else is detail. */
+  .ty-tick {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 72px; height: 72px; border-radius: 50%; margin-bottom: 18px;
+    color: #fff; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    box-shadow: 0 8px 24px rgb(97 206 112 / 0.42);
+  }
+  .ty-hero h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.3rem); }
+  .ty-lede { max-width: 56ch; margin: 0 auto; font-size: 1.02rem; color: var(--ink); line-height: 1.65; }
+  .ty-sub { max-width: 56ch; margin: 10px auto 0; font-size: 0.86rem; color: var(--ink-3); }
+
+  .ty-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+    gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: none;
+  }
+  .ty-step {
+    position: relative; margin: 0; padding: 26px 22px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  }
+  .ty-step-n {
+    font-family: var(--font-heading); font-weight: 700; font-size: 0.72rem;
+    letter-spacing: 0.12em; color: var(--teal);
+  }
+  .ty-step-i {
+    display: flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 12px; margin: 10px 0 14px;
+    background: rgb(0 172 193 / 0.1); color: var(--teal-dark);
+  }
+  .ty-step h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .ty-step p { margin: 0; font-size: 0.9rem; color: var(--ink-2); line-height: 1.65; }
+
+  .ty-add {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 34px; align-items: center;
+  }
+  @media (max-width: 860px) { .ty-add { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+  .ty-add p { font-size: 0.94rem; line-height: 1.7; }
+  .ty-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 10px; }
+  .ty-shot { margin: 0; }
+  .ty-shot img {
+    width: 100%; height: auto; display: block; border-radius: 14px;
+    border: 1px solid var(--border); box-shadow: 0 10px 28px rgb(0 0 0 / 0.09);
+  }
+
+  .ty-read {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px;
+  }
+  .ty-card {
+    display: block; padding: 24px 22px; background: #fff; text-decoration: none;
+    border: 1px solid var(--border); border-radius: 12px;
+    transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease),
+      transform var(--dur-2) var(--ease);
+  }
+  .ty-card:hover {
+    border-color: var(--teal); transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgb(0 0 0 / 0.08);
+  }
+  .ty-card h3 { font-size: 1.02rem; margin: 0 0 8px; color: var(--heading); }
+  .ty-card p { margin: 0 0 14px; font-size: 0.88rem; color: var(--ink-2); line-height: 1.6; }
+  .ty-card-go {
+    display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading);
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--teal-dark);
+  }
+  .ty-card-go :global(svg) { transform: rotate(-90deg); }
+  .ty-back { text-align: center; margin: 26px 0 0; font-size: 0.9rem; color: var(--ink-2); }
+</style>

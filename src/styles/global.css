@@ -389,7 +389,10 @@ legend { padding: 0; font-family: var(--font-heading); font-size: 1.2rem; font-w
 .site-header { background: var(--red); position: relative; z-index: 100; }
 .site-header .header-bar { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 .site-logo { display: flex; align-items: center; flex-shrink: 0; min-height: 24px; }
-.site-logo img { width: 250px; max-width: calc(100vw - 130px); height: auto; display: block; }
+.site-logo img { width: 300px; max-width: calc(100vw - 130px); height: auto; display: block; }
+/* Below the point where the nav still fits beside a 300px wordmark, step it
+   back rather than let the menu wrap onto a second row. */
+@media (max-width: 1220px) { .site-logo img { width: 250px; } }
 
 .nav-shell { display: contents; }
 .main-nav { display: flex; align-items: center; margin-left: auto; min-width: 0; flex: 1 1 auto; justify-content: flex-end; }
