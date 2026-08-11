@@ -554,12 +554,12 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
   .product-benefits > div { flex: 0 1 140px; }
 }
 
-/* Gallery: thumbnails down the left, active frame on the right */
-.gallery { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: start; }
-.gallery-thumbs { display: flex; flex-direction: column; gap: 8px; overflow: visible; margin: 0; padding: 0; }
+/* Gallery: one large frame with the thumbnail strip underneath */
+.gallery { display: block; }
+.gallery-thumbs { display: flex; flex-direction: row; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; padding: 0; }
 .gallery-thumbs button {
-  width: 76px; height: 76px; border: 1px solid var(--border); background: #fff;
-  padding: 2px; cursor: pointer; flex: 0 0 auto; border-radius: 0;
+  width: 88px; height: 88px; border: 1px solid var(--border); background: #fff;
+  padding: 3px; cursor: pointer; flex: 0 0 auto; border-radius: 0;
 }
 .gallery-thumbs button[aria-selected='true'] { border-color: var(--teal); box-shadow: none; }
 .gallery-thumbs button:hover { border-color: var(--teal); }
@@ -569,10 +569,10 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
   aspect-ratio: auto; overflow: visible;
 }
 .gallery-main img { width: 100%; height: auto; object-fit: contain; }
+.product-short-lead { font-family: var(--font-heading); font-size: 1.02rem; font-weight: 600; color: var(--heading); margin: 0 0 10px; line-height: 1.5; }
 .gallery-note { background: var(--grey-bg, var(--surface-2)); font-size: 0.85rem; padding: 14px 16px; margin-top: 14px; }
 @media (max-width: 480px) {
-  .gallery { grid-template-columns: 1fr; }
-  .gallery-thumbs { flex-direction: row; overflow-x: auto; order: 2; }
+  .gallery-thumbs { flex-wrap: nowrap; overflow-x: auto; }
 }
 
 .buy-facts { margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
@@ -588,6 +588,25 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
 .tabs-nav { justify-content: center; margin-top: 40px; flex-wrap: wrap; }
 .tab-panel { padding: 26px 0; }
 .tab-panel > section + section { margin-top: 26px; }
+
+/* Specification sheet — two pairs per row, so it fills the column instead of
+   leaving a 450px gutter beside a 2-column table. */
+.spec-intro { font-size: 0.9rem; color: var(--ink-2); margin: 0 0 18px; }
+.spec-sheet {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px; margin: 0; border-top: 1px solid var(--border);
+}
+.spec-row {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.spec-row dt {
+  font-family: var(--font-heading); font-weight: 700; font-size: 0.82rem;
+  color: var(--heading); margin: 0; line-height: 1.45;
+}
+.spec-row dd { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.55; }
+@media (max-width: 900px) { .spec-sheet { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media (max-width: 480px) { .spec-row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 
 /* Why choose */
 .why-tsp { text-align: center; }

@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat and glued"
+  },
+  {
+   "label": "Shade variation",
+   "value": "Slight differences between mill batches are normal"
+  },
+  {
+   "label": "Ink behaviour",
+   "value": "Absorbed into the fibre; colours print darker and softer"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; avoid type below 6 pt on uncoated stock"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Does kraft work for a premium product?",
    "a": "<p>It can, with the right finishing. Gold or copper foil on brown kraft is a strong, restrained combination that reads as considered rather than cheap. See <a href=\"/product/luxury-soap-packaging/\">luxury soap packaging</a> for the finishing options.</p>"
+  },
+  {
+   "q": "Why does my logo look darker on kraft than on screen?",
+   "a": "<p>Because the board is brown and the ink is translucent. Every colour picks up some of the substrate, so a mid tone reads deeper and a pale tone reads muddy. Designing with that in mind &mdash; fewer, stronger colours &mdash; is what makes kraft look intentional rather than compromised.</p>"
+  },
+  {
+   "q": "Can I get a white box that still looks natural?",
+   "a": "<p>Uncoated white SBS is the closest. It has the matte, papery surface of kraft without the brown, so artwork reproduces accurately while the pack still feels unbleached rather than glossy.</p>"
+  },
+  {
+   "q": "Is kraft board recycled?",
+   "a": "<p>Not by definition. Kraft describes the pulping process, not the fibre source &mdash; it can be virgin, recycled or a blend. If recycled content matters to you, ask for recycled cardstock specifically and request the mill certificate.</p>"
+  },
+  {
+   "q": "Does kraft protect soap better than white board?",
+   "a": "<p>No. At the same thickness they perform the same. The perception comes from kraft being common in corrugated shipping material, which is a different product entirely.</p>"
+  },
+  {
+   "q": "Can kraft boxes be laminated?",
+   "a": "<p>Yes, matte lamination on kraft is a popular combination. It deepens the brown and adds scuff resistance, and it ends the pack's straightforward kerbside recyclability &mdash; which is often the reason kraft was chosen.</p>"
+  },
+  {
+   "q": "What thickness should I order?",
+   "a": "<p>16&nbsp;pt for most single bars, 18&nbsp;pt for heavier bars or if you are cutting a window. Above 24&nbsp;pt you are buying stiffness soap does not need.</p>"
   }
  ],
  "image": {

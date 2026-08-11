@@ -67,6 +67,30 @@
   {
    "label": "Also available",
    "value": "Wrap-around window across front and side"
+  },
+  {
+   "label": "Film",
+   "value": "Clear PET or acetate patch, where a filmed window is specified"
+  },
+  {
+   "label": "Minimum clearance",
+   "value": "6 mm between the window edge and any crease"
+  },
+  {
+   "label": "Artwork",
+   "value": "Laid out on the supplied dieline with the window marked"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof showing the window position before press"
+  },
+  {
+   "label": "Ingredient panel",
+   "value": "Rear panel"
+  },
+  {
+   "label": "Barcode",
+   "value": "Flat side panel with a clear quiet zone"
   }
  ],
  "faqs": [
@@ -89,6 +113,30 @@
   {
    "q": "Do window boxes cost much more?",
    "a": "<p>The window adds a die and, if filmed, a patching operation and a material. On a short run the die is the noticeable cost; on a long run it spreads to very little. The alternative to compare it against is <a href=\"/product/white-soap-boxes/\">a plain printed carton</a> with a photograph on the front.</p>"
+  },
+  {
+   "q": "Does the film add much to the cost?",
+   "a": "<p>It adds a material and a patching pass, so it is a real line on the quote rather than a rounding error &mdash; but on a run of a few thousand it spreads thin. The die for the opening is the larger one-off cost on a short run.</p>"
+  },
+  {
+   "q": "Can the window be on the side instead of the front?",
+   "a": "<p>Yes, and a wrap-around opening across the front and one side looks striking. It removes more material, so expect to move up a couple of points of board or accept a filmed patch to hold the panel rigid.</p>"
+  },
+  {
+   "q": "Will dust get in through an open window?",
+   "a": "<p>Some, over time on a shelf. For a bar that turns over quickly it is rarely an issue; for slow-moving stock or a dusty retail environment, film is the answer.</p>"
+  },
+  {
+   "q": "What shape can the window be?",
+   "a": "<p>Anything a die can cut. Rounded rectangles and circles cost the same as each other because the die is a one-off either way. Intricate shapes cost more to cut and more to keep clean over a long run, so simple outlines are the safer choice.</p>"
+  },
+  {
+   "q": "Does a window box still stack on a shelf?",
+   "a": "<p>Yes, provided the opening stays under about half the panel and 6&nbsp;mm clear of the creases. Beyond that the front flexes under the weight of boxes above it.</p>"
+  },
+  {
+   "q": "Can I add a window to a design you have already made for me?",
+   "a": "<p>It needs a new dieline and a new die, so it is a new tooling cost rather than a change to the existing job. If a window is even a possibility, it is much cheaper to plan it into the first order.</p>"
   }
  ],
  "image": {

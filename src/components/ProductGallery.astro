@@ -2,13 +2,11 @@
 import { responsive } from '@utils/img';
 
 /**
- * Product gallery in the site's original arrangement: a column of thumbnails
- * down the left, the active frame on the right.
+ * Product gallery: one large frame with the thumbnails in a strip underneath.
  *
- * All frames are in the DOM and swapped by toggling `hidden`, which keeps the
- * markup crawlable and lets the first image be a normal LCP candidate. The
- * thumbnails are a tablist with roving tabindex, so arrow keys move between
- * them.
+ * Every frame is in the DOM and swapped by toggling `hidden`, so the markup
+ * stays crawlable and the first image is a normal LCP candidate. The thumbnails
+ * are a tablist with roving tabindex, so arrow keys move between them.
  */
 interface Img {
   src: string;
@@ -24,6 +22,24 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
 ---
 
 <div class="gallery" data-gallery>
+  <div class="gallery-main" id="gallery-main">
+    {
+      all.map((img, i) => (
+        <img
+          {...responsive(img.src, 620, '(max-width: 767px) 92vw, 560px')}
+          alt={img.alt}
+          width="620"
+          height="620"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={i === 0 ? 'high' : undefined}
+          data-frame={i}
+          hidden={i !== 0}
+        />
+      ))
+    }
+  </div>
+
   {
     all.length > 1 && (
       <div class="gallery-thumbs" role="tablist" aria-label={`${name} images`}>
@@ -38,30 +54,12 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
           >
             <span class="visually-hidden">{`Image ${i + 1} of ${all.length}: ${img.alt}`}</span>
             {/* Above the fold and only a few KB each, so these are eager. */}
-            <img {...responsive(img.src, 72, '72px')} alt="" width="72" height="72" loading="eager" decoding="async" />
+            <img {...responsive(img.src, 88, '88px')} alt="" width="88" height="88" loading="eager" decoding="async" />
           </button>
         ))}
       </div>
     )
   }
-
-  <div class="gallery-main" id="gallery-main">
-    {
-      all.map((img, i) => (
-        <img
-          {...responsive(img.src, 620, '(max-width: 767px) 92vw, 520px')}
-          alt={img.alt}
-          width="620"
-          height="620"
-          loading={i === 0 ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchpriority={i === 0 ? 'high' : undefined}
-          data-frame={i}
-          hidden={i !== 0}
-        />
-      ))
-    }
-  </div>
 </div>
 
 <script>
@@ -72,8 +70,8 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
 
     // A lazy image inside a display:none frame is never fetched, so the first
     // click on a thumbnail would show an empty box while the file downloaded.
-    // The moment a visitor shows intent, every remaining frame starts loading,
-    // at low priority so it never competes with the page's own LCP image.
+    // The moment a visitor shows intent, the rest start loading — at low
+    // priority, so they never compete with the page's own LCP image.
     let warmed = false;
     const warm = () => {
       if (warmed) return;
@@ -103,7 +101,6 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
 
     thumbs.forEach((btn, i) => btn.addEventListener('click', () => select(i)));
 
-    // Roving tabindex: arrow keys move between thumbnails, Home/End jump.
     strip?.addEventListener('keydown', (e) => {
       const key = (e as KeyboardEvent).key;
       const current = thumbs.findIndex((b) => b.getAttribute('aria-selected') === 'true');

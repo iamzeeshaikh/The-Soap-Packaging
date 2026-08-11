@@ -67,6 +67,22 @@
   {
    "label": "Assembly",
    "value": "Ships flat and glued"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -89,6 +105,30 @@
   {
    "q": "Can I get the same box for a round bar?",
    "a": "<p>A square carton will hold a round bar, but it will move inside it. <a href=\"/product/round-soap-packaging/\">Round soap packaging</a> covers the formats that actually fit.</p>"
+  },
+  {
+   "q": "Can you make 3x3x1 in kraft?",
+   "a": "<p>Yes, and it is the most common request at this size. Kraft, white SBS and recycled cardstock are all available in the same dieline.</p>"
+  },
+  {
+   "q": "Is a window possible on a square face?",
+   "a": "<p>Yes. Keep it 6&nbsp;mm clear of every crease and move to 18&nbsp;pt board, because a square panel with an opening in it flexes more than a taller one would.</p>"
+  },
+  {
+   "q": "What if my bar is 3 x 3 x 1.25?",
+   "a": "<p>Then that is what we cut to. The dieline is built from your measurement, so a quarter inch of extra depth is simply a different template, not a different product.</p>"
+  },
+  {
+   "q": "Does a square box waste more board?",
+   "a": "<p>Slightly, depending on how it nests on the press sheet. If your dimensions have any flexibility, say so &mdash; occasionally a couple of millimetres improves the layout enough to matter.</p>"
+  },
+  {
+   "q": "How should I lay out artwork on a square panel?",
+   "a": "<p>Off-centre usually reads better than centred, and the 1&nbsp;inch side panels are a good home for the brand name so the square face can carry a single mark.</p>"
+  },
+  {
+   "q": "Can I use this size for two thin bars?",
+   "a": "<p>Yes, stacked, if the combined depth fits. Send the measurement of the pair together rather than doubling one bar &mdash; they rarely stack to exactly twice the height.</p>"
   }
  ],
  "image": {

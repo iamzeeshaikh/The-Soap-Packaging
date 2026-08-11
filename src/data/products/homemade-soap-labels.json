@@ -71,6 +71,22 @@
   {
    "label": "Safe margin",
    "value": "3 mm from the trim edge"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Will you print from a design I made in Canva?",
    "a": "<p>Usually. Export as a PDF at the correct size with 3&nbsp;mm bleed, and we will check it before print. Where the file will not hold up we will tell you what needs changing rather than printing it anyway.</p>"
+  },
+  {
+   "q": "What is the cheapest way to label a dozen scents?",
+   "a": "<p>One order, twelve designs. Digital printing carries multiple designs through a single run at little or no extra cost, so twelve orders of 100 is far more expensive than one order of 1,200.</p>"
+  },
+  {
+   "q": "Can I supply artwork from Canva?",
+   "a": "<p>Usually. Export a PDF at the correct size with 3&nbsp;mm bleed. We check it before print and tell you if anything will not reproduce &mdash; low-resolution logos are the common problem.</p>"
+  },
+  {
+   "q": "How do I keep the range looking like a range?",
+   "a": "<p>Fix the layout and vary one element. Brand, format, ingredient panel position and type all stay identical; only the scent name and a colour block change. It reads as a family on a market table and makes reprints trivial.</p>"
+  },
+  {
+   "q": "Do I need a barcode?",
+   "a": "<p>Only if you sell through a retailer that scans. Direct and market sales do not need one. If you might go wholesale later, leave a flat area free for it now rather than redesigning then.</p>"
+  },
+  {
+   "q": "What size label suits a standard bar?",
+   "a": "<p>For a 3.5 &times; 2.5&nbsp;in bar, a front label around 2 &times; 1.5&nbsp;in leaves a generous border. Send your bar dimensions and we will suggest a size that sits square.</p>"
+  },
+  {
+   "q": "Can labels go straight onto the soap without a box?",
+   "a": "<p>Yes, and for market selling that is often all you need. Bear in mind a bare labelled bar photographs poorly next to boxed competitors, which matters once you sell online.</p>"
   }
  ],
  "image": {

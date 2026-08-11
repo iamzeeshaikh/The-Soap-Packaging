@@ -143,7 +143,10 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
     </div>
 
     <div>
-      <p class="product-short">{product.summary}</p>
+      <p class="product-short-lead">{product.summary}</p>
+      {/* The opening paragraph of the description, so the buy box actually
+          introduces the product instead of carrying a single line. */}
+      <div class="product-short" set:html={product.intro.split('</p>')[0] + '</p>'} />
 
       <dl class="buy-facts">
         <div>
@@ -199,22 +202,21 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
       }
     </div>
 
-    <div class="tab-panel prose" id="panel-specifications" role="tabpanel" aria-labelledby="tab-specifications" hidden>
-      <div class="table-scroll">
-        <table>
-          <caption>{product.name} — what we can produce</caption>
-          <tbody>
-            {
-              product.specs.map((row) => (
-                <tr>
-                  <th scope="row">{row.label}</th>
-                  <td>{row.value}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
+    <div class="tab-panel" id="panel-specifications" role="tabpanel" aria-labelledby="tab-specifications" hidden>
+      <p class="spec-intro">
+        What we can produce for {product.name.toLowerCase()}. Anything not listed is usually
+        still possible — ask when you request a quote.
+      </p>
+      <dl class="spec-sheet">
+        {
+          product.specs.map((row) => (
+            <div class="spec-row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
     {

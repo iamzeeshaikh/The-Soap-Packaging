@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Ships flat"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Can a display double as a shipper?",
    "a": "<p>Sometimes &mdash; a shelf-ready design that ships full and is opened to become the display. It needs to be specified that way from the start, and it constrains the shape. Mention it at quote stage.</p>"
+  },
+  {
+   "q": "How fast should a display be to assemble?",
+   "a": "<p>Under thirty seconds, without instructions. The person building it is busy and has not read anything &mdash; anything that needs a diagram ends up in the stockroom.</p>"
+  },
+  {
+   "q": "Can the header be changed without a new display?",
+   "a": "<p>Yes, if you order the header as a separate printed card that slots in. It costs a little more per unit and lets you refresh the message without reprinting the tray.</p>"
+  },
+  {
+   "q": "Will a display hold up in a damp shop?",
+   "a": "<p>Corrugated softens in sustained damp. For a bathroom-adjacent or outdoor market setting, specify a laminated liner and expect to replace units more often than in a dry shop.</p>"
+  },
+  {
+   "q": "What is the best capacity for a counter unit?",
+   "a": "<p>Twelve to twenty-four bars. Size it to what sells before someone refills &mdash; a half-empty large display looks worse than a full small one.</p>"
+  },
+  {
+   "q": "Can you make a floor-standing display?",
+   "a": "<p>That is a different structure with its own engineering, and it needs heavier board and a weighted base. Tell us the height and load and we will quote it as a separate item.</p>"
+  },
+  {
+   "q": "Do displays ship inside the product carton?",
+   "a": "<p>They can, as a shelf-ready design that arrives full and is opened to become the display. It has to be specified that way from the start because it constrains the shape.</p>"
   }
  ],
  "image": {

@@ -67,6 +67,22 @@
   {
    "label": "Assembly",
    "value": "Ships flat and glued"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -89,6 +105,30 @@
   {
    "q": "Does white board cost more than kraft?",
    "a": "<p>They are broadly comparable at the same thickness. The bigger cost driver is what each stock lets you avoid: pale artwork on kraft needs a white underbase, which white board does not.</p>"
+  },
+  {
+   "q": "Will a photograph print well on white board?",
+   "a": "<p>On coated white, yes &mdash; that is what it is for. On uncoated white a photograph softens slightly as ink absorbs, which some brands prefer and some do not.</p>"
+  },
+  {
+   "q": "Can I match a specific brand colour?",
+   "a": "<p>Closely, with a PMS spot reference on coated white. That is the most accurate combination available; anything else on this site will drift further from the swatch.</p>"
+  },
+  {
+   "q": "Does white board show fingerprints?",
+   "a": "<p>Uncoated white shows handling marks readily. Matte lamination is the usual answer where boxes sit on a shelf being picked up.</p>"
+  },
+  {
+   "q": "Is white or kraft better for a gift range?",
+   "a": "<p>Neither by default. White with a foil detail reads clean and modern; kraft with the same foil reads warm and natural. It is a brand decision, not a quality one.</p>"
+  },
+  {
+   "q": "Can I leave large areas unprinted?",
+   "a": "<p>Yes, and on white it usually looks better than filling them. An unprinted area is the stock itself, so it is perfectly even &mdash; something a printed flat colour rarely is.</p>"
+  },
+  {
+   "q": "What thickness suits a heavier bar?",
+   "a": "<p>18&nbsp;pt over about 140&nbsp;g. Beyond 24&nbsp;pt you are paying for stiffness the product does not need; if transit is the concern, corrugated does more.</p>"
   }
  ],
  "image": {

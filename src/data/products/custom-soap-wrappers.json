@@ -75,6 +75,22 @@
   {
    "label": "Delivery",
    "value": "Flat sheets, guillotined and banded"
+  },
+  {
+   "label": "Fold pattern",
+   "value": "Side flaps in, then top and bottom folded over"
+  },
+  {
+   "label": "Overlap",
+   "value": "Approximately 15 mm at the rear seam"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof plus a flat template for test folding"
+  },
+  {
+   "label": "Grain direction",
+   "value": "Set on the dieline so folds crease rather than crack"
   }
  ],
  "faqs": [
@@ -97,6 +113,30 @@
   {
    "q": "Can I use one wrapper design for several scents?",
    "a": "<p>That is the most economical way to run a range. Print one wrapper carrying the brand, then apply a small per-scent sticker on the back seam. You buy the expensive item once and vary the cheap one.</p>"
+  },
+  {
+   "q": "What weight of paper folds best?",
+   "a": "<p>Between 80 and 120&nbsp;gsm. Below that the wrapper tears at the fold and feels flimsy; above it the paper resists creasing and the corners stay rounded, which makes the pack look unfinished.</p>"
+  },
+  {
+   "q": "Can I print a QR code on a wrapper?",
+   "a": "<p>Yes, on a flat area away from the folds. A code that lands across a crease will not scan reliably. Tell us where you want it and we will position it on the dieline clear of the fold lines.</p>"
+  },
+  {
+   "q": "How long does hand-wrapping take?",
+   "a": "<p>Around ten to fifteen seconds a bar once you have the rhythm, which is a thousand bars in about four hours. Worth timing yourself on twenty before committing to a large run &mdash; a simpler fold pattern and a sticker seal both speed it up materially.</p>"
+  },
+  {
+   "q": "Will the wrapper stay closed on its own?",
+   "a": "<p>No. Paper has no memory, so the overlap needs a sticker, a belly band or a glue tab. Most small producers use a branded sticker, because it doubles as the place to put the scent name and batch code.</p>"
+  },
+  {
+   "q": "Can you print on both sides?",
+   "a": "<p>Yes, and on a wrapper it earns its cost more than on most packs. The sheet is opened out to reach the bar, so the inside face is genuinely read &mdash; it is where ingredients and directions usually go, keeping the outside clean for the brand.</p>"
+  },
+  {
+   "q": "Do wrappers work for round or oval soap?",
+   "a": "<p>Better than anything else does. Paper conforms to a curve where a rigid pack cannot, which is why irregular and moulded shapes are usually wrapped rather than boxed.</p>"
   }
  ],
  "image": {

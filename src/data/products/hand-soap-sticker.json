@@ -71,6 +71,22 @@
   {
    "label": "Supply",
    "value": "Rolls for applicators, or sheets"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "What size should a pump bottle label be?",
    "a": "<p>Measure the circumference where the label will sit. Either keep it to about a third of that for a front label, or wrap it fully with a 10&nbsp;mm overlap. Send us the bottle dimensions and we will lay it out.</p>"
+  },
+  {
+   "q": "Will the label survive a dishwasher-adjacent sink?",
+   "a": "<p>Vinyl and polypropylene handle splashing and detergent for the life of a bottle. Sustained immersion is a different matter, and no self-adhesive label is designed for it.</p>"
+  },
+  {
+   "q": "Can you print a label for a pump bottle collar?",
+   "a": "<p>Yes, though the usable area is smaller than it looks once the curve and the collar are accounted for. Send the bottle dimensions and we will lay it out to fit.</p>"
+  },
+  {
+   "q": "Do you supply refill-pouch labels too?",
+   "a": "<p>Yes. Run them in the same order as the bottle labels so the colour matches, even though the stocks differ.</p>"
+  },
+  {
+   "q": "What adhesive works on PET and HDPE bottles?",
+   "a": "<p>A permanent acrylic suited to those surfaces. Tell us which plastic your bottles are so the right one is specified rather than assumed.</p>"
+  },
+  {
+   "q": "Why do my labels lift after a week?",
+   "a": "<p>Usually the label is too wide for the bottle's curve, or it was applied to a surface that was not clean and dry. Narrowing it or moving to a full wrap normally solves it.</p>"
+  },
+  {
+   "q": "Can the same artwork work on bars and bottles?",
+   "a": "<p>The design can, but the label cannot &mdash; different shapes, different stocks. Print them together and they read as one range while each suits its own container.</p>"
   }
  ],
  "image": {

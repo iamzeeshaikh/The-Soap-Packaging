@@ -71,6 +71,22 @@
   {
    "label": "Ingredient panel",
    "value": "Back of a wrap-around, or a separate rear label"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Do you print clear labels?",
    "a": "<p>Yes, on clear polypropylene. Bear in mind that process inks are translucent, so a clear label on a dark bar will show the bar through pale artwork unless a white underbase is printed first.</p>"
+  },
+  {
+   "q": "How soon after cutting can I label?",
+   "a": "<p>Once the bar is cured and dry to the touch &mdash; four to six weeks for cold process. Applying earlier is the usual reason edges lift a fortnight later, after the boxes are packed.</p>"
+  },
+  {
+   "q": "Do you die-cut to any shape?",
+   "a": "<p>Yes, with its own die. Rectangles and rounded rectangles cut on standard tooling and cost least; a bespoke outline is a one-off cost worth carrying only when the shape is part of the brand.</p>"
+  },
+  {
+   "q": "Can I have a matte label that still shows fine detail?",
+   "a": "<p>Coated stock with a matte laminate gives you the ink holdout of a coated surface without the sheen. It costs more than a varnish and handles better.</p>"
+  },
+  {
+   "q": "What is the safe margin on a label?",
+   "a": "<p>Keep type and logos at least 3&nbsp;mm inside the trim. Both roll and sheet cutting move slightly, and artwork sitting tight to the edge produces labels that look shaved down one side.</p>"
+  },
+  {
+   "q": "Will the adhesive damage the soap?",
+   "a": "<p>No. Permanent acrylic adhesive sits on the surface and peels away with the label. What it will not do is hold on a bar that is still releasing moisture.</p>"
+  },
+  {
+   "q": "Can you match a label to a box we already have?",
+   "a": "<p>Yes, if you send a physical sample and a Pantone reference. Printing both together on the next order matches far more closely than matching to something printed months ago on different stock.</p>"
   }
  ],
  "image": {

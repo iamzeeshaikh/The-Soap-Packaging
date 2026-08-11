@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Rigid ships assembled; cartons and inserts ship flat"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "When should I order for the holidays?",
    "a": "<p>Earlier than a plain carton, because rigid construction and custom insert dies both add steps. Give us your in-hand date at quote stage rather than after artwork.</p>"
+  },
+  {
+   "q": "Can I mix bar sizes in one set?",
+   "a": "<p>Yes, with a cavity cut for each. Send every item's dimensions, including the tallest, since that one sets the depth of the whole box.</p>"
+  },
+  {
+   "q": "Is a lift-off lid better than a hinged one?",
+   "a": "<p>Lift-off is the gift standard and costs less. A hinged lid needs more construction and is worth it mainly where the box is meant to be reused for storage.</p>"
+  },
+  {
+   "q": "What holds bars apart inside the box?",
+   "a": "<p>A die-cut board insert with a wall between each cavity. Two bars touching will scuff each other in transit and look untidy when the lid comes off.</p>"
+  },
+  {
+   "q": "Can the box double as the shipper?",
+   "a": "<p>Only if it is specified in corrugated from the start. A rigid gift box posted bare arrives with dented corners &mdash; pack it inside a mailer or build it in E-flute.</p>"
+  },
+  {
+   "q": "How far in advance should seasonal sets be ordered?",
+   "a": "<p>Earlier than a plain carton. Rigid construction, fitted inserts and foil dies each add a step, and they all land in the weeks when every printer is busiest.</p>"
+  },
+  {
+   "q": "Is printing the inside of the lid worth it?",
+   "a": "<p>On a gift box, more than any exterior finish. It is the first surface a recipient sees and it costs one extra pass on press.</p>"
   }
  ],
  "image": {

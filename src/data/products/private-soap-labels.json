@@ -71,6 +71,22 @@
   {
    "label": "Reorder",
    "value": "Quoted against the stored specification"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Can we get unbranded labels as backup stock?",
    "a": "<p>Yes, and it is usually cheap to add to an existing order. It is a practical hedge against a branded run arriving later than a production slot.</p>"
+  },
+  {
+   "q": "Can you hold stock for scheduled releases?",
+   "a": "<p>Ask at quote stage. What is workable depends on the run and the storage involved, so it is answered per account rather than as a standing offer.</p>"
+  },
+  {
+   "q": "How do we lock a colour across suppliers?",
+   "a": "<p>Specify a Pantone reference, not a CMYK build, and put it on the spec sheet. A build shifts between presses; a spot colour is mixed to a standard and holds.</p>"
+  },
+  {
+   "q": "Who signs off the proof on a client job?",
+   "a": "<p>Whoever owns the content. We check files technically, but only your client can confirm the ingredient declaration is current for what is being packed. Agree that before the first run, not during it.</p>"
+  },
+  {
+   "q": "Can we run several clients in one order?",
+   "a": "<p>Yes. Digital printing handles multiple designs in one run, which is cheaper and produces more consistent stock than separate orders on different days.</p>"
+  },
+  {
+   "q": "Do you keep our specification on file?",
+   "a": "<p>Yes &mdash; the approved dieline, stock and colour reference are retained, so a reorder quotes against the same specification instead of being rebuilt.</p>"
+  },
+  {
+   "q": "What if the client changes the formulation mid-contract?",
+   "a": "<p>Only the label needs reprinting, which is the cheapest item in the pack. It is the main argument for keeping ingredients off the box and on the label.</p>"
   }
  ],
  "image": {

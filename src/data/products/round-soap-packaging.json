@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "What about soap spheres?",
    "a": "<p>Treat them like bath bombs: a fitted cavity that cradles the sphere, or a full wrap. Nothing with flat internal faces will hold one still.</p>"
+  },
+  {
+   "q": "Which is cheapest for a round bar?",
+   "a": "<p>A fold-around wrapper. No die beyond the flat cut, no gluing, and paper conforms to the curve without any engineering.</p>"
+  },
+  {
+   "q": "Can you make a cylindrical tube?",
+   "a": "<p>A round tuck-top carton is the closest thing we produce. It needs its own die and looks purpose-made, which is why it suits an established range more than a first order.</p>"
+  },
+  {
+   "q": "How do I measure a slightly oval disc?",
+   "a": "<p>Long axis, short axis and depth at the thickest point &mdash; three figures. A single diameter will be wrong on one axis by definition.</p>"
+  },
+  {
+   "q": "Will a band leave marks on the soap?",
+   "a": "<p>Only if it is too tight. Sized correctly it holds by friction without compressing the bar. Very soft or high-superfat formulations are the ones to watch.</p>"
+  },
+  {
+   "q": "Can a round bar go in a square box?",
+   "a": "<p>Yes, with a circular insert holding it central. Without one it rotates in the corners and abrades its own edge in transit.</p>"
+  },
+  {
+   "q": "Do you do packaging for soap spheres?",
+   "a": "<p>Yes. The approach is closer to bath bomb packaging &mdash; a fitted cavity that cradles the sphere, or a full wrap. Nothing with flat internal faces will hold one still.</p>"
   }
  ],
  "image": {

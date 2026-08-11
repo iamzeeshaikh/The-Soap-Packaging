@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat, banded stacks"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Ingredient panel",
+   "value": "Rear panel, or a separate label where copy will not fit"
+  },
+  {
+   "label": "Colour matching",
+   "value": "PMS spot reference for repeatable brand colour"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Will fragrance oil stain the sleeve?",
    "a": "<p>Over months, on uncoated board, it can. Heavily fragranced bars sitting in stock leave a shadow where they touch. If your soaps are strongly scented and turn over slowly, ask about a coated inner face.</p>"
+  },
+  {
+   "q": "Can a sleeve carry my ingredient list?",
+   "a": "<p>Sometimes. A band gives you a front panel, a back panel and two narrow returns, which is enough for a short declaration but not for a long one. If your list runs past about 40 words, most brands put the sleeve's brand printing on the front and a separate ingredient label on the back of the bar.</p>"
+  },
+  {
+   "q": "How do I apply sleeves quickly?",
+   "a": "<p>Stack the bars, hold the sleeve open with two fingers and slide the bar in from the flat face. At the right girth it takes two or three seconds a bar. Sleeves are the fastest packaging in this catalogue to apply by hand, which is part of why they suit market volumes.</p>"
+  },
+  {
+   "q": "Will the print rub off on the soap?",
+   "a": "<p>Not in normal handling. Ink is absorbed into uncoated board rather than sitting on it. Where a bar is unwrapped, heavily fragranced and stored for months, oils can migrate the other way and mark the board &mdash; the fix is an inner wrap, not a different ink.</p>"
+  },
+  {
+   "q": "Can I get a plain sleeve with no printing?",
+   "a": "<p>Yes. Plain kraft or white bands, cut and glued to your girth with no ink at all, are a normal order. Several makers start there and add a printed sticker on the seam so one sleeve serves a whole range.</p>"
+  },
+  {
+   "q": "What is the difference between a sleeve and a belly band?",
+   "a": "<p>In practice, width. A belly band is a narrow strip, often under 30&nbsp;mm, used as a decorative wrap. A sleeve is taller, covers more of the bar and is rigid enough to hold its shape. We cut both from the same board; it is a dimension decision rather than a different product.</p>"
+  },
+  {
+   "q": "Do you supply a dieline before I pay?",
+   "a": "<p>Yes. The dieline comes with the quote, so you can lay artwork on it and test-fold a paper copy around a real bar before committing to anything.</p>"
   }
  ],
  "image": {

@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat, with inserts flat-packed"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Will you size the box to my shipping rates?",
    "a": "<p>Yes &mdash; send the carrier and service alongside the contents. Carrier pricing moves in steps, and a few millimetres either side of a threshold changes the cost of every shipment you send.</p>"
+  },
+  {
+   "q": "What is the strongest box that still posts cheaply?",
+   "a": "<p>E-flute corrugated sized to sit just inside your carrier's dimensional band. Strength and tariff are separate decisions, and the second one repeats every month.</p>"
+  },
+  {
+   "q": "Should the insert change with the contents?",
+   "a": "<p>Design it to a range rather than a single configuration where you can. Cavities sized to a size band survive a change of product; cavities cut to one item mean a new die every time you swap something.</p>"
+  },
+  {
+   "q": "How far ahead should I order?",
+   "a": "<p>Order the outer box in a long run covering several months, since it does not date. Order the monthly insert cards against a near-term forecast, since they are cheap and worthless once the month passes.</p>"
+  },
+  {
+   "q": "Is a tear strip worth the cost?",
+   "a": "<p>On a subscription, usually. It removes the scissors, which removes the risk of a blade through the contents, and it gives a clean edge in every unboxing photograph.</p>"
+  },
+  {
+   "q": "Can I print a different message each month?",
+   "a": "<p>On an insert card, yes, and cheaply. On the box itself it means a fresh setup and a fresh minimum every cycle, which is the most expensive way to run a subscription.</p>"
+  },
+  {
+   "q": "What size box do most soap subscriptions use?",
+   "a": "<p>There is no standard, because the tariff bands differ by carrier and service. Tell us who you ship with and we will work the dimensions back from the band rather than guessing.</p>"
   }
  ],
  "image": {

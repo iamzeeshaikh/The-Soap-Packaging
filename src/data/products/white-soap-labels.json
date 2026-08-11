@@ -67,6 +67,22 @@
   {
    "label": "Safe margin",
    "value": "3 mm from the trim edge"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
   }
  ],
  "faqs": [
@@ -89,6 +105,30 @@
   {
    "q": "Do you print white ink on white stock?",
    "a": "<p>There is no need &mdash; the stock is already white. White ink is for printing onto kraft, clear or dark substrates.</p>"
+  },
+  {
+   "q": "Coated or uncoated white for a natural brand?",
+   "a": "<p>Uncoated. It prints accurately and still feels papery rather than commercial, which suits a handmade range better than a gloss surface.</p>"
+  },
+  {
+   "q": "Will white vinyl look plastic on a handmade bar?",
+   "a": "<p>A little, yes. Vinyl reads as more industrial than paper. It is the right choice where the label must survive use, and the wrong one for a boxed gift bar that is unwrapped before first use.</p>"
+  },
+  {
+   "q": "Can I print a white border and have it match the stock?",
+   "a": "<p>Leave it unprinted instead. An unprinted area is the stock itself, so it matches perfectly; printed white over white almost never does.</p>"
+  },
+  {
+   "q": "Does white stock cost more than kraft?",
+   "a": "<p>Broadly comparable. The larger difference is what each avoids &mdash; pale artwork on kraft needs a white underbase, which is an extra press pass that white stock does not need.</p>"
+  },
+  {
+   "q": "How do I stop white labels looking scuffed?",
+   "a": "<p>A matte laminate rather than a varnish, where labels are handled a lot before sale. On vinyl it is less of an issue because the surface resists oils.</p>"
+  },
+  {
+   "q": "Can you print white ink on a clear label instead?",
+   "a": "<p>Yes, and that is the alternative when you want the bar visible around the artwork. It costs an extra pass, so compare it against simply printing on white stock.</p>"
   }
  ],
  "image": {

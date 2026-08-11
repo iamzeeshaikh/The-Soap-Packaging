@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat, in banded stacks"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "What finish suits a bathroom environment?",
    "a": "<p>Uncoated or matte. Soft-touch marks immediately with wet or oily hands, and a heavy gloss varnish makes a small wrapper harder to grip and open.</p>"
+  },
+  {
+   "q": "What is the smallest bar you can wrap?",
+   "a": "<p>We regularly wrap 15&nbsp;g guest bars. Below that the printable area gets tight enough that the artwork has to be simplified rather than scaled.</p>"
+  },
+  {
+   "q": "Can you print in more than one language?",
+   "a": "<p>Yes. For a property group serving several markets, running the language variants together on one digital order is cheaper and more consistent than separate runs.</p>"
+  },
+  {
+   "q": "Do you supply matching shampoo and lotion packaging?",
+   "a": "<p>We produce the printed cartons, wrappers and labels. Build the artwork system from the soap wrapper up &mdash; whatever works at the smallest size will scale to the rest.</p>"
+  },
+  {
+   "q": "How do we keep reorders identical?",
+   "a": "<p>A stored dieline, a fixed board grade and a Pantone reference. With those on file a run in twelve months matches the one before it rather than being reinterpreted.</p>"
+  },
+  {
+   "q": "Is a carton ever worth it for a guest bar?",
+   "a": "<p>At a premium property where the packaging is part of the room's presentation, yes. Functionally, a 20&nbsp;g bar in a carton is mostly box.</p>"
+  },
+  {
+   "q": "What finish survives a humid bathroom?",
+   "a": "<p>The pack is opened within days of being placed, so humidity is rarely the issue. Choose uncoated or matte for grip &mdash; a heavily varnished wrapper is harder to open with wet hands.</p>"
   }
  ],
  "image": {

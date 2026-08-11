@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Rigid ships assembled; cartons and inserts ship flat"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "What if I sell out and need more?",
    "a": "<p>Realistically a November reprint will not arrive inside the selling window. Order the undated box generously, since it carries over, and keep only the dated element tight.</p>"
+  },
+  {
+   "q": "Can I reuse this year's boxes next year?",
+   "a": "<p>Yes, provided no year or dated occasion is printed on them. That is the single decision that separates carry-over stock from January scrap.</p>"
+  },
+  {
+   "q": "What is the cheapest way to look festive?",
+   "a": "<p>One deep colour and one foil detail. It reads as more considered than full-colour festive imagery and costs less to print.</p>"
+  },
+  {
+   "q": "Do you make advent formats?",
+   "a": "<p>Yes, in 12 and 24 cavity layouts. They need the longest lead time of anything we make, and the contents list has to be final before the insert die is cut.</p>"
+  },
+  {
+   "q": "Can I add a seasonal sleeve to an existing box?",
+   "a": "<p>That is the approach we would suggest. A printed band over a plain carton gives you the seasonal look for a few cents and leaves the box usable all year.</p>"
+  },
+  {
+   "q": "When is it too late to order?",
+   "a": "<p>Once a reprint would arrive after the selling window, which for a late-November order it generally would. Order the undated box generously and keep only the dated element tight.</p>"
+  },
+  {
+   "q": "Does red and green print well on kraft?",
+   "a": "<p>Red does; green muddies against the brown. If you want a clear festive green, either print it on white stock or lay a white underbase first.</p>"
   }
  ],
  "image": {

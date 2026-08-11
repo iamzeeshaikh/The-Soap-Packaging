@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Will the box stop my soap drying out?",
    "a": "<p>No, and for cold-process soap you generally do not want it to. Paperboard is breathable, which suits a curing product better than a sealed pack would.</p>"
+  },
+  {
+   "q": "Can you cut two sizes in one order?",
+   "a": "<p>Yes, but each size needs its own die, so it is two tooling costs. Where the difference is small, building to the larger bar and accepting a looser fit on the smaller is usually cheaper.</p>"
+  },
+  {
+   "q": "How many bars should I measure?",
+   "a": "<p>Ten or twelve from a cured batch. What you want is the largest figure on each axis and the spread &mdash; the spread is what decides whether a carton is viable at all.</p>"
+  },
+  {
+   "q": "Is it cheaper to box or to wrap?",
+   "a": "<p>Wrapping, by a clear margin, on both material and setup. Boxes earn their cost when you need shelf presence or transit protection, not before.</p>"
+  },
+  {
+   "q": "What if my bars change size next batch?",
+   "a": "<p>Build the current dieline to your largest bar and keep your cutting consistent. If the recipe changes materially, the die changes &mdash; another reason wrappers suit makers still refining a range.</p>"
+  },
+  {
+   "q": "Can I get a small trial run first?",
+   "a": "<p>Ask for the same specification quoted at two or three quantities. Seeing where the fixed costs stop dominating tells you the sensible first order better than any rule of thumb.</p>"
+  },
+  {
+   "q": "Do boxes stop cold-process soap curing?",
+   "a": "<p>They slow air movement, so bars should be fully cured before boxing. Paperboard is breathable, which is why it suits soap better than a sealed pack would.</p>"
   }
  ],
  "image": {

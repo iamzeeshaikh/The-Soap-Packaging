@@ -67,6 +67,22 @@
   {
    "label": "Ingredient panel",
    "value": "Rear panel"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -89,6 +105,30 @@
   {
    "q": "What thickness do I need?",
    "a": "<p>16&nbsp;pt suits most single bars. Move to 18&nbsp;pt for heavier bars or if the box has a window. The <a href=\"/soap-box-materials-and-board-thickness-guide/\">board thickness guide</a> has the detail.</p>"
+  },
+  {
+   "q": "Which tuck style packs fastest by hand?",
+   "a": "<p>Straight tuck end. Both flaps fold the same way, so there is no turning the box between closures. Over a few thousand units that difference is real.</p>"
+  },
+  {
+   "q": "Can I get a box that does not need taping?",
+   "a": "<p>An auto-lock bottom. The base forms as the box is opened out and takes weight without tape. It costs more per unit and saves noticeably more in packing time at volume.</p>"
+  },
+  {
+   "q": "How much does inside printing add?",
+   "a": "<p>A second side on press. On a plain retail carton it rarely repays itself; on anything opened as a gift it is the highest-return upgrade available.</p>"
+  },
+  {
+   "q": "Will a 14 pt box feel too thin?",
+   "a": "<p>For a light bar in a small carton, no. On a wide, shallow box the unsupported front panel flexes and 16&nbsp;pt is the sensible floor.</p>"
+  },
+  {
+   "q": "Can you score the box for easier folding?",
+   "a": "<p>Creasing is part of the die, not an extra. Every folding carton we make is creased where it folds &mdash; that is what stops the board cracking along the fold.</p>"
+  },
+  {
+   "q": "What is the difference between a tuck end and a seal end?",
+   "a": "<p>A tuck end is closed by hand and can be reopened; a seal end is glued shut on a line and is not meant to be. For soap sold at retail, tuck end is almost always right.</p>"
   }
  ],
  "image": {

@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Rigid ships assembled; cartons and inserts ship flat"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "When should I order seasonal gift packaging?",
    "a": "<p>Earlier than feels necessary. Rigid construction, fitted inserts and custom insert dies each add steps, and the deadline for a seasonal line does not move. Give us your in-hand date at quote stage.</p>"
+  },
+  {
+   "q": "Can the insert hold different sized bombs?",
+   "a": "<p>Yes &mdash; each cavity is cut to its own diameter. Send the measured size of every item in the set, not just the largest.</p>"
+  },
+  {
+   "q": "Is a magnetic closure worth it?",
+   "a": "<p>It reads as premium and it adds a component, a cost and a small recycling complication. On a set that is kept afterwards it is often justified; on a seasonal line it rarely is.</p>"
+  },
+  {
+   "q": "How much clearance should a cavity have?",
+   "a": "<p>Enough to lift the bomb out with one hand and no more. A cavity that grips too tightly cracks the product on removal; one that is loose lets it move in transit.</p>"
+  },
+  {
+   "q": "Can you add a ribbon or a belly band?",
+   "a": "<p>Yes. A printed band is the cheaper of the two and doubles as somewhere to put a seasonal message without reprinting the box.</p>"
+  },
+  {
+   "q": "Do gift boxes ship assembled?",
+   "a": "<p>Rigid ones do, because they cannot fold. Folding cartons and their inserts ship flat and fold up in a few seconds.</p>"
+  },
+  {
+   "q": "What is the most common set size?",
+   "a": "<p>Four and six. Three feels slight at a gift price point, and twelve moves into advent territory with a matching jump in tooling.</p>"
   }
  ],
  "image": {

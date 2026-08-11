@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat and glued"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof on the flat dieline before press"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm clear of trims and creases"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Can I use the same box for different sizes?",
    "a": "<p>Only if the sizes are genuinely close. A box cut for a 2.5&nbsp;in bomb will let a 2.2&nbsp;in bomb move enough to damage it. Two dielines is usually the cheaper answer.</p>"
+  },
+  {
+   "q": "Can I pack two bombs in one carton?",
+   "a": "<p>Yes, with a divider so they cannot touch. Two bombs loose in one box abrade each other exactly as one loose bomb abrades the wall.</p>"
+  },
+  {
+   "q": "What board suits a heavier bomb?",
+   "a": "<p>18&nbsp;pt for anything over about 150&nbsp;g, or E-flute corrugated if it is going through the post. Weight is a transit problem more than a shelf one.</p>"
+  },
+  {
+   "q": "Will the box hide colour that customers want to see?",
+   "a": "<p>Yes, which is why window boxes sell well here. If you would rather avoid the exposure a window brings, a strong photograph on the front does much of the same job.</p>"
+  },
+  {
+   "q": "How do I stop powder collecting in the box?",
+   "a": "<p>Fit the cavity closely so the bomb cannot move, and specify a top-opening tuck end so any residue stays in the base rather than falling out when the box is opened.</p>"
+  },
+  {
+   "q": "Do you print inside single cartons?",
+   "a": "<p>We can, though on a plain retail carton it rarely earns the extra pass. It is worth it where the inner face is coloured close to the product, which makes any loose powder less visible.</p>"
+  },
+  {
+   "q": "Can the same box hold a bomb and a bar?",
+   "a": "<p>Only with a fitted insert holding each in its own recess. Send both measurements and we will lay it out.</p>"
   }
  ],
  "image": {

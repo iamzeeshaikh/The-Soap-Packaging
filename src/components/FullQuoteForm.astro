@@ -1,4 +1,5 @@
 ---
+import { responsive } from '@utils/img';
 import site from '@data/site.json';
 
 /**
@@ -11,8 +12,15 @@ interface Props {
   sourcePage: string;
   productName?: string;
   heading?: string;
+  /** Shown beside the form. Defaults to the stacked-cartons shot. */
+  image?: string;
 }
-const { sourcePage, productName, heading = 'Request a detailed quote' } = Astro.props;
+const {
+  sourcePage,
+  productName,
+  heading = 'Ready To Get Packaging? Get Your Free Quote',
+  image = '/images/uploads/2023/10/luxury-soap-packaging.webp',
+} = Astro.props;
 
 const materials = [
   'Kraft board',
@@ -30,17 +38,29 @@ const quantities = ['Under 250', '250 – 500', '500 – 1,000', '1,000 – 5,00
 const units = ['Inches', 'Centimetres', 'Millimetres'];
 ---
 
-<section class="fq" id="quote-form">
-  <div class="fq-inner">
-    <div class="fq-intro">
+<section class="quote-section" id="quote-form">
+  <div class="container">
+    <div class="quote-head">
+      <h2>Do you have any questions?</h2>
+      <p>Leave your details and we will come back with a price and a dieline</p>
+    </div>
+
+    <div class="quote-grid">
+    <div class="quote-left">
       <h2 class="mt-0">{heading}</h2>
-      <p class="muted">
+      <p>
         The more of this you can fill in, the closer the first number will be. Anything you are
         unsure about can be left blank — we will come back with options.
       </p>
-      <p class="small muted">
-        {site.priceNote}
-      </p>
+      <p class="small muted">{site.priceNote}</p>
+      <img
+        {...responsive(image, 320, '(max-width: 767px) 80vw, 320px')}
+        alt="Printed soap cartons produced by The Soap Packaging"
+        width="320"
+        height="320"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
 
     <form
@@ -198,56 +218,49 @@ const units = ['Inches', 'Centimetres', 'Millimetres'];
       <button type="submit" class="btn btn-primary">Send my request</button>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
+    </div>
   </div>
 </section>
 
 <style>
-  .fq {
-    background: var(--surface-2);
-    border-top: 1px solid var(--border);
-    padding-block: var(--section-y);
+  .quote-section { background: var(--surface-2); padding: 55px 0; margin-top: 55px; }
+  .quote-head { text-align: center; margin-bottom: 30px; }
+  .quote-head h2 { color: var(--accent); font-size: 1.4rem; margin: 0 0 6px; }
+  .quote-head p { margin: 0; font-weight: 700; font-size: 0.9rem; }
+
+  .quote-grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px; align-items: center;
   }
-  .fq-inner {
-    width: 100%;
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-6);
-  }
-  @media (min-width: 900px) {
-    .fq-inner {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
-      gap: var(--sp-8);
-      align-items: start;
-    }
-    .fq-intro {
-      position: sticky;
-      top: 100px;
-    }
-  }
+  @media (max-width: 900px) { .quote-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  .quote-left h2 { font-size: 1.7rem; }
+  .quote-left p { font-size: 0.92rem; }
+  .quote-left img { max-width: min(320px, 100%); height: auto; margin: 20px auto 0; display: block; }
+
   .fq-form {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+    background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--teal);
+    border-radius: 12px; padding: clamp(18px, 2vw, 28px); box-shadow: 0 8px 28px rgb(0 0 0 / 0.09);
   }
-  .fq-form > fieldset + fieldset {
-    border-top: 1px solid var(--border);
-    padding-top: var(--sp-5);
+  .fq-form > fieldset + fieldset { border-top: 1px solid var(--border); padding-top: 20px; }
+  .fq-form legend { font-size: 1.05rem; color: var(--teal); }
+  .fq-form input, .fq-form select, .fq-form textarea {
+    border: 1.5px solid #dcdcdc; border-radius: 8px; background: #fafafa;
   }
-  .fq-addons {
-    margin-top: var(--sp-2);
-    margin-bottom: 0;
+  .fq-form input:focus, .fq-form select:focus, .fq-form textarea:focus {
+    border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgb(0 172 193 / 0.15);
   }
+  .fq-form button[type='submit'] {
+    width: 100%; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color: #fff; border: 0; border-radius: 8px; padding: 14px; font-weight: 700;
+    font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px;
+  }
+  .fq-form button[type='submit']:hover {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-dark) 100%);
+    box-shadow: 0 6px 18px rgb(97 206 112 / 0.55);
+  }
+  .fq-addons { margin-top: 6px; margin-bottom: 0; }
   .fq-sublegend {
-    font-family: var(--font-body);
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    margin-bottom: var(--sp-3);
+    font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--ink-2); margin-bottom: 10px;
   }
 </style>

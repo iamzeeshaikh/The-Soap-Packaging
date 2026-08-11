@@ -71,6 +71,22 @@
   {
    "label": "Delivery",
    "value": "Flat, no plastic banding on request"
+  },
+  {
+   "label": "Documentation",
+   "value": "Mill certificate supplied where one exists for your stock"
+  },
+  {
+   "label": "Plastic elements",
+   "value": "None, unless a filmed window or laminate is specified"
+  },
+  {
+   "label": "Ink",
+   "value": "Standard process inks; soy-based available on request"
+  },
+  {
+   "label": "Artwork",
+   "value": "Fewer colours reduces ink coverage and press passes"
   }
  ],
  "faqs": [
@@ -93,6 +109,30 @@
   {
    "q": "Can I print the FSC logo?",
    "a": "<p>Only with chain-of-custody documentation covering that specific print run. It is not a property of the board type in general. Ask when you request a quote and we will confirm what is available.</p>"
+  },
+  {
+   "q": "Which is greener, a sleeve or a recycled carton?",
+   "a": "<p>The sleeve, in almost every case. Using a third of the material beats changing what the material is made from, and it costs less rather than more. Recycled stock is a good second decision once the format is settled.</p>"
+  },
+  {
+   "q": "Can you print soy-based inks?",
+   "a": "<p>Ask at quote stage and we will tell you what is available for your job. It is worth knowing that ink is a small share of a pack's footprint next to material volume and lamination, so it is rarely the change that matters most.</p>"
+  },
+  {
+   "q": "Is a filmed window a problem for recycling?",
+   "a": "<p>Yes. It makes the carton a composite, and the film should be separated before the board goes in paper collection &mdash; which in practice almost nobody does. An open die-cut window avoids it entirely.</p>"
+  },
+  {
+   "q": "Can I say my packaging is made from recycled material?",
+   "a": "<p>You can state recycled content if you hold the mill certificate for the stock your run was printed on. What you cannot do is state a percentage from the material category in general, because recovered-fibre content varies between mills and batches.</p>"
+  },
+  {
+   "q": "Do you offer plastic-free tape and banding?",
+   "a": "<p>Raise it at quote stage. A pack can be genuinely plastic-free and then arrive strapped in polypropylene, which undermines the claim at the last step. It is worth specifying the outer as deliberately as the box.</p>"
+  },
+  {
+   "q": "Does uncoated board mark more easily?",
+   "a": "<p>Yes. Without a film it scuffs, and on pale stock that shows. It is the trade for keeping the pack a single recyclable material, and on kraft or recycled board the marks are far less visible than on white.</p>"
   }
  ],
  "image": {

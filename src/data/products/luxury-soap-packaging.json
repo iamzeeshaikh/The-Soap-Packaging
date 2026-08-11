@@ -75,6 +75,22 @@
   {
    "label": "Delivery",
    "value": "Rigid boxes ship assembled; cartons ship flat"
+  },
+  {
+   "label": "Lid clearance",
+   "value": "Controlled so the lid settles under its own weight"
+  },
+  {
+   "label": "Foil colours",
+   "value": "Gold, silver, copper, and matt or gloss finishes"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector for foil and emboss; separate layer per embellishment"
+  },
+  {
+   "label": "Colour standard",
+   "value": "PMS spot reference retained for reorders"
   }
  ],
  "faqs": [
@@ -97,6 +113,30 @@
   {
    "q": "How do I keep colour consistent across a range?",
    "a": "<p>Specify a Pantone reference rather than a CMYK build, and print the range together where you can. See <a href=\"/how-to-choose-packaging-for-luxury-soap/\">choosing packaging for luxury soap</a> for the full approach.</p>"
+  },
+  {
+   "q": "How long does a rigid box take to make?",
+   "a": "<p>Longer than a folding carton, because the greyboard is cut, the wrap is printed separately and the two are assembled. Add a foil or emboss die and there is another step at the front. Give us your in-hand date at quote stage rather than after artwork.</p>"
+  },
+  {
+   "q": "Can I emboss and foil the same area?",
+   "a": "<p>Yes &mdash; a combination die does both in one hit, which registers perfectly and costs less than two passes. It only works on simple shapes; fine detail fills in under the pressure.</p>"
+  },
+  {
+   "q": "Do rigid boxes come flat-packed?",
+   "a": "<p>No. Rigid construction cannot fold, so they arrive made up. That is the main reason total cost runs higher than the unit price suggests &mdash; you are paying freight on volume rather than weight.</p>"
+  },
+  {
+   "q": "What insert suits a single premium bar?",
+   "a": "<p>A die-cut board platform with a recess the shape of the bar. It holds the soap square, costs a fraction of moulded pulp, and ships flat inside the box.</p>"
+  },
+  {
+   "q": "Will the wrap paper scuff in transit?",
+   "a": "<p>Uncoated wraps mark more readily than laminated ones. If the boxes travel loose in a carton, either specify a matte laminate on the wrap or ask for them to be bagged individually.</p>"
+  },
+  {
+   "q": "Is soft-touch worth it on soap packaging?",
+   "a": "<p>On a gift box opened once, yes &mdash; it is the finish people notice by hand before they look. On a retail box handled repeatedly by shoppers with slightly oily fingers, it marks, and matte is the more forgiving choice.</p>"
   }
  ],
  "image": {
