@@ -143,6 +143,12 @@ body {
 
 img, svg, video { max-width: 100%; height: auto; display: block; }
 
+/* Author `display` declarations outrank the UA sheet's `[hidden] { display:none }`,
+   so any rule like the one above silently defeats the hidden attribute. The
+   product gallery hides its inactive frames that way, and without this they all
+   kept rendering — the visible frame never changed. */
+[hidden] { display: none !important; }
+
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 .container-wide { width: 100%; max-width: var(--container-wide); margin-inline: auto; padding-inline: var(--gutter); }
 .container-narrow { width: 100%; max-width: 900px; margin-inline: auto; padding-inline: var(--gutter); }
