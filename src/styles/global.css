@@ -1,9 +1,10 @@
 /* ===========================================================================
    The Soap Packaging — global styles
 
-   Palette and typography are the site's original identity: teal #00acc1,
-   header red #e7131a, green CTA #61ce70, accent #47acc2, on a white ground
-   with Source Sans Pro body and Roboto headings.
+   The palette is the site's original identity and stays that way: teal
+   #00acc1, header red #e7131a, green CTA #61ce70, accent #47acc2, on white.
+   Typography was modernised separately — Inter for body, Plus Jakarta Sans for
+   headings, both self-hosted variable faces.
 
    The token *names* below are the ones every page and component style block
    references, so the whole site takes its look from this one block. They are
@@ -12,44 +13,35 @@
    ======================================================================== */
 
 /* --- 1. Typefaces ------------------------------------------------------- */
+/* Two variable faces, latin subset, self-hosted — the CSP blocks external font
+   hosts, and two files replace the five static weights that were here before.
+   Inter for reading: a large x-height that holds up in spec tables and form
+   labels. Plus Jakarta Sans for headings: geometric enough to be distinct from
+   the body text without being a display face. */
 @font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal; font-weight: 400; font-display: swap;
-  src: url('/fonts/source-sans-pro-latin-400.woff2') format('woff2');
+  font-family: 'Inter';
+  font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal; font-weight: 600; font-display: swap;
-  src: url('/fonts/source-sans-pro-latin-600.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal; font-weight: 700; font-display: swap;
-  src: url('/fonts/source-sans-pro-latin-700.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Roboto';
-  font-style: normal; font-weight: 400; font-display: swap;
-  src: url('/fonts/roboto-latin-400.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Roboto';
-  font-style: normal; font-weight: 700; font-display: swap;
-  src: url('/fonts/roboto-latin-700.woff2') format('woff2');
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-var.woff2') format('woff2');
 }
 
 /* Metric-matched fallbacks. While a webfont is in flight the fallback is
    scaled to the same advance width and cap height, so the swap does not
-   re-wrap a headline — this is what holds CLS at zero. */
+   re-wrap a headline — this is what holds CLS at zero. Values from
+   `node scripts/font-metrics.mjs`; recompute them if a typeface changes. */
 @font-face {
-  font-family: 'Roboto Fallback';
+  font-family: 'Plus Jakarta Sans Fallback';
   src: local('Helvetica Neue'), local('Arial'), local('Helvetica');
-  size-adjust: 100.06%; ascent-override: 92.72%; descent-override: 24.4%; line-gap-override: 0%;
+  size-adjust: 105.17%; ascent-override: 98.7%; descent-override: 21.11%; line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Source Sans Pro Fallback';
+  font-family: 'Inter Fallback';
   src: local('Helvetica Neue'), local('Arial'), local('Helvetica');
-  size-adjust: 95.7%; ascent-override: 105.02%; descent-override: 29.18%; line-gap-override: 0%;
+  size-adjust: 107.36%; ascent-override: 90.24%; descent-override: 22.47%; line-gap-override: 0%;
 }
 
 /* --- 2. Tokens ---------------------------------------------------------- */
@@ -89,8 +81,8 @@
   --err: #a32d1f;
   --focus: var(--teal);
 
-  --font-display: 'Roboto', 'Roboto Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Source Sans Pro', 'Source Sans Pro Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-heading: var(--font-display);
 
   --step--1: 0.85rem;
