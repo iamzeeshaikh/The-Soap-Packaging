@@ -7,6 +7,7 @@ import ProductGallery from '@components/ProductGallery.astro';
 import ProductCard from '@components/ProductCard.astro';
 import QuickQuoteForm from '@components/QuickQuoteForm.astro';
 import FullQuoteForm from '@components/FullQuoteForm.astro';
+import PackagingConfigurator from '@components/PackagingConfigurator.astro';
 import FormScript from '@components/FormScript.astro';
 import { products, productBySlug, type Product } from '@utils/data';
 import site from '@data/site.json';
@@ -143,10 +144,9 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
     </div>
 
     <div>
-      <p class="product-short-lead">{product.summary}</p>
-      {/* The opening paragraph of the description, so the buy box actually
-          introduces the product instead of carrying a single line. */}
-      <div class="product-short" set:html={product.intro.split('</p>')[0] + '</p>'} />
+      {/* The sales pitch, not a summary: what it is, what it buys the customer,
+          and the four things they are actually deciding between. */}
+      <div class="product-short" set:html={product.pitch} />
 
       <dl class="buy-facts">
         <div>
@@ -233,8 +233,26 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
     }
   </div>
 
-  <section class="section container why-tsp">
-    <h2>Why Choose The Soap Packaging</h2>
+  <section class="section container" id="customise">
+    <div class="section-head center">
+      <p class="eyebrow">Design your box</p>
+      <h2>Customise your {product.name.toLowerCase()}</h2>
+      <p class="lede" style="margin-inline:auto">
+        Work through size, board, printing and finishing and send the whole specification in one
+        go. Nothing is priced on screen — a carton has too many variables for that to be honest —
+        but the estimator gets everything they need first time.
+      </p>
+    </div>
+    <PackagingConfigurator sourcePage={url} productName={product.name} asideHeading="h3" />
+  </section>
+
+  <section class="section container">
+    <div class="why-tsp">
+    <h2>Why Choose <span>The Soap Packaging</span></h2>
+    <p class="why-tsp-lead">
+      We work on one product category, which is why the things that go wrong with soap packaging
+      get raised before you pay for a run rather than after.
+    </p>
     <div class="why-tsp-grid">
       {
         whyItems.map((w) => (
@@ -244,6 +262,7 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
           </div>
         ))
       }
+    </div>
     </div>
   </section>
 

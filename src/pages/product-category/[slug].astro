@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import ProductCard from '@components/ProductCard.astro';
+import Icon from '@components/Icon.astro';
 import FAQAccordion from '@components/FAQAccordion.astro';
 import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
@@ -69,35 +70,56 @@ const faqSchema = category.faqs.length
 >
   <Breadcrumbs crumbs={crumbs} />
 
-  <header class="container page-head">
-    <h1>{category.h1}</h1>
-    <div class="prose cat-intro" set:html={category.intro} />
+  <header class="cat-hero">
+    <div class="container">
+      <h1 class="page-title">{category.h1}</h1>
+      <div class="prose cat-intro" set:html={category.intro} />
+      <p class="cat-actions">
+        <a class="btn btn-teal" href="#quote-form" data-track="quote-cta">Get a quote</a>
+        <a class="btn btn-secondary" href="/packaging-configurator/">Build a specification</a>
+      </p>
+      <ul class="cat-facts">
+        <li><Icon name="box-open" size="15" /> {items.length} styles in this range</li>
+        <li><Icon name="ruler" size="15" /> Cut to your bar size</li>
+        <li><Icon name="palette" size="15" /> Kraft, SBS, corrugated, rigid</li>
+      </ul>
+    </div>
   </header>
 
   <section class="section-tight container">
-    <h2 class="visually-hidden">Products in {category.name}</h2>
+    <h2 class="section-title-lined"><span>{category.name}</span></h2>
     <div class="grid grid-4">
       {items.map((p, i) => <ProductCard slug={p.slug} name={p.name} image={p.image} note={p.summary} eager={i < 4} />)}
     </div>
   </section>
 
   <section class="section band">
-    <div class="container cat-guide">
-      {
-        category.guidance.map((g) => (
-          <article>
-            <h2>{g.h}</h2>
-            <Fragment set:html={g.body} />
-          </article>
-        ))
-      }
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">How to choose</p>
+        <h2 class="mt-0">Picking between them</h2>
+      </div>
+      <div class="cat-guide">
+        {
+          category.guidance.map((g, i) => (
+            <article class="guide-card">
+              <span class="guide-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{g.h}</h3>
+              <Fragment set:html={g.body} />
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   {
     category.faqs.length > 0 && (
       <section class="section container-narrow">
-        <h2>Questions about {category.name.toLowerCase()}</h2>
+        <div class="section-head center">
+          <p class="eyebrow">Buyer questions</p>
+          <h2 class="mt-0">Questions about {category.name.toLowerCase()}</h2>
+        </div>
         <FAQAccordion faqs={category.faqs} />
       </section>
     )
@@ -108,38 +130,47 @@ const faqSchema = category.faqs.length
 </BaseLayout>
 
 <style>
-  .page-head {
-    padding-block: var(--sp-5) var(--sp-6);
+  .cat-hero {
+    background:
+      radial-gradient(120% 120% at 50% 0%, rgb(0 172 193 / 0.07) 0%, transparent 60%),
+      var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding-block: 10px 42px;
+    text-align: center;
   }
-  .cat-intro {
-    max-width: 72ch;
+  .cat-hero .page-title { margin-top: 22px; }
+  .cat-intro { max-width: 74ch; margin-inline: auto; }
+  .cat-intro :global(p) { font-size: 1rem; line-height: 1.7; color: var(--ink); }
+  .cat-intro :global(p + p) { font-size: 0.95rem; color: var(--ink-2); }
+
+  .cat-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 24px 0 0; }
+
+  .cat-facts {
+    display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: center;
+    list-style: none; margin: 22px 0 0; padding: 0;
+    font-size: 0.85rem; color: var(--ink-2);
   }
-  .cat-intro :global(p) {
-    font-size: var(--step-1);
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-  .cat-intro :global(p + p) {
-    font-size: var(--step-0);
-  }
+  .cat-facts li { display: flex; align-items: center; gap: 7px; margin: 0; }
+  .cat-facts :global(svg) { color: var(--teal); flex-shrink: 0; }
 
   .cat-guide {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: var(--sp-6) var(--sp-7);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 20px;
   }
-  .cat-guide h2 {
-    font-size: var(--step-2);
+  .guide-card {
+    position: relative; background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 26px 24px 22px;
+    transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
   }
-  .cat-guide :global(p),
-  .cat-guide :global(li) {
-    color: var(--ink-2);
-    line-height: 1.65;
+  .guide-card:hover { border-color: var(--teal); box-shadow: 0 8px 24px rgb(0 0 0 / 0.07); }
+  .guide-num {
+    display: inline-block; font-family: var(--font-heading); font-weight: 700;
+    font-size: 0.8rem; letter-spacing: 1px; color: var(--teal);
+    background: rgb(0 172 193 / 0.1); border-radius: 20px; padding: 3px 11px;
   }
-  .cat-guide :global(table) {
-    min-width: 0;
-  }
-  .cat-guide :global(.table-scroll) {
-    margin-block: var(--sp-4) 0;
-  }
+  .guide-card h3 { font-size: 1.1rem; margin: 12px 0 10px; }
+  .guide-card :global(p),
+  .guide-card :global(li) { color: var(--ink-2); font-size: 0.9rem; line-height: 1.65; }
+  .guide-card :global(table) { min-width: 0; font-size: 0.82rem; }
+  .guide-card :global(.table-scroll) { margin-block: 14px 0; }
 </style>

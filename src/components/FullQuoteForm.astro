@@ -1,5 +1,6 @@
 ---
 import { responsive } from '@utils/img';
+import FileField from './FileField.astro';
 import site from '@data/site.json';
 
 /**
@@ -191,17 +192,8 @@ const units = ['Inches', 'Centimetres', 'Millimetres'];
             <label for="fq-zip">Delivery ZIP code</label>
             <input id="fq-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="12" />
           </div>
-          <div class="field field-full">
-            <label for="fq-file">
-              Artwork or reference files
-              <span class="label-note">JPG, PNG, PDF, AI, PSD, EPS, SVG, ZIP — up to 10 MB</span>
-            </label>
-            <input
-              id="fq-file"
-              name="artwork"
-              type="file"
-              accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.ai,.psd,.eps,.svg,.zip"
-            />
+          <div class="field-full">
+            <FileField id="fq-file" label="Artwork or reference files" />
           </div>
           <div class="field field-full">
             <label for="fq-message">Anything else we should know</label>

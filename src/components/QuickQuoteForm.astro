@@ -1,4 +1,6 @@
 ---
+import FileField from './FileField.astro';
+import Icon from './Icon.astro';
 import site from '@data/site.json';
 
 /**
@@ -32,8 +34,10 @@ const uid = id;
 ---
 
 <div class={`qq ${compact ? 'qq-compact' : ''}`} id={uid}>
-  <Heading class="qq-title">{heading}</Heading>
-  {note && <p class="qq-note">{note}</p>}
+  <div class="qq-head">
+    <Heading class="qq-title">{heading}</Heading>
+    <p class="qq-note">{note ?? 'Send your bar size and quantity. We reply with a price and a dieline.'}</p>
+  </div>
 
   <form
     method="post"
@@ -80,7 +84,8 @@ const uid = id;
 
     <div class="field">
       <label for={`${uid}-message`}>
-        What do you need? <span class="label-note">Bar size, style, material, deadline</span>
+        What do you need?
+        <span class="label-note">Bar size, style, material, deadline</span>
       </label>
       <textarea
         id={`${uid}-message`}
@@ -90,20 +95,18 @@ const uid = id;
         placeholder="3.5 × 2.5 × 1 in kraft sleeve, 1-colour print, needed in 4 weeks"></textarea>
     </div>
 
-    <div class="field">
-      <label for={`${uid}-file`}>
-        Artwork or reference <span class="label-note">JPG, PNG, PDF, AI, PSD, ZIP — up to 10 MB</span>
-      </label>
-      <input
-        id={`${uid}-file`}
-        name="artwork"
-        type="file"
-        accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.ai,.psd,.eps,.svg,.zip"
-      />
-    </div>
+    <FileField id={`${uid}-file`} />
 
-    <button type="submit" class="btn btn-primary btn-block">Send my request</button>
+    <button type="submit" class="btn btn-primary btn-block">
+      Send My Request <Icon name="chevron-down" size="12" class="btn-arrow" />
+    </button>
     <p class="form-status" role="status" aria-live="polite"></p>
+
+    <ul class="form-chips">
+      <li><Icon name="check" size="11" /> Dieline supplied</li>
+      <li><Icon name="check" size="11" /> Artwork checked</li>
+      <li><Icon name="check" size="11" /> No obligation</li>
+    </ul>
 
     <p class="qq-alt small muted">
       Prefer to talk it through? Call

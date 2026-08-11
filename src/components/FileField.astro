@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+
+/**
+ * Artwork upload styled as a drop area.
+ *
+ * The native <input type="file"> is still the control — it is laid over the
+ * panel at full size and made transparent rather than hidden, so the field
+ * keeps its label association, its keyboard focus and its file picker. The
+ * panel is decoration; nothing depends on script.
+ */
+interface Props {
+  id: string;
+  label?: string;
+  hint?: string;
+}
+const {
+  id,
+  label = 'Artwork or reference',
+  hint = 'JPG, PNG, PDF, AI, PSD, ZIP — up to 10 MB',
+} = Astro.props;
+const ACCEPT = '.jpg,.jpeg,.png,.webp,.gif,.pdf,.ai,.psd,.eps,.svg,.zip';
+---
+
+<div class="field filefield">
+  <label for={id}>{label}</label>
+  <div class="filedrop" data-filedrop>
+    <input id={id} name="artwork" type="file" accept={ACCEPT} data-filedrop-input />
+    <span class="filedrop-face">
+      <span class="filedrop-icon"><Icon name="upload" size="20" /></span>
+      <span class="filedrop-text">
+        <strong data-filedrop-name>Choose a file</strong>
+        <small data-filedrop-hint>{hint}</small>
+      </span>
+    </span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filedrop]').forEach((zone) => {
+    const input = zone.querySelector<HTMLInputElement>('[data-filedrop-input]');
+    const name = zone.querySelector<HTMLElement>('[data-filedrop-name]');
+    const hint = zone.querySelector<HTMLElement>('[data-filedrop-hint]');
+    if (!input || !name || !hint) return;
+
+    const original = { name: name.textContent, hint: hint.textContent };
+
+    const render = () => {
+      const file = input.files?.[0];
+      zone.classList.toggle('has-file', Boolean(file));
+      if (!file) {
+        name.textContent = original.name;
+        hint.textContent = original.hint;
+        return;
+      }
+      name.textContent = file.name.length > 38 ? `${file.name.slice(0, 35)}…` : file.name;
+      hint.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB — click to replace`;
+    };
+
+    input.addEventListener('change', render);
+    // The input covers the panel, so it receives the drop itself; these only
+    // drive the highlight.
+    ['dragenter', 'dragover'].forEach((ev) =>
+      zone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        zone.classList.add('is-over');
+      }),
+    );
+    ['dragleave', 'drop'].forEach((ev) =>
+      zone.addEventListener(ev, () => zone.classList.remove('is-over')),
+    );
+    input.addEventListener('focus', () => zone.classList.add('is-focus'));
+    input.addEventListener('blur', () => zone.classList.remove('is-focus'));
+  });
+</script>

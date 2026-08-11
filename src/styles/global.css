@@ -326,6 +326,48 @@ legend { padding: 0; font-family: var(--font-heading); font-size: 1.2rem; font-w
 .tile input:focus-visible + .tile-face { outline: 2px solid var(--focus); outline-offset: 2px; }
 .tile input:checked + .tile-face { border-color: var(--teal); background: var(--sage-tint); box-shadow: inset 0 0 0 1px var(--teal); }
 
+/* Artwork upload. The native input is laid over the panel at full opacity 0,
+   so it keeps its label, focus and picker while the panel does the styling. */
+.filedrop { position: relative; }
+.filedrop input[type='file'] {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer; padding: 0; min-height: 0; border: 0; background: none;
+}
+.filedrop-face {
+  display: flex; align-items: center; gap: 12px; pointer-events: none;
+  padding: 14px 16px; border: 1.5px dashed #cfcfcf; border-radius: 8px;
+  background: #fafafa; transition: border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
+}
+.filedrop:hover .filedrop-face,
+.filedrop.is-over .filedrop-face { border-color: var(--teal); background: rgb(0 172 193 / 0.05); }
+.filedrop.is-focus .filedrop-face { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(0 172 193 / 0.15); }
+.filedrop.has-file .filedrop-face { border-style: solid; border-color: var(--green); background: rgb(97 206 112 / 0.07); }
+.filedrop-icon {
+  flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%;
+  background: rgb(0 172 193 / 0.1); color: var(--teal-dark);
+  display: flex; align-items: center; justify-content: center;
+}
+.filedrop.has-file .filedrop-icon { background: rgb(97 206 112 / 0.16); color: var(--green-dark); }
+.filedrop-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.filedrop-text strong {
+  font-family: var(--font-heading); font-size: 0.85rem; color: var(--heading);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.filedrop-text small { font-size: 0.74rem; color: var(--ink-3); line-height: 1.4; }
+
+/* Reassurance chips under a submit button */
+.form-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  margin: 14px 0 0; padding: 0; list-style: none;
+}
+.form-chips li {
+  display: inline-flex; align-items: center; gap: 5px; margin: 0;
+  background: rgb(0 172 193 / 0.08); color: var(--teal-dark);
+  border: 1px solid rgb(0 172 193 / 0.25); border-radius: 20px;
+  padding: 4px 12px; font-size: 0.72rem; font-weight: 700;
+  font-family: var(--font-heading); white-space: nowrap;
+}
+
 /* --- 8. Header + navigation --------------------------------------------- */
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 200;
@@ -543,15 +585,27 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
 
 .product-short { font-size: 1rem; line-height: 1.7; margin: 0 0 16px; }
 
-.product-benefits { display: flex; flex-direction: column; gap: 20px; text-align: center; }
-.product-benefits .f-icon { color: var(--teal); display: flex; justify-content: center; }
+.product-benefits { display: flex; flex-direction: column; gap: 10px; }
+.product-benefits > div {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 12px 14px; background: #fff; border: 1px solid var(--border);
+  border-radius: 10px; transition: border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+}
+.product-benefits > div:hover { border-color: var(--teal); box-shadow: 0 4px 14px rgb(0 0 0 / 0.07); }
+.product-benefits .f-icon {
+  flex: 0 0 42px; width: 42px; height: 42px; border-radius: 50%;
+  background: rgb(0 172 193 / 0.1); color: var(--teal-dark);
+  display: flex; align-items: center; justify-content: center;
+}
 .product-benefits .b-label {
-  color: var(--accent); font-size: 0.85rem; font-weight: 600;
-  font-family: var(--font-heading); margin-top: 6px; line-height: 1.35;
+  color: var(--heading); font-size: 0.82rem; font-weight: 700;
+  font-family: var(--font-heading); line-height: 1.35; min-width: 0;
 }
 @media (max-width: 1023px) {
-  .product-benefits { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 24px 30px; }
-  .product-benefits > div { flex: 0 1 140px; }
+  .product-benefits {
+    flex-direction: row; flex-wrap: wrap;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  }
 }
 
 /* Gallery: one large frame with the thumbnail strip underneath */
@@ -569,7 +623,23 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
   aspect-ratio: auto; overflow: visible;
 }
 .gallery-main img { width: 100%; height: auto; object-fit: contain; }
-.product-short-lead { font-family: var(--font-heading); font-size: 1.02rem; font-weight: 600; color: var(--heading); margin: 0 0 10px; line-height: 1.5; }
+.product-short { margin-bottom: 18px; }
+.product-short p { font-size: 0.95rem; line-height: 1.65; margin: 0 0 12px; }
+.product-short p:first-child {
+  font-family: var(--font-heading); font-size: 1rem; font-weight: 600;
+  color: var(--heading); line-height: 1.5;
+}
+.product-short ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 7px; }
+.product-short li {
+  position: relative; padding-left: 24px; margin: 0;
+  font-size: 0.9rem; line-height: 1.5; color: var(--ink);
+}
+.product-short li::before {
+  content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 8px;
+  border-left: 2.5px solid var(--green-dark); border-bottom: 2.5px solid var(--green-dark);
+  transform: rotate(-45deg);
+}
+.product-short strong { color: var(--heading); }
 .gallery-note { background: var(--grey-bg, var(--surface-2)); font-size: 0.85rem; padding: 14px 16px; margin-top: 14px; }
 @media (max-width: 480px) {
   .gallery-thumbs { flex-wrap: nowrap; overflow-x: auto; }
@@ -585,9 +655,27 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
 .buy-facts dd { margin: 2px 0 0; font-size: 0.85rem; color: var(--ink-2); line-height: 1.55; }
 
 /* Tabs */
-.tabs-nav { justify-content: center; margin-top: 40px; flex-wrap: wrap; }
-.tab-panel { padding: 26px 0; }
-.tab-panel > section + section { margin-top: 26px; }
+.tabs-nav {
+  justify-content: center; margin: 50px auto 0; flex-wrap: wrap;
+  gap: 6px; border-bottom: 0; padding: 6px;
+  background: var(--surface-2); border-radius: 999px; width: fit-content; max-width: 100%;
+}
+.tabs-nav button {
+  border-bottom: 0; border-radius: 999px; padding: 11px 26px;
+  color: var(--ink-2); transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.tabs-nav button:hover { color: var(--heading); background: rgb(0 0 0 / 0.04); }
+.tabs-nav button[aria-selected='true'] {
+  background: var(--teal-dark); color: #fff; border-bottom-color: transparent;
+  box-shadow: 0 3px 10px rgb(0 151 171 / 0.3);
+}
+.tab-panel { padding: 34px 0 10px; }
+.tab-panel > section + section { margin-top: 30px; }
+.tab-panel > section > h2:first-child { margin-top: 0; }
+/* A quiet rule under each section heading inside a panel. */
+.tab-panel h2 {
+  font-size: 1.3rem; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
 
 /* Specification sheet — two pairs per row, so it fills the column instead of
    leaving a 450px gutter beside a 2-column table. */
@@ -609,13 +697,31 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
 @media (max-width: 480px) { .spec-row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 
 /* Why choose */
-.why-tsp { text-align: center; }
-.why-tsp h2 { color: var(--green); font-size: 1.8rem; }
-.why-tsp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 30px; margin-top: 30px; }
-.why-tsp-item img { width: 110px; height: 110px; margin: 0 auto; }
-.why-tsp-item h3 { font-size: 1.05rem; margin: 12px 0 0; font-weight: 600; }
-@media (max-width: 767px) { .why-tsp-grid { grid-template-columns: repeat(2, 1fr); gap: 26px 18px; } }
-@media (max-width: 420px) { .why-tsp-grid { grid-template-columns: 1fr; } }
+.why-tsp { text-align: center; background: var(--surface-2); border-radius: 16px; padding: 46px 30px; }
+.why-tsp h2 { color: var(--heading); font-size: 1.7rem; margin: 0; }
+.why-tsp h2 span { color: var(--teal-dark); }
+.why-tsp-lead { color: var(--ink-2); font-size: 0.92rem; margin: 8px auto 0; max-width: 54ch; }
+.why-tsp-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px; margin-top: 34px;
+}
+.why-tsp-item {
+  display: flex; flex-direction: column; align-items: center;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 26px 20px; transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+.why-tsp-item:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgb(0 0 0 / 0.08); }
+.why-tsp-item img {
+  width: 56px; height: 56px; margin: 0;
+  padding: 14px; box-sizing: content-box; border-radius: 50%;
+  background: rgb(0 172 193 / 0.09);
+}
+.why-tsp-item h3 {
+  font-size: 0.95rem; margin: 16px 0 0; font-weight: 700;
+  line-height: 1.4; color: var(--heading);
+}
+@media (max-width: 900px) { .why-tsp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .why-tsp-grid { grid-template-columns: minmax(0, 1fr); } .why-tsp { padding: 34px 18px; } }
 
 .related h2 { font-size: 1.5rem; letter-spacing: 1px; }
 
@@ -624,11 +730,29 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
   background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--teal);
   border-radius: 12px; padding: 22px 20px 18px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.09);
 }
+.qq-head { text-align: center; margin-bottom: 18px; }
 .qq-title {
-  color: var(--teal); text-align: center; font-size: 1.45rem;
-  margin: 0 0 6px; letter-spacing: 1px; font-family: var(--font-heading);
+  color: var(--teal); font-size: 1.45rem; margin: 0 0 6px;
+  letter-spacing: 1px; font-family: var(--font-heading);
 }
-.qq-note { text-align: center; font-size: 0.85rem; color: var(--ink-2); margin-bottom: 14px; }
+/* A short rule under the heading, in the brand teal-to-green sweep. */
+.qq-head::after {
+  content: ''; display: block; width: 54px; height: 3px; margin: 10px auto 0;
+  border-radius: 2px; background: linear-gradient(90deg, var(--teal), var(--green));
+}
+.qq-note { font-size: 0.85rem; color: var(--ink-2); margin: 0; }
+
+/* Labels sit back so the inputs lead. */
+.qq label, .fq-form label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-2); margin-bottom: 5px;
+}
+.qq .label-note, .fq-form .label-note {
+  display: block; font-size: 0.72rem; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: 1px;
+}
+.qq textarea { min-height: 92px; }
+.qq .btn-arrow { transform: rotate(-90deg); }
 .qq input, .qq textarea, .qq select {
   border: 1.5px solid #dcdcdc; border-radius: 8px; background: #fafafa;
   font-size: 16px; padding: 11px 14px;

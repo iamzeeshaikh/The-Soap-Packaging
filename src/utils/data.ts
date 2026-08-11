@@ -29,6 +29,8 @@ export interface Product {
   primaryQuery: string;
   /** One line under the H1 describing what the thing physically is. */
   summary: string;
+  /** ~100-word pitch with a bullet list, shown beside the buy box. */
+  pitch: string;
   intro: string;
   sections: Section[];
   specs: SpecRow[];
