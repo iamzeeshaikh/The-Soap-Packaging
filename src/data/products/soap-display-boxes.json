@@ -1,172 +1,190 @@
 {
- "slug": "soap-display-boxes",
- "name": "Soap Display Boxes",
- "category": "custom-soap-boxes",
- "categoryName": "Custom Soap Boxes",
- "metaTitle": "Soap Display Boxes and Counter Units That Ship Flat",
- "metaDescription": "Counter display units for soap that ship flat and fold up at the till point. Printed header cards and fitted trays. Get a quote.",
- "h1": "Soap Display Boxes",
- "primaryQuery": "soap display boxes",
- "summary": "Counter units that ship flat, fold up in seconds and hold a run of bars facing the customer.",
- "intro": "<p>Soap display boxes are a shop fitting that arrives flat. Their job is to take a stack of bars that would otherwise sit in a basket and present them upright, branded, at the point where someone is deciding.</p><p>Because a shop assistant assembles it and not a packing line, the thing that matters most about custom soap display boxes is how quickly and how obviously they fold up.</p>",
- "sections": [
-  {
-   "h": "Counter display or shelf tray",
-   "body": "<p><strong>A counter display unit</strong> carries a printed header card standing above the product. It is designed to be seen from across a room and it earns its place at a till point, where the header sits at eye level for someone queueing. It is the format that does the most selling and it takes the most board.</p><p><strong>A shelf tray</strong> has no header. It is a low open box that sits on an existing fixture and simply presents the bars upright and tidy. It costs less, ships in less space and does nothing to attract attention on its own &mdash; which is fine when the shelf position is already good.</p><p>If you are supplying independent retailers who will place the unit wherever there is room, the header is worth paying for. If you are supplying a store with an agreed planogram, a tray is usually enough.</p>"
+  "slug": "soap-display-boxes",
+  "name": "Soap Display Boxes",
+  "category": "custom-soap-boxes",
+  "categoryName": "Custom Soap Boxes",
+  "metaTitle": "Soap Display Boxes and Counter Units That Ship Flat",
+  "metaDescription": "Counter display units for soap that ship flat and fold up at the till point. Printed header cards and fitted trays. Get a quote.",
+  "h1": "Soap Display Boxes",
+  "primaryQuery": "soap display boxes",
+  "summary": "Counter units that ship flat, fold up in seconds and hold a run of bars facing the customer.",
+  "intro": "<p>Soap display boxes are a shop fitting that arrives flat. Their job is to take a stack of bars that would otherwise sit in a basket and present them upright, branded, at the point where someone is deciding.</p><p>Because a shop assistant assembles it and not a packing line, the thing that matters most about custom soap display boxes is how quickly and how obviously they fold up.</p>",
+  "sections": [
+    {
+      "h": "Counter display or shelf tray",
+      "body": "<p><strong>A counter display unit</strong> carries a printed header card standing above the product. It is designed to be seen from across a room and it earns its place at a till point, where the header sits at eye level for someone queueing. It is the format that does the most selling and it takes the most board.</p><p><strong>A shelf tray</strong> has no header. It is a low open box that sits on an existing fixture and simply presents the bars upright and tidy. It costs less, ships in less space and does nothing to attract attention on its own &mdash; which is fine when the shelf position is already good.</p><p>If you are supplying independent retailers who will place the unit wherever there is room, the header is worth paying for. If you are supplying a store with an agreed planogram, a tray is usually enough.</p>"
+    },
+    {
+      "h": "Assembly has to be obvious",
+      "body": "<p>The person putting this together is busy and has not read anything. A display that needs a diagram will end up assembled wrong or left in the stockroom.</p><p>Two things solve it: an auto-lock base that forms as the unit is opened out, and folds that only work one way. We build both in where the structure allows, and a display that takes under thirty seconds to erect gets used.</p>"
+    },
+    {
+      "h": "Capacity and refilling",
+      "body": "<p>Size the unit to what a shop will realistically sell before someone refills it &mdash; commonly twelve to twenty-four bars for a counter display. Bigger is not better: a half-empty display looks worse than a smaller full one.</p><p>Leave enough clearance that a bar can be lifted out with one hand without disturbing the ones beside it. A tray packed tight looks good on day one and looks ransacked by day three.</p>"
+    },
+    {
+      "h": "Board weight and loading",
+      "body": "<p>A display holding twenty bars is carrying real weight, and unlike a carton it is carrying it unsupported. E-flute corrugated is the usual specification, litho-laminated so the print quality holds up.</p><p>Solid board displays work at smaller capacities but will bow across the base under a full load. If the unit is more than about 200&nbsp;mm across, corrugated is the safer answer.</p>"
+    },
+    {
+      "h": "Designing the header card",
+      "body": "<p>The header is the part doing the selling and it is usually treated as an afterthought. It is read from two or three metres away, so it needs one message at a size that works at that distance &mdash; a brand name and a product category, not a paragraph.</p><p>Keep any pricing off the printed header. Prices change, and a display with an outdated price on it either gets covered with a sticker or thrown away.</p>"
+    },
+    {
+      "h": "Getting a display accepted by the shop",
+      "body": "<p>A counter display only works if a retailer agrees to give up counter space for it, and counter space is the most contested real estate in any shop. Designing one without asking the buyer first is how displays end up in a stockroom.</p><h3>Questions to ask the buyer</h3><p>What footprint will they accept? Is there a height limit &mdash; sightlines over a counter are often capped? Do they want it pre-filled or will staff fill it? Does the shop have a planogram that dictates dimensions? And who takes the empty display away when it is done?</p><p>The answers usually constrain the design more than any aesthetic decision will. A display built to a footprint the buyer has already agreed to is a display that gets used. One built to look impressive in a photograph tends to be politely declined.</p>"
+    },
+    {
+      "h": "How the display empties",
+      "body": "<p>A display is at its best when it is full and at its most revealing when it is nearly empty, which is the state it spends most of its life in.</p><p>Design for the last three bars. A tray with a high front wall looks generous when loaded and hides the stock completely once it is half sold, so the display stops selling exactly when you most want it to. A raked base or a lower front lip keeps the remaining product visible and reachable.</p><p>Front-loading matters for the same reason. If a shop assistant has to lift the whole display to refill it, or take it apart, it will not be refilled promptly. A tray that can be topped up from the front, in one movement, without disturbing the header card, is the one that stays full.</p><p>It is also worth deciding what the display looks like empty, because for a few days it will be. A well-printed base with your brand on it is a small advertisement; a bare grey tray is a request to throw it away.</p>"
+    },
+    {
+      "h": "Shipping the display with the stock inside it",
+      "body": "<p>There are two ways to get a display into a shop and they have different failure modes.</p><p>Pre-filled and shipped as one unit is the easiest for the retailer &mdash; it arrives, it comes out of the outer carton, it goes on the counter. It costs more to ship, it needs an outer strong enough to protect a loaded display, and the corners are where it will fail. Corner damage on a display is fatal in a way it is not on a shipping box, because the display is the thing on show.</p><p>Flat-packed with the stock separate is cheaper to send and puts the assembly on the shop, which brings you back to whether assembly is genuinely obvious without instructions. For a small independent stockist it is usually fine. For a chain with high staff turnover it is usually not.</p><p>Whichever you choose, send one more display than the order needs. The spare costs very little and it removes the phone call about a crushed corner entirely.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Formats",
+      "value": "Counter display unit with header, or open shelf tray"
+    },
+    {
+      "label": "Material",
+      "value": "E-flute corrugated, litho-laminated; solid board at small sizes"
+    },
+    {
+      "label": "Capacity",
+      "value": "Typically 12–24 bars for a counter unit"
+    },
+    {
+      "label": "Base",
+      "value": "Auto-lock where the structure allows"
+    },
+    {
+      "label": "Assembly",
+      "value": "Designed to erect in under 30 seconds without instructions"
+    },
+    {
+      "label": "Header card",
+      "value": "Printed, sized to read at two to three metres"
+    },
+    {
+      "label": "Printing",
+      "value": "Full-colour CMYK, PMS spot"
+    },
+    {
+      "label": "Finish",
+      "value": "Matte or gloss lamination for handling resistance"
+    },
+    {
+      "label": "Pricing",
+      "value": "Keep off the printed header so it can change"
+    },
+    {
+      "label": "Delivery",
+      "value": "Ships flat"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How many bars should a display hold?",
+      "a": "<p>Twelve to twenty-four for a counter unit. Size it to what will sell before a refill &mdash; a half-empty large display looks worse than a full small one.</p>"
+    },
+    {
+      "q": "Will the display hold up under a full load?",
+      "a": "<p>In E-flute corrugated, yes. Solid board is fine at small sizes but bows across the base once the unit gets much past 200&nbsp;mm wide.</p>"
+    },
+    {
+      "q": "Do displays ship assembled?",
+      "a": "<p>No, they ship flat and fold up in store. That is most of the point &mdash; an assembled display is almost entirely air to ship.</p>"
+    },
+    {
+      "q": "Should I print the price on the header?",
+      "a": "<p>No. Prices change and a printed price turns a reusable display into a disposable one. Leave space for a removable price strip instead.</p>"
+    },
+    {
+      "q": "Can a display double as a shipper?",
+      "a": "<p>Sometimes &mdash; a shelf-ready design that ships full and is opened to become the display. It needs to be specified that way from the start, and it constrains the shape. Mention it at quote stage.</p>"
+    },
+    {
+      "q": "How fast should a display be to assemble?",
+      "a": "<p>Under thirty seconds, without instructions. The person building it is busy and has not read anything &mdash; anything that needs a diagram ends up in the stockroom.</p>"
+    },
+    {
+      "q": "Can the header be changed without a new display?",
+      "a": "<p>Yes, if you order the header as a separate printed card that slots in. It costs a little more per unit and lets you refresh the message without reprinting the tray.</p>"
+    },
+    {
+      "q": "Will a display hold up in a damp shop?",
+      "a": "<p>Corrugated softens in sustained damp. For a bathroom-adjacent or outdoor market setting, specify a laminated liner and expect to replace units more often than in a dry shop.</p>"
+    },
+    {
+      "q": "What is the best capacity for a counter unit?",
+      "a": "<p>Twelve to twenty-four bars. Size it to what sells before someone refills &mdash; a half-empty large display looks worse than a full small one.</p>"
+    },
+    {
+      "q": "Can you make a floor-standing display?",
+      "a": "<p>That is a different structure with its own engineering, and it needs heavier board and a weighted base. Tell us the height and load and we will quote it as a separate item.</p>"
+    },
+    {
+      "q": "Do displays ship inside the product carton?",
+      "a": "<p>They can, as a shelf-ready design that arrives full and is opened to become the display. It has to be specified that way from the start because it constrains the shape.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/10/custom-soap-gift-boxes.webp",
+    "alt": "A kraft hinged box holding four pastel bars — Soap Display Boxes",
+    "title": "Soap Display Boxes — a kraft hinged box holding four pastel bars"
   },
-  {
-   "h": "Assembly has to be obvious",
-   "body": "<p>The person putting this together is busy and has not read anything. A display that needs a diagram will end up assembled wrong or left in the stockroom.</p><p>Two things solve it: an auto-lock base that forms as the unit is opened out, and folds that only work one way. We build both in where the structure allows, and a display that takes under thirty seconds to erect gets used.</p>"
-  },
-  {
-   "h": "Capacity and refilling",
-   "body": "<p>Size the unit to what a shop will realistically sell before someone refills it &mdash; commonly twelve to twenty-four bars for a counter display. Bigger is not better: a half-empty display looks worse than a smaller full one.</p><p>Leave enough clearance that a bar can be lifted out with one hand without disturbing the ones beside it. A tray packed tight looks good on day one and looks ransacked by day three.</p>"
-  },
-  {
-   "h": "Board weight and loading",
-   "body": "<p>A display holding twenty bars is carrying real weight, and unlike a carton it is carrying it unsupported. E-flute corrugated is the usual specification, litho-laminated so the print quality holds up.</p><p>Solid board displays work at smaller capacities but will bow across the base under a full load. If the unit is more than about 200&nbsp;mm across, corrugated is the safer answer.</p>"
-  },
-  {
-   "h": "Designing the header card",
-   "body": "<p>The header is the part doing the selling and it is usually treated as an afterthought. It is read from two or three metres away, so it needs one message at a size that works at that distance &mdash; a brand name and a product category, not a paragraph.</p><p>Keep any pricing off the printed header. Prices change, and a display with an outdated price on it either gets covered with a sticker or thrown away.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Formats",
-   "value": "Counter display unit with header, or open shelf tray"
-  },
-  {
-   "label": "Material",
-   "value": "E-flute corrugated, litho-laminated; solid board at small sizes"
-  },
-  {
-   "label": "Capacity",
-   "value": "Typically 12–24 bars for a counter unit"
-  },
-  {
-   "label": "Base",
-   "value": "Auto-lock where the structure allows"
-  },
-  {
-   "label": "Assembly",
-   "value": "Designed to erect in under 30 seconds without instructions"
-  },
-  {
-   "label": "Header card",
-   "value": "Printed, sized to read at two to three metres"
-  },
-  {
-   "label": "Printing",
-   "value": "Full-colour CMYK, PMS spot"
-  },
-  {
-   "label": "Finish",
-   "value": "Matte or gloss lamination for handling resistance"
-  },
-  {
-   "label": "Pricing",
-   "value": "Keep off the printed header so it can change"
-  },
-  {
-   "label": "Delivery",
-   "value": "Ships flat"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "How many bars should a display hold?",
-   "a": "<p>Twelve to twenty-four for a counter unit. Size it to what will sell before a refill &mdash; a half-empty large display looks worse than a full small one.</p>"
-  },
-  {
-   "q": "Will the display hold up under a full load?",
-   "a": "<p>In E-flute corrugated, yes. Solid board is fine at small sizes but bows across the base once the unit gets much past 200&nbsp;mm wide.</p>"
-  },
-  {
-   "q": "Do displays ship assembled?",
-   "a": "<p>No, they ship flat and fold up in store. That is most of the point &mdash; an assembled display is almost entirely air to ship.</p>"
-  },
-  {
-   "q": "Should I print the price on the header?",
-   "a": "<p>No. Prices change and a printed price turns a reusable display into a disposable one. Leave space for a removable price strip instead.</p>"
-  },
-  {
-   "q": "Can a display double as a shipper?",
-   "a": "<p>Sometimes &mdash; a shelf-ready design that ships full and is opened to become the display. It needs to be specified that way from the start, and it constrains the shape. Mention it at quote stage.</p>"
-  },
-  {
-   "q": "How fast should a display be to assemble?",
-   "a": "<p>Under thirty seconds, without instructions. The person building it is busy and has not read anything &mdash; anything that needs a diagram ends up in the stockroom.</p>"
-  },
-  {
-   "q": "Can the header be changed without a new display?",
-   "a": "<p>Yes, if you order the header as a separate printed card that slots in. It costs a little more per unit and lets you refresh the message without reprinting the tray.</p>"
-  },
-  {
-   "q": "Will a display hold up in a damp shop?",
-   "a": "<p>Corrugated softens in sustained damp. For a bathroom-adjacent or outdoor market setting, specify a laminated liner and expect to replace units more often than in a dry shop.</p>"
-  },
-  {
-   "q": "What is the best capacity for a counter unit?",
-   "a": "<p>Twelve to twenty-four bars. Size it to what sells before someone refills &mdash; a half-empty large display looks worse than a full small one.</p>"
-  },
-  {
-   "q": "Can you make a floor-standing display?",
-   "a": "<p>That is a different structure with its own engineering, and it needs heavier board and a weighted base. Tell us the height and load and we will quote it as a separate item.</p>"
-  },
-  {
-   "q": "Do displays ship inside the product carton?",
-   "a": "<p>They can, as a shelf-ready design that arrives full and is opened to become the display. It has to be specified that way from the start because it constrains the shape.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/11/printed-soap-display-boxes.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-soap-display-boxes.png",
-  "alt": "printed soap display boxes",
-  "title": "printed soap display boxes"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/11/soap-display-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/soap-display-boxes.png",
-   "alt": "soap display boxes",
-   "title": "soap display boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/custom-soap-display-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-soap-display-boxes.png",
-   "alt": "custom soap display boxes",
-   "title": "custom soap display boxes"
-  },
-  {
-   "src": "/images/uploads/2023/11/printed-soap-display-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-soap-display-boxes.png",
-   "alt": "printed soap display boxes",
-   "title": "printed soap display boxes"
-  }
- ],
- "related": [
-  "soap-bar-boxes",
-  "soap-boxes-with-window",
-  "bathroom-soap-boxes",
-  "soap-gift-boxes"
- ],
- "date": "2023-11-16 07:06:30",
- "pitch": "<p>Soap display boxes are a shop fitting that arrives flat. Custom soap display boxes take bars that would otherwise sit in a basket and present them upright and branded where somebody is deciding.</p><ul><li><strong>Assembles in under thirty seconds</strong>, because the person building it has not read anything</li><li><strong>Printed header card</strong> sized to read from two or three metres away</li><li><strong>Cardboard soap display boxes</strong> in E-flute, so a full unit does not bow across the base</li><li><strong>12&ndash;24 bar capacity</strong> &mdash; sized to what sells before someone refills it</li></ul><p>Tell us the bar size and how many it should hold. Keep pricing off the printed header.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/10/handcrafted-soap-packaging.webp",
+      "alt": "A kraft mailer box packed with four coloured bars — Soap Display Boxes",
+      "title": "Soap Display Boxes — a kraft mailer box packed with four coloured bars"
+    },
+    {
+      "src": "/images/uploads/2023/11/How-to-design-ideal-custom-soap-boxes.webp",
+      "alt": "A group of small kraft cartons — Soap Display Boxes",
+      "title": "Soap Display Boxes — a group of small kraft cartons"
+    },
+    {
+      "src": "/images/uploads/2023/11/What-kind-of-boxes-should-we-use-for-soap-packaging_.webp",
+      "alt": "An assortment of kraft cartons — Soap Display Boxes",
+      "title": "Soap Display Boxes — an assortment of kraft cartons"
+    },
+    {
+      "src": "/images/uploads/2023/10/luxury-soap-packaging.webp",
+      "alt": "Printed cartons stacked in three colours — Soap Display Boxes",
+      "title": "Soap Display Boxes — printed cartons stacked in three colours"
+    },
+    {
+      "src": "/images/uploads/2023/10/eco-friendly-soap-packaging.webp",
+      "alt": "A printed brown carton for a multi-bar set — Soap Display Boxes",
+      "title": "Soap Display Boxes — a printed brown carton for a multi-bar set"
+    }
+  ],
+  "related": [
+    "soap-bar-boxes",
+    "soap-boxes-with-window",
+    "bathroom-soap-boxes",
+    "soap-gift-boxes"
+  ],
+  "date": "2023-11-16 07:06:30",
+  "pitch": "<p>Soap display boxes are a shop fitting that arrives flat. Custom soap display boxes take bars that would otherwise sit in a basket and present them upright and branded where somebody is deciding.</p><ul><li><strong>Assembles in under thirty seconds</strong>, because the person building it has not read anything</li><li><strong>Printed header card</strong> sized to read from two or three metres away</li><li><strong>Cardboard soap display boxes</strong> in E-flute, so a full unit does not bow across the base</li><li><strong>12&ndash;24 bar capacity</strong> &mdash; sized to what sells before someone refills it</li></ul><p>Tell us the bar size and how many it should hold. Keep pricing off the printed header.</p>"
 }

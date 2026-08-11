@@ -140,29 +140,35 @@
     }
   ],
   "image": {
-    "src": "/images/uploads/2023/11/printed-christmas-soap-box.webp",
-    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-christmas-soap-box.png",
-    "alt": "printed christmas soap box",
-    "title": "printed christmas soap box"
+    "src": "/images/uploads/2023/10/gift-soap-boxes.webp",
+    "alt": "Gold gift boxes filled with shred and soap — Christmas Soap Boxes",
+    "title": "Christmas Soap Boxes — gold gift boxes filled with shred and soap"
   },
   "gallery": [
     {
-      "src": "/images/uploads/2023/11/christmas-soap-boxes.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/christmas-soap-boxes.png",
-      "alt": "christmas soap boxes",
-      "title": "christmas soap boxes"
+      "src": "/images/uploads/2023/10/soap-gift-packaging.webp",
+      "alt": "A kraft gift box tied with ribbon — Christmas Soap Boxes",
+      "title": "Christmas Soap Boxes — a kraft gift box tied with ribbon"
     },
     {
-      "src": "/images/uploads/2023/11/custom-christmas-soap-boxes.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/custom-christmas-soap-boxes.png",
-      "alt": "custom christmas soap boxes",
-      "title": "custom christmas soap boxes"
+      "src": "/images/uploads/2023/10/custom-soap-sleeves.webp",
+      "alt": "A floral sleeve with ribbon-tied wrapped bars — Christmas Soap Boxes",
+      "title": "Christmas Soap Boxes — a floral sleeve with ribbon-tied wrapped bars"
     },
     {
-      "src": "/images/uploads/2023/11/printed-christmas-soap-box.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/11/printed-christmas-soap-box.png",
-      "alt": "printed christmas soap box",
-      "title": "printed christmas soap box"
+      "src": "/images/uploads/2023/10/luxury-soap-packaging.webp",
+      "alt": "Printed cartons stacked in three colours — Christmas Soap Boxes",
+      "title": "Christmas Soap Boxes — printed cartons stacked in three colours"
+    },
+    {
+      "src": "/images/uploads/2023/10/soap-gift-boxes.webp",
+      "alt": "A window gift box holding soap and a candle — Christmas Soap Boxes",
+      "title": "Christmas Soap Boxes — a window gift box holding soap and a candle"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-soap-gift-boxes.webp",
+      "alt": "A kraft hinged box holding four pastel bars — Christmas Soap Boxes",
+      "title": "Christmas Soap Boxes — a kraft hinged box holding four pastel bars"
     }
   ],
   "related": [

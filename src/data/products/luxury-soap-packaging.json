@@ -1,182 +1,194 @@
 {
- "slug": "luxury-soap-packaging",
- "name": "Luxury Soap Packaging",
- "category": "custom-soap-boxes",
- "categoryName": "Custom Soap Boxes",
- "metaTitle": "Luxury Soap Packaging and Rigid Soap Boxes",
- "metaDescription": "Rigid and finished soap packaging for premium ranges — wrapped board, foil, emboss and soft-touch. Send your bar size for a quote.",
- "h1": "Luxury Soap Packaging",
- "primaryQuery": "luxury soap packaging",
- "summary": "Rigid construction and specialist finishing for bars sold at a premium price.",
- "intro": "<p>Luxury soap packaging is not a material, it is a set of decisions about weight, resistance and finish. A premium soap box feels heavier than expected, the lid comes off with a slight drag rather than falling away, and the print carries something a four-colour press alone cannot produce.</p><p>All three cost money, and only some are worth it for any given product. This page is about which of them actually change how a bar is perceived, and which just add to the quote.</p>",
- "sections": [
-  {
-   "h": "Rigid construction, and when it earns its cost",
-   "body": "<p>A rigid box is greyboard, 2&ndash;3&nbsp;mm thick, wrapped in printed paper. It does not fold flat, it does not crease, and it holds its shape for the life of the product. That is what separates it from a folding carton at any thickness.</p><p>It costs several times as much per unit and takes far more space in transit, because you are shipping made-up boxes rather than flat sheets. It is worth it when the box is part of what the customer is buying &mdash; gift sets, limited editions, anything retained after the soap is used. It is not worth it for a single bar that will be unwrapped and put in a shower.</p>"
+  "slug": "luxury-soap-packaging",
+  "name": "Luxury Soap Packaging",
+  "category": "custom-soap-boxes",
+  "categoryName": "Custom Soap Boxes",
+  "metaTitle": "Luxury Soap Packaging and Rigid Soap Boxes",
+  "metaDescription": "Rigid and finished soap packaging for premium ranges — wrapped board, foil, emboss and soft-touch. Send your bar size for a quote.",
+  "h1": "Luxury Soap Packaging",
+  "primaryQuery": "luxury soap packaging",
+  "summary": "Rigid construction and specialist finishing for bars sold at a premium price.",
+  "intro": "<p>Luxury soap packaging is not a material, it is a set of decisions about weight, resistance and finish. A premium soap box feels heavier than expected, the lid comes off with a slight drag rather than falling away, and the print carries something a four-colour press alone cannot produce.</p><p>All three cost money, and only some are worth it for any given product. This page is about which of them actually change how a bar is perceived, and which just add to the quote.</p>",
+  "sections": [
+    {
+      "h": "Rigid construction, and when it earns its cost",
+      "body": "<p>A rigid box is greyboard, 2&ndash;3&nbsp;mm thick, wrapped in printed paper. It does not fold flat, it does not crease, and it holds its shape for the life of the product. That is what separates it from a folding carton at any thickness.</p><p>It costs several times as much per unit and takes far more space in transit, because you are shipping made-up boxes rather than flat sheets. It is worth it when the box is part of what the customer is buying &mdash; gift sets, limited editions, anything retained after the soap is used. It is not worth it for a single bar that will be unwrapped and put in a shower.</p>"
+    },
+    {
+      "h": "The lid fit",
+      "body": "<p>On a two-piece rigid box, the gap between lid and base is the single detail that most affects how the packaging feels. Too tight and the lid sticks or scuffs the wrap; too loose and it drops off, which reads as cheap however good the printing is.</p><p>We work to a controlled clearance so the lid descends slowly under its own weight and stops. It is a small tolerance and it is the reason rigid boxes are quoted differently from cartons.</p>"
+    },
+    {
+      "h": "Finishes that actually register",
+      "body": "<p>In rough order of visual impact per dollar:</p><ul><li><strong>Foil stamping</strong> is the most noticeable. Metallic foil pressed into the wrap with a heated die. Works on simple shapes and type; fine serifs and hairlines fill in.</li><li><strong>Soft-touch lamination</strong> changes how the box feels before anyone looks at it. It also marks where handled with oily hands, which matters for soap.</li><li><strong>Embossing and debossing</strong> put the brand into the surface rather than on it. Visible from the reverse of the panel, so plan where it lands.</li><li><strong>Spot UV</strong> over matte gives contrast without adding a colour. Needs its own artwork layer.</li></ul><p>Stacking all four rarely looks more expensive. It usually looks busy.</p>"
+    },
+    {
+      "h": "Colour matching across a range",
+      "body": "<p>Premium ranges live or die on consistency. A brand colour that shifts between the box, the <a href=\"/product-category/custom-soap-labels-sticker/\">printed soap label</a> and the outer carton is more damaging than a slightly wrong colour applied consistently.</p><p>Two things make it repeatable: specify the colour as a Pantone reference rather than a CMYK build, and print the whole range together where possible. Items printed on the same stock in the same run will match each other far more closely than the same items ordered separately six months apart.</p>"
+    },
+    {
+      "h": "Inserts and what the box does when opened",
+      "body": "<p>A rigid box with a bar rattling inside it undoes everything else. Fitted inserts &mdash; die-cut board platforms, moulded fibre trays or foam &mdash; hold the product in position and control what the customer sees first.</p><p>For a multi-bar gift set, a die-cut board insert with individual cavities is usually the right balance: it ships flat, folds up, and costs a fraction of moulded pulp tooling.</p>"
+    },
+    {
+      "h": "A cheaper route to the same effect",
+      "body": "<p>If rigid is beyond the budget, the closest approximation is a heavy folding carton in 24&nbsp;pt with matte lamination and a single foil detail. It will not feel like a rigid box, but it will feel like a considered one, and the unit cost is closer to a standard carton than to rigid.</p><p>The upgrade worth making first is almost always the finish rather than the structure. Most people notice foil before they notice board thickness.</p>"
+    },
+    {
+      "h": "Weight, and why it reads as expensive",
+      "body": "<p>People judge the value of packaging with their hands before they think about it. Density is most of that judgement: two boxes of identical size, one noticeably heavier, will be described as better made even by someone who cannot say why.</p><p>Rigid board is heavy because it is greyboard, typically 1.5 to 3&nbsp;mm of it, wrapped in a printed paper. That is where the weight comes from, and it is the single most reliable lever on perceived quality in the whole category.</p><h3>Cheaper ways to add perceived weight</h3><p>If a rigid box is out of budget, the substitutes that actually work are a heavier folding board than the job strictly needs, a thick uncoated wrap with texture, and an insert that stops the product moving. The one that never works is a big empty box &mdash; a light box with air in it feels worse than a small dense one, and shoppers read the difference immediately.</p>"
+    },
+    {
+      "h": "The order in which it opens",
+      "body": "<p>A luxury box is a sequence, not a container. The customer does a handful of things in a fixed order, and each one is a chance to either build the impression or drop it.</p><p>They pick it up. They find the opening. They lift the lid &mdash; and if the fit is right there is a soft resistance and a sound. They see whatever is on the inside of the lid. They move a layer of tissue. They lift the bar out of a recess that holds it.</p><p>Almost none of that costs much individually and all of it is decided at the dieline stage. The two most common failures are a lid that opens too easily, which turns the reveal into nothing, and a bar that sits loose in the base, which undoes everything the outside promised. Printing the inside of the lid is the cheapest single upgrade available, because it is the surface the customer is looking straight at during the one second the box is doing its job. There is more on this in our note on <a href=\"/why-luxury-soap-packaging-makes-a-difference-in-buyer-perception/\">how packaging shapes buyer perception</a>.</p>"
+    },
+    {
+      "h": "How rigid boxes arrive, and what to do with them",
+      "body": "<p>This is the part that surprises people. Folding cartons arrive flat and take almost no room. Rigid boxes are glued, assembled and three-dimensional when they leave the factory, so a thousand of them arrive as a thousand boxes.</p><p>That has three consequences worth planning for. Freight costs more, because you are shipping air. Storage needs real space, and it needs to be dry &mdash; greyboard takes up moisture and a damp store will warp lids so they no longer close properly. And the minimum sensible order quantity tends to be higher than for folding cartons, because the setup is more involved.</p><p>Collapsible rigid boxes exist and are worth asking about: they ship flat and are folded up with magnets or tabs at the point of packing. They cost a little more per unit and save a great deal on freight and storage, which usually makes them cheaper overall once the boxes have to travel any distance.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Construction",
+      "value": "Two-piece rigid lid and base, or heavy folding carton"
+    },
+    {
+      "label": "Rigid board",
+      "value": "2–3 mm greyboard, paper wrapped"
+    },
+    {
+      "label": "Carton alternative",
+      "value": "20–24 pt SBS with lamination"
+    },
+    {
+      "label": "Wrap stock",
+      "value": "Coated or uncoated art paper, or specialty texture"
+    },
+    {
+      "label": "Printing",
+      "value": "Full-colour CMYK plus PMS spot"
+    },
+    {
+      "label": "Finish",
+      "value": "Matte, gloss or soft-touch lamination"
+    },
+    {
+      "label": "Embellishment",
+      "value": "Foil stamping, embossing, debossing, spot UV"
+    },
+    {
+      "label": "Insert",
+      "value": "Die-cut board platform, moulded fibre or foam"
+    },
+    {
+      "label": "Lid clearance",
+      "value": "Controlled so the lid settles under its own weight"
+    },
+    {
+      "label": "Delivery",
+      "value": "Rigid boxes ship assembled; cartons ship flat"
+    },
+    {
+      "label": "Lid clearance",
+      "value": "Controlled so the lid settles under its own weight"
+    },
+    {
+      "label": "Foil colours",
+      "value": "Gold, silver, copper, and matt or gloss finishes"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector for foil and emboss; separate layer per embellishment"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What makes a soap box feel expensive?",
+      "a": "<p>Weight, resistance and one well-chosen finish. Rigid board supplies the first two, foil or soft-touch the third. Adding every available embellishment usually reads as busy rather than premium.</p>"
+    },
+    {
+      "q": "Do rigid boxes ship flat?",
+      "a": "<p>No &mdash; that is the trade-off. Rigid construction cannot fold, so you are paying freight on made-up boxes. It is the main reason rigid costs more in total than the unit price suggests.</p>"
+    },
+    {
+      "q": "Can I foil on kraft board?",
+      "a": "<p>Yes, and gold or copper foil on brown kraft is a strong combination. Foil sits on the surface rather than soaking in, so it stays bright on a board that would dull a printed metallic ink.</p>"
+    },
+    {
+      "q": "Is soft-touch a good idea for soap?",
+      "a": "<p>It feels excellent and it marks. Soft-touch picks up oil from fingers, and soap is a product people handle with slightly greasy hands. For a gift box that is opened once it is ideal; for a retail box handled repeatedly, matte is more forgiving.</p>"
+    },
+    {
+      "q": "How do I keep colour consistent across a range?",
+      "a": "<p>Specify a Pantone reference rather than a CMYK build, and print the range together where you can. See <a href=\"/how-to-choose-packaging-for-luxury-soap/\">choosing packaging for luxury soap</a> for the full approach.</p>"
+    },
+    {
+      "q": "How long does a rigid box take to make?",
+      "a": "<p>Longer than a folding carton, because the greyboard is cut, the wrap is printed separately and the two are assembled. Add a foil or emboss die and there is another step at the front. Give us your in-hand date at quote stage rather than after artwork.</p>"
+    },
+    {
+      "q": "Can I emboss and foil the same area?",
+      "a": "<p>Yes &mdash; a combination die does both in one hit, which registers perfectly and costs less than two passes. It only works on simple shapes; fine detail fills in under the pressure.</p>"
+    },
+    {
+      "q": "Do rigid boxes come flat-packed?",
+      "a": "<p>No. Rigid construction cannot fold, so they arrive made up. That is the main reason total cost runs higher than the unit price suggests &mdash; you are paying freight on volume rather than weight.</p>"
+    },
+    {
+      "q": "What insert suits a single premium bar?",
+      "a": "<p>A die-cut board platform with a recess the shape of the bar. It holds the soap square, costs a fraction of moulded pulp, and ships flat inside the box.</p>"
+    },
+    {
+      "q": "Will the wrap paper scuff in transit?",
+      "a": "<p>Uncoated wraps mark more readily than laminated ones. If the boxes travel loose in a carton, either specify a matte laminate on the wrap or ask for them to be bagged individually.</p>"
+    },
+    {
+      "q": "Is soft-touch worth it on soap packaging?",
+      "a": "<p>On a gift box opened once, yes &mdash; it is the finish people notice by hand before they look. On a retail box handled repeatedly by shoppers with slightly oily fingers, it marks, and matte is the more forgiving choice.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/10/luxury-soap-packaging.webp",
+    "alt": "Printed cartons stacked in three colours — Luxury Soap Packaging",
+    "title": "Luxury Soap Packaging — printed cartons stacked in three colours"
   },
-  {
-   "h": "The lid fit",
-   "body": "<p>On a two-piece rigid box, the gap between lid and base is the single detail that most affects how the packaging feels. Too tight and the lid sticks or scuffs the wrap; too loose and it drops off, which reads as cheap however good the printing is.</p><p>We work to a controlled clearance so the lid descends slowly under its own weight and stops. It is a small tolerance and it is the reason rigid boxes are quoted differently from cartons.</p>"
-  },
-  {
-   "h": "Finishes that actually register",
-   "body": "<p>In rough order of visual impact per dollar:</p><ul><li><strong>Foil stamping</strong> is the most noticeable. Metallic foil pressed into the wrap with a heated die. Works on simple shapes and type; fine serifs and hairlines fill in.</li><li><strong>Soft-touch lamination</strong> changes how the box feels before anyone looks at it. It also marks where handled with oily hands, which matters for soap.</li><li><strong>Embossing and debossing</strong> put the brand into the surface rather than on it. Visible from the reverse of the panel, so plan where it lands.</li><li><strong>Spot UV</strong> over matte gives contrast without adding a colour. Needs its own artwork layer.</li></ul><p>Stacking all four rarely looks more expensive. It usually looks busy.</p>"
-  },
-  {
-   "h": "Colour matching across a range",
-   "body": "<p>Premium ranges live or die on consistency. A brand colour that shifts between the box, the <a href=\"/product-category/custom-soap-labels-sticker/\">printed soap label</a> and the outer carton is more damaging than a slightly wrong colour applied consistently.</p><p>Two things make it repeatable: specify the colour as a Pantone reference rather than a CMYK build, and print the whole range together where possible. Items printed on the same stock in the same run will match each other far more closely than the same items ordered separately six months apart.</p>"
-  },
-  {
-   "h": "Inserts and what the box does when opened",
-   "body": "<p>A rigid box with a bar rattling inside it undoes everything else. Fitted inserts &mdash; die-cut board platforms, moulded fibre trays or foam &mdash; hold the product in position and control what the customer sees first.</p><p>For a multi-bar gift set, a die-cut board insert with individual cavities is usually the right balance: it ships flat, folds up, and costs a fraction of moulded pulp tooling.</p>"
-  },
-  {
-   "h": "A cheaper route to the same effect",
-   "body": "<p>If rigid is beyond the budget, the closest approximation is a heavy folding carton in 24&nbsp;pt with matte lamination and a single foil detail. It will not feel like a rigid box, but it will feel like a considered one, and the unit cost is closer to a standard carton than to rigid.</p><p>The upgrade worth making first is almost always the finish rather than the structure. Most people notice foil before they notice board thickness.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Construction",
-   "value": "Two-piece rigid lid and base, or heavy folding carton"
-  },
-  {
-   "label": "Rigid board",
-   "value": "2–3 mm greyboard, paper wrapped"
-  },
-  {
-   "label": "Carton alternative",
-   "value": "20–24 pt SBS with lamination"
-  },
-  {
-   "label": "Wrap stock",
-   "value": "Coated or uncoated art paper, or specialty texture"
-  },
-  {
-   "label": "Printing",
-   "value": "Full-colour CMYK plus PMS spot"
-  },
-  {
-   "label": "Finish",
-   "value": "Matte, gloss or soft-touch lamination"
-  },
-  {
-   "label": "Embellishment",
-   "value": "Foil stamping, embossing, debossing, spot UV"
-  },
-  {
-   "label": "Insert",
-   "value": "Die-cut board platform, moulded fibre or foam"
-  },
-  {
-   "label": "Lid clearance",
-   "value": "Controlled so the lid settles under its own weight"
-  },
-  {
-   "label": "Delivery",
-   "value": "Rigid boxes ship assembled; cartons ship flat"
-  },
-  {
-   "label": "Lid clearance",
-   "value": "Controlled so the lid settles under its own weight"
-  },
-  {
-   "label": "Foil colours",
-   "value": "Gold, silver, copper, and matt or gloss finishes"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector for foil and emboss; separate layer per embellishment"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  }
- ],
- "faqs": [
-  {
-   "q": "What makes a soap box feel expensive?",
-   "a": "<p>Weight, resistance and one well-chosen finish. Rigid board supplies the first two, foil or soft-touch the third. Adding every available embellishment usually reads as busy rather than premium.</p>"
-  },
-  {
-   "q": "Do rigid boxes ship flat?",
-   "a": "<p>No &mdash; that is the trade-off. Rigid construction cannot fold, so you are paying freight on made-up boxes. It is the main reason rigid costs more in total than the unit price suggests.</p>"
-  },
-  {
-   "q": "Can I foil on kraft board?",
-   "a": "<p>Yes, and gold or copper foil on brown kraft is a strong combination. Foil sits on the surface rather than soaking in, so it stays bright on a board that would dull a printed metallic ink.</p>"
-  },
-  {
-   "q": "Is soft-touch a good idea for soap?",
-   "a": "<p>It feels excellent and it marks. Soft-touch picks up oil from fingers, and soap is a product people handle with slightly greasy hands. For a gift box that is opened once it is ideal; for a retail box handled repeatedly, matte is more forgiving.</p>"
-  },
-  {
-   "q": "How do I keep colour consistent across a range?",
-   "a": "<p>Specify a Pantone reference rather than a CMYK build, and print the range together where you can. See <a href=\"/how-to-choose-packaging-for-luxury-soap/\">choosing packaging for luxury soap</a> for the full approach.</p>"
-  },
-  {
-   "q": "How long does a rigid box take to make?",
-   "a": "<p>Longer than a folding carton, because the greyboard is cut, the wrap is printed separately and the two are assembled. Add a foil or emboss die and there is another step at the front. Give us your in-hand date at quote stage rather than after artwork.</p>"
-  },
-  {
-   "q": "Can I emboss and foil the same area?",
-   "a": "<p>Yes &mdash; a combination die does both in one hit, which registers perfectly and costs less than two passes. It only works on simple shapes; fine detail fills in under the pressure.</p>"
-  },
-  {
-   "q": "Do rigid boxes come flat-packed?",
-   "a": "<p>No. Rigid construction cannot fold, so they arrive made up. That is the main reason total cost runs higher than the unit price suggests &mdash; you are paying freight on volume rather than weight.</p>"
-  },
-  {
-   "q": "What insert suits a single premium bar?",
-   "a": "<p>A die-cut board platform with a recess the shape of the bar. It holds the soap square, costs a fraction of moulded pulp, and ships flat inside the box.</p>"
-  },
-  {
-   "q": "Will the wrap paper scuff in transit?",
-   "a": "<p>Uncoated wraps mark more readily than laminated ones. If the boxes travel loose in a carton, either specify a matte laminate on the wrap or ask for them to be bagged individually.</p>"
-  },
-  {
-   "q": "Is soft-touch worth it on soap packaging?",
-   "a": "<p>On a gift box opened once, yes &mdash; it is the finish people notice by hand before they look. On a retail box handled repeatedly by shoppers with slightly oily fingers, it marks, and matte is the more forgiving choice.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/10/custom-luxury-soap-packaging.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-luxury-soap-packaging.png",
-  "alt": "custom luxury soap packaging",
-  "title": "custom luxury soap packaging"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/10/luxury-soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/luxury-soap-boxes.png",
-   "alt": "luxury soap boxes",
-   "title": "luxury soap boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/custom-luxury-soap-boxes.png.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-luxury-soap-boxes.png.png",
-   "alt": "custom luxury soap boxes.png",
-   "title": "custom luxury soap boxes.png"
-  },
-  {
-   "src": "/images/uploads/2023/10/custom-luxury-soap-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-luxury-soap-packaging.png",
-   "alt": "custom luxury soap packaging",
-   "title": "custom luxury soap packaging"
-  },
-  {
-   "src": "/images/uploads/2023/10/luxury-soap-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/luxury-soap-packaging.png",
-   "alt": "luxury soap packaging",
-   "title": "luxury soap packaging"
-  }
- ],
- "related": [
-  "soap-gift-boxes",
-  "white-soap-boxes",
-  "soap-boxes-with-window",
-  "christmas-soap-boxes"
- ],
- "date": "2023-10-21 09:51:30",
- "pitch": "<p>Luxury soap packaging is not a material, it is weight, resistance and one well-chosen finish. This is the specification for bars that must justify their price before anyone opens them.</p><ul><li><strong>Rigid luxury soap boxes</strong> in 2&ndash;3 mm wrapped greyboard that holds its shape for good</li><li><strong>Controlled lid clearance</strong> so it settles slowly rather than dropping away</li><li><strong>Foil, emboss, deboss and soft-touch</strong> &mdash; the finishes a four-colour press cannot produce</li><li><strong>Fitted inserts</strong> so nothing rattles and the reveal is deliberate</li></ul><p>Luxury handmade soap packaging also works in heavy cartons for far less. We will quote both.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/10/luxury-soap-boxes.webp",
+      "alt": "A painterly printed wrap around a bar — Luxury Soap Packaging",
+      "title": "Luxury Soap Packaging — a painterly printed wrap around a bar"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-luxury-soap-boxes.png.webp",
+      "alt": "Sleeved bars stacked in a group — Luxury Soap Packaging",
+      "title": "Luxury Soap Packaging — sleeved bars stacked in a group"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-luxury-soap-packaging.webp",
+      "alt": "Printed sleeves and wrapped bars laid out together — Luxury Soap Packaging",
+      "title": "Luxury Soap Packaging — printed sleeves and wrapped bars laid out together"
+    },
+    {
+      "src": "/images/uploads/2023/10/gift-soap-boxes.webp",
+      "alt": "Gold gift boxes filled with shred and soap — Luxury Soap Packaging",
+      "title": "Luxury Soap Packaging — gold gift boxes filled with shred and soap"
+    },
+    {
+      "src": "/images/uploads/2023/10/soap-gift-boxes.webp",
+      "alt": "A window gift box holding soap and a candle — Luxury Soap Packaging",
+      "title": "Luxury Soap Packaging — a window gift box holding soap and a candle"
+    }
+  ],
+  "related": [
+    "soap-gift-boxes",
+    "white-soap-boxes",
+    "soap-boxes-with-window",
+    "christmas-soap-boxes"
+  ],
+  "date": "2023-10-21 09:51:30",
+  "pitch": "<p>Luxury soap packaging is not a material, it is weight, resistance and one well-chosen finish. This is the specification for bars that must justify their price before anyone opens them.</p><ul><li><strong>Rigid luxury soap boxes</strong> in 2&ndash;3 mm wrapped greyboard that holds its shape for good</li><li><strong>Controlled lid clearance</strong> so it settles slowly rather than dropping away</li><li><strong>Foil, emboss, deboss and soft-touch</strong> &mdash; the finishes a four-colour press cannot produce</li><li><strong>Fitted inserts</strong> so nothing rattles and the reveal is deliberate</li></ul><p>Luxury handmade soap packaging also works in heavy cartons for far less. We will quote both.</p>"
 }

@@ -690,10 +690,8 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
 .tab-panel { padding: 34px 0 10px; }
 .tab-panel > section + section { margin-top: 30px; }
 .tab-panel > section > h2:first-child { margin-top: 0; }
-/* A quiet rule under each section heading inside a panel. */
-.tab-panel h2 {
-  font-size: 1.3rem; padding-bottom: 8px; border-bottom: 1px solid var(--border);
-}
+.tab-panel h2 { font-size: 1.35rem; margin-bottom: 10px; }
+.tab-panel h3 { font-size: 1.05rem; margin-bottom: 8px; }
 
 /* Specification sheet — a card per attribute, three across, so it fills the
    column instead of leaving a 450px gutter beside a 2-column table. */

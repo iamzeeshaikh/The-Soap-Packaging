@@ -29,6 +29,18 @@
     {
       "h": "Flat-packed, and how they go together",
       "body": "<p>Cartons arrive flat, creased and glued along one seam. You square the tube, fold in the dust flaps, tuck the bottom, drop the bar in and tuck the top. There is no tape and no tool. The first few are slow; after a hundred you will be at roughly six to ten seconds a box, which is the number worth using when you plan a packing session.</p><p>Two things make that faster. A crease that has been properly scored folds without being coaxed, so the board weight and the score depth matter more to your packing time than they do to the finished look. And a reverse tuck &mdash; where the two tucks fold from opposite panels &mdash; is easier to close one-handed than a straight tuck, because the box does not spring open while you are reaching for the bar. If you are packing thousands, ask for a locking bottom rather than a plain tuck; it takes one extra fold and it will not drop the bar out on a shop floor.</p>"
+    },
+    {
+      "h": "Planning the panels before the design starts",
+      "body": "<p>A tuck-end carton gives you six printable surfaces of very different value, and the mistake is to design the front panel first and then discover there is nowhere for the ingredients to go.</p><h3>The mandatory information</h3><p>Depending on where you sell, a bar of soap generally has to carry an ingredient list, a net weight, and the name and address of the responsible business. In the EU and UK there is more: a batch identifier and a responsible person address. None of it is optional and all of it takes space, at a type size that stays legible.</p><p>The workable layout on a standard bar carton is front panel for brand and product name, back panel for the ingredient list, one side panel for the barcode and net weight, the other side panel for the story or the usage line, and the tuck flaps for nothing at all &mdash; they are creased, they are handled, and type across a crease is a false economy. Our guide to <a href=\"/label-information-for-soap-packaging/\">what has to appear on soap packaging</a> goes through the requirements in more detail.</p>"
+    },
+    {
+      "h": "Running one carton across a whole range",
+      "body": "<p>If your bars are the same size, they can share one dieline, and that is where the real saving in a soap range lives. The cutting die is made once. The board is bought as one item. The only thing that changes between scents is what is printed on it.</p><p>Printed together, twelve designs on one order behave like one job rather than twelve, because the setup that dominates the cost of a short run is shared. Printed separately across the year, the same twelve designs cost several times as much for the same number of cartons.</p><h3>Colour-coding without redesigning</h3><p>The pattern that works is one fixed layout with a variable colour block and a variable scent name. The customer reads the range as a range on the shelf, you can add a scent next year without touching the structure, and nobody has to redraw anything. It also means a bad seller can be dropped without stranding a pile of custom board.</p>"
+    },
+    {
+      "h": "Getting the bar in and out without wrecking the carton",
+      "body": "<p>Two things happen to a soap carton in retail: it gets filled once by you, and it gets opened once by a customer. Both are friction problems.</p><p>Filling is a matter of tolerance. A carton cut exactly to the bar will not accept the bar, because board has thickness and a hand-poured bar is never quite the nominal size. A carton with a couple of millimetres of clearance takes the bar in one movement. A carton with too much clearance lets the bar slide and rattle, which reads as cheap and lets the bar chip its own corners in transit.</p><p>Opening is about the tuck. A plain tuck flap opened repeatedly &mdash; by a shopper who picks it up, looks, and puts it back &mdash; will crease and eventually tear at the slit. If the product is going somewhere it will be handled a lot, a slightly heavier board or a locking tuck is the difference between a shelf that still looks new after a month and one that does not. Getting the internal dimension right in the first place is covered in <a href=\"/how-to-measure-a-soap-bar-for-custom-packaging/\">our guide to measuring a soap bar</a>.</p>"
     }
   ],
   "specs": [
@@ -136,35 +148,35 @@
     }
   ],
   "image": {
-    "src": "/images/uploads/2023/10/custom-soap-bar-boxes.webp",
-    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-bar-boxes.png",
-    "alt": "bar of soap packaging",
-    "title": "custom soap bar boxes"
+    "src": "/images/uploads/2023/10/soap-bar-boxes.webp",
+    "alt": "A navy printed sleeve on a bar — Soap Bar Boxes",
+    "title": "Soap Bar Boxes — a navy printed sleeve on a bar"
   },
   "gallery": [
     {
-      "src": "/images/uploads/2023/10/soap-bar-packaging.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-bar-packaging.png",
-      "alt": "soap bar packaging",
-      "title": "soap bar packaging"
-    },
-    {
-      "src": "/images/uploads/2023/10/soap-bar-boxes.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/soap-bar-boxes.png",
-      "alt": "soap bar boxes",
-      "title": "soap bar boxes"
-    },
-    {
       "src": "/images/uploads/2023/10/bar-of-soap-packaging.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/bar-of-soap-packaging.png",
-      "alt": "bar of soap packaging",
-      "title": "bar of soap packaging"
+      "alt": "A printed rectangular soap carton — Soap Bar Boxes",
+      "title": "Soap Bar Boxes — a printed rectangular soap carton"
     },
     {
       "src": "/images/uploads/2023/10/custom-soap-bar-boxes.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-soap-bar-boxes.png",
-      "alt": "bar of soap packaging",
-      "title": "custom soap bar boxes"
+      "alt": "A slide-out drawer box holding a white bar — Soap Bar Boxes",
+      "title": "Soap Bar Boxes — a slide-out drawer box holding a white bar"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp",
+      "alt": "A black carton and a white carton side by side — Soap Bar Boxes",
+      "title": "Soap Bar Boxes — a black carton and a white carton side by side"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-soap-wrappers.webp",
+      "alt": "A kraft sleeve printed in black over a bar — Soap Bar Boxes",
+      "title": "Soap Bar Boxes — a kraft sleeve printed in black over a bar"
+    },
+    {
+      "src": "/images/uploads/2023/10/bar-soap-wrappers.webp",
+      "alt": "A printed carton beside two wrapped bars — Soap Bar Boxes",
+      "title": "Soap Bar Boxes — a printed carton beside two wrapped bars"
     }
   ],
   "related": [

@@ -1,178 +1,190 @@
 {
- "slug": "handmade-soap-boxes",
- "name": "Handmade Soap Boxes",
- "category": "soap-boxes-by-industry",
- "categoryName": "Soap Packaging by Industry",
- "metaTitle": "Handmade Soap Boxes for Bars That Vary in Size",
- "metaDescription": "Packaging for hand-cut soap, built with tolerance for bars that differ across a batch. Boxes, sleeves and wrappers. Get a quote.",
- "h1": "Handmade Soap Boxes",
- "primaryQuery": "handmade soap boxes",
- "summary": "Packaging built with tolerance for hand-cut bars that are not identical.",
- "intro": "<p>Handmade soap boxes have to solve a problem that machine-cut bars do not. Cut a loaf with a wire or a knife and bars come out varying by two or three millimetres, and cold-process bars carry on shrinking for weeks afterwards. Packaging designed to a single nominal figure will fit some of the batch and be wrong for the rest.</p><p>Everything on this page follows from that. The problem is not making a small box; it is making custom handmade soap boxes that work for bars that are almost, but not quite, the same.</p>",
- "sections": [
-  {
-   "h": "Build to the largest bar",
-   "body": "<p>The instinct is to measure a typical bar and build to it. That produces packaging that will not close on the bigger ones in the batch, which is a much more visible failure than a slightly loose fit on the smaller ones.</p><p>Measure ten or twelve cured bars, take the largest figure on each axis, and build to that. Send us the range as well as the maximum &mdash; if your bars vary by more than about 3&nbsp;mm we will usually suggest a sleeve or a wrapper instead of a close-fitting carton.</p>"
+  "slug": "handmade-soap-boxes",
+  "name": "Handmade Soap Boxes",
+  "category": "soap-boxes-by-industry",
+  "categoryName": "Soap Packaging by Industry",
+  "metaTitle": "Handmade Soap Boxes for Bars That Vary in Size",
+  "metaDescription": "Packaging for hand-cut soap, built with tolerance for bars that differ across a batch. Boxes, sleeves and wrappers. Get a quote.",
+  "h1": "Handmade Soap Boxes",
+  "primaryQuery": "handmade soap boxes",
+  "summary": "Packaging built with tolerance for hand-cut bars that are not identical.",
+  "intro": "<p>Handmade soap boxes have to solve a problem that machine-cut bars do not. Cut a loaf with a wire or a knife and bars come out varying by two or three millimetres, and cold-process bars carry on shrinking for weeks afterwards. Packaging designed to a single nominal figure will fit some of the batch and be wrong for the rest.</p><p>Everything on this page follows from that. The problem is not making a small box; it is making custom handmade soap boxes that work for bars that are almost, but not quite, the same.</p>",
+  "sections": [
+    {
+      "h": "Build to the largest bar",
+      "body": "<p>The instinct is to measure a typical bar and build to it. That produces packaging that will not close on the bigger ones in the batch, which is a much more visible failure than a slightly loose fit on the smaller ones.</p><p>Measure ten or twelve cured bars, take the largest figure on each axis, and build to that. Send us the range as well as the maximum &mdash; if your bars vary by more than about 3&nbsp;mm we will usually suggest a sleeve or a wrapper instead of a close-fitting carton.</p>"
+    },
+    {
+      "h": "Cure time before measuring",
+      "body": "<p>A cold-process bar loses water for four to six weeks after cutting, and it can lose a millimetre or more in every direction doing it. Measure on day three and you will build a box that fits nothing you actually sell.</p><p>Measure a bar from a batch that has finished curing. It is the single most common cause of a first order not fitting, and it costs nothing to avoid.</p>"
+    },
+    {
+      "h": "Which format tolerates variation",
+      "body": "<div class=\"table-scroll\"><table><thead><tr><th>Format</th><th>Tolerance</th><th>Notes</th></tr></thead><tbody><tr><th scope=\"row\">Wrapper</th><td>Highest</td><td>Paper conforms to whatever it is folded around</td></tr><tr><th scope=\"row\">Sleeve</th><td>Moderate</td><td>Girth must be within a few millimetres</td></tr><tr><th scope=\"row\">Tuck-end carton</th><td>Lower</td><td>Fixed internal dimensions on all three axes</td></tr><tr><th scope=\"row\">Rigid box</th><td>Lowest</td><td>No flex at all in the structure</td></tr></tbody></table></div><p>Most makers with genuinely variable bars end up on <a href=\"/product/custom-soap-wrappers/\">fold-around soap wrappers</a> or printed soap sleeves, which is not a compromise so much as the right tool.</p>"
+    },
+    {
+      "h": "Short runs and what they cost",
+      "body": "<p>The die and the press setup cost the same whether you order 250 boxes or 5,000. On a short run that fixed cost is spread across few units, which is why a first order of 250 has a unit price that can look alarming next to a wholesale quote.</p><p>The way around it is not to order more than you can sell. It is to reduce the number of separate items: one neutral pack carrying only your brand, printed in a sensible quantity, plus per-scent <a href=\"/product/homemade-soap-labels/\">homemade soap labels</a> that cost very little to vary.</p>"
+    },
+    {
+      "h": "Fragrance and uncoated board",
+      "body": "<p>Handmade soap tends to be more heavily fragranced than commercial soap, and uncoated kraft is absorbent. A strongly scented bar sitting in a plain kraft box for months can leave a darkened patch where it touched.</p><p>Most makers never see it because stock turns over. If yours sits, an inner wrap around the bar solves it more cheaply than changing the board.</p>"
+    },
+    {
+      "h": "Ordering when next year&rsquo;s range is still undecided",
+      "body": "<p>The tension in a small soap business is that packaging gets cheaper the more you order, and your range changes faster than you can use it up. Buying a year of custom cartons for a scent you discontinue in March is the single most expensive mistake available.</p><p>The hedge is to split the decision. Order the carton with everything that will not change on it &mdash; your name, your format, the structural information &mdash; and leave the scent-specific part to a label applied afterwards. The board becomes a stock item you can buy in a quantity that makes sense, and the variable part becomes a short digital print run you can reorder in fifty.</p><h3>What that costs you</h3><p>An extra operation, and a slightly less integrated look than a fully printed carton. What it buys is the freedom to add a scent in a fortnight instead of a quarter, and no dead stock when something does not sell. Most makers move to fully printed cartons only once a scent has proved it will still be in the range next year.</p>"
+    },
+    {
+      "h": "Packing for a market table and packing for a shelf",
+      "body": "<p>These are different jobs and a lot of handmade packaging is quietly optimised for the wrong one.</p><p>On a market table the customer picks the bar up, smells it, turns it over and asks you a question. Packaging that hides the soap is working against you; packaging that comes apart while they hold it is worse. What works is something openable and re-closable, or something that leaves the bar exposed.</p><h3>The table test</h3><p>Put ten of them on a table and stand where a customer stands. Can you read the scent names from a metre away? Do they stack without toppling? Does the pile look like a range or like a pile? Most packaging problems are visible in thirty seconds from that position and invisible from behind the table.</p><p>A shop shelf is the opposite. Nobody is there to explain anything, the bar may never be picked up, and the carton has to survive being pushed to the back and pulled forward for months. That is where a printed carton earns its cost, and where a hand-tied wrap starts to look tired by the second week.</p>"
+    },
+    {
+      "h": "Keep the dieline, it belongs to your product",
+      "body": "<p>A dieline is the flat drawing of your carton: every cut, every crease, dimensioned. It is generated once when your box is set up, and it is the most reusable thing you will get out of a packaging order.</p><p>Keep it as a vector file somewhere you can find it. With it, a designer can lay out a new season in an afternoon without measuring anything, you can get a comparable quote from anywhere without starting from scratch, and you can check a proof against the original instead of trusting it. Without it, every reorder starts with someone measuring a bar again.</p><p>It is also the document that catches the most expensive class of error before it happens &mdash; artwork that runs off the edge of a panel, type sitting on a crease, a barcode straddling a fold. If you only ever look at one file in a packaging project, look at the dieline with the artwork placed on it, and check it panel by panel against a folded blank.</p>"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Recommended formats",
+      "value": "Wrapper or sleeve for variable bars; carton for consistent ones"
+    },
+    {
+      "label": "Measure from",
+      "value": "Fully cured bars, largest of the batch"
+    },
+    {
+      "label": "Cure allowance",
+      "value": "Measure after 4–6 weeks for cold-process soap"
+    },
+    {
+      "label": "Board",
+      "value": "14–18 pt kraft, recycled or white SBS"
+    },
+    {
+      "label": "Printing",
+      "value": "1 colour recommended for short runs; CMYK available"
+    },
+    {
+      "label": "Finish",
+      "value": "Uncoated as standard"
+    },
+    {
+      "label": "Range strategy",
+      "value": "One neutral pack plus per-scent labels"
+    },
+    {
+      "label": "Fit tolerance",
+      "value": "Built to the largest bar, not the average"
+    },
+    {
+      "label": "Fragrance",
+      "value": "Inner wrap advised for heavily scented bars in long storage"
+    },
+    {
+      "label": "Delivery",
+      "value": "Flat"
+    },
+    {
+      "label": "Artwork",
+      "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
+    },
+    {
+      "label": "Proofing",
+      "value": "Digital proof on the flat dieline before press"
+    },
+    {
+      "label": "Colour standard",
+      "value": "PMS spot reference retained for reorders"
+    },
+    {
+      "label": "Safe margin",
+      "value": "Keep type 3 mm clear of trims and creases"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "My bars vary by 3 mm. Can I still use boxes?",
+      "a": "<p>You can, built to the largest bar &mdash; the smaller ones will simply be a little loose. If the variation is much beyond that, a sleeve or wrapper will look better across the whole batch.</p>"
+    },
+    {
+      "q": "When should I measure a cold-process bar?",
+      "a": "<p>After it has cured, typically four to six weeks. Measuring a fresh bar is the most common reason a first packaging order does not fit.</p>"
+    },
+    {
+      "q": "Why is my small order so expensive per box?",
+      "a": "<p>The die and press setup cost the same at any quantity, so on a short run they are spread across few units. Reducing the number of separate printed items usually helps more than increasing the order.</p>"
+    },
+    {
+      "q": "Should I box every scent separately?",
+      "a": "<p>Rarely worth it at small scale. One neutral printed pack plus a per-scent label gives you the same shelf effect for a fraction of the outlay.</p>"
+    },
+    {
+      "q": "Will the box stop my soap drying out?",
+      "a": "<p>No, and for cold-process soap you generally do not want it to. Paperboard is breathable, which suits a curing product better than a sealed pack would.</p>"
+    },
+    {
+      "q": "Can you cut two sizes in one order?",
+      "a": "<p>Yes, but each size needs its own die, so it is two tooling costs. Where the difference is small, building to the larger bar and accepting a looser fit on the smaller is usually cheaper.</p>"
+    },
+    {
+      "q": "How many bars should I measure?",
+      "a": "<p>Ten or twelve from a cured batch. What you want is the largest figure on each axis and the spread &mdash; the spread is what decides whether a carton is viable at all.</p>"
+    },
+    {
+      "q": "Is it cheaper to box or to wrap?",
+      "a": "<p>Wrapping, by a clear margin, on both material and setup. Boxes earn their cost when you need shelf presence or transit protection, not before.</p>"
+    },
+    {
+      "q": "What if my bars change size next batch?",
+      "a": "<p>Build the current dieline to your largest bar and keep your cutting consistent. If the recipe changes materially, the die changes &mdash; another reason wrappers suit makers still refining a range.</p>"
+    },
+    {
+      "q": "Can I get a small trial run first?",
+      "a": "<p>Ask for the same specification quoted at two or three quantities. Seeing where the fixed costs stop dominating tells you the sensible first order better than any rule of thumb.</p>"
+    },
+    {
+      "q": "Do boxes stop cold-process soap curing?",
+      "a": "<p>They slow air movement, so bars should be fully cured before boxing. Paperboard is breathable, which is why it suits soap better than a sealed pack would.</p>"
+    }
+  ],
+  "image": {
+    "src": "/images/uploads/2023/10/Handmade-Soap-boxes.webp",
+    "alt": "Three wrapped bars with printed labels — Handmade Soap Boxes",
+    "title": "Handmade Soap Boxes — three wrapped bars with printed labels"
   },
-  {
-   "h": "Cure time before measuring",
-   "body": "<p>A cold-process bar loses water for four to six weeks after cutting, and it can lose a millimetre or more in every direction doing it. Measure on day three and you will build a box that fits nothing you actually sell.</p><p>Measure a bar from a batch that has finished curing. It is the single most common cause of a first order not fitting, and it costs nothing to avoid.</p>"
-  },
-  {
-   "h": "Which format tolerates variation",
-   "body": "<div class=\"table-scroll\"><table><thead><tr><th>Format</th><th>Tolerance</th><th>Notes</th></tr></thead><tbody><tr><th scope=\"row\">Wrapper</th><td>Highest</td><td>Paper conforms to whatever it is folded around</td></tr><tr><th scope=\"row\">Sleeve</th><td>Moderate</td><td>Girth must be within a few millimetres</td></tr><tr><th scope=\"row\">Tuck-end carton</th><td>Lower</td><td>Fixed internal dimensions on all three axes</td></tr><tr><th scope=\"row\">Rigid box</th><td>Lowest</td><td>No flex at all in the structure</td></tr></tbody></table></div><p>Most makers with genuinely variable bars end up on <a href=\"/product/custom-soap-wrappers/\">fold-around soap wrappers</a> or printed soap sleeves, which is not a compromise so much as the right tool.</p>"
-  },
-  {
-   "h": "Short runs and what they cost",
-   "body": "<p>The die and the press setup cost the same whether you order 250 boxes or 5,000. On a short run that fixed cost is spread across few units, which is why a first order of 250 has a unit price that can look alarming next to a wholesale quote.</p><p>The way around it is not to order more than you can sell. It is to reduce the number of separate items: one neutral pack carrying only your brand, printed in a sensible quantity, plus per-scent <a href=\"/product/homemade-soap-labels/\">homemade soap labels</a> that cost very little to vary.</p>"
-  },
-  {
-   "h": "Fragrance and uncoated board",
-   "body": "<p>Handmade soap tends to be more heavily fragranced than commercial soap, and uncoated kraft is absorbent. A strongly scented bar sitting in a plain kraft box for months can leave a darkened patch where it touched.</p><p>Most makers never see it because stock turns over. If yours sits, an inner wrap around the bar solves it more cheaply than changing the board.</p>"
-  }
- ],
- "specs": [
-  {
-   "label": "Recommended formats",
-   "value": "Wrapper or sleeve for variable bars; carton for consistent ones"
-  },
-  {
-   "label": "Measure from",
-   "value": "Fully cured bars, largest of the batch"
-  },
-  {
-   "label": "Cure allowance",
-   "value": "Measure after 4–6 weeks for cold-process soap"
-  },
-  {
-   "label": "Board",
-   "value": "14–18 pt kraft, recycled or white SBS"
-  },
-  {
-   "label": "Printing",
-   "value": "1 colour recommended for short runs; CMYK available"
-  },
-  {
-   "label": "Finish",
-   "value": "Uncoated as standard"
-  },
-  {
-   "label": "Range strategy",
-   "value": "One neutral pack plus per-scent labels"
-  },
-  {
-   "label": "Fit tolerance",
-   "value": "Built to the largest bar, not the average"
-  },
-  {
-   "label": "Fragrance",
-   "value": "Inner wrap advised for heavily scented bars in long storage"
-  },
-  {
-   "label": "Delivery",
-   "value": "Flat"
-  },
-  {
-   "label": "Artwork",
-   "value": "Vector AI, EPS or PDF; 300 dpi at final size for images"
-  },
-  {
-   "label": "Proofing",
-   "value": "Digital proof on the flat dieline before press"
-  },
-  {
-   "label": "Colour standard",
-   "value": "PMS spot reference retained for reorders"
-  },
-  {
-   "label": "Safe margin",
-   "value": "Keep type 3 mm clear of trims and creases"
-  }
- ],
- "faqs": [
-  {
-   "q": "My bars vary by 3 mm. Can I still use boxes?",
-   "a": "<p>You can, built to the largest bar &mdash; the smaller ones will simply be a little loose. If the variation is much beyond that, a sleeve or wrapper will look better across the whole batch.</p>"
-  },
-  {
-   "q": "When should I measure a cold-process bar?",
-   "a": "<p>After it has cured, typically four to six weeks. Measuring a fresh bar is the most common reason a first packaging order does not fit.</p>"
-  },
-  {
-   "q": "Why is my small order so expensive per box?",
-   "a": "<p>The die and press setup cost the same at any quantity, so on a short run they are spread across few units. Reducing the number of separate printed items usually helps more than increasing the order.</p>"
-  },
-  {
-   "q": "Should I box every scent separately?",
-   "a": "<p>Rarely worth it at small scale. One neutral printed pack plus a per-scent label gives you the same shelf effect for a fraction of the outlay.</p>"
-  },
-  {
-   "q": "Will the box stop my soap drying out?",
-   "a": "<p>No, and for cold-process soap you generally do not want it to. Paperboard is breathable, which suits a curing product better than a sealed pack would.</p>"
-  },
-  {
-   "q": "Can you cut two sizes in one order?",
-   "a": "<p>Yes, but each size needs its own die, so it is two tooling costs. Where the difference is small, building to the larger bar and accepting a looser fit on the smaller is usually cheaper.</p>"
-  },
-  {
-   "q": "How many bars should I measure?",
-   "a": "<p>Ten or twelve from a cured batch. What you want is the largest figure on each axis and the spread &mdash; the spread is what decides whether a carton is viable at all.</p>"
-  },
-  {
-   "q": "Is it cheaper to box or to wrap?",
-   "a": "<p>Wrapping, by a clear margin, on both material and setup. Boxes earn their cost when you need shelf presence or transit protection, not before.</p>"
-  },
-  {
-   "q": "What if my bars change size next batch?",
-   "a": "<p>Build the current dieline to your largest bar and keep your cutting consistent. If the recipe changes materially, the die changes &mdash; another reason wrappers suit makers still refining a range.</p>"
-  },
-  {
-   "q": "Can I get a small trial run first?",
-   "a": "<p>Ask for the same specification quoted at two or three quantities. Seeing where the fixed costs stop dominating tells you the sensible first order better than any rule of thumb.</p>"
-  },
-  {
-   "q": "Do boxes stop cold-process soap curing?",
-   "a": "<p>They slow air movement, so bars should be fully cured before boxing. Paperboard is breathable, which is why it suits soap better than a sealed pack would.</p>"
-  }
- ],
- "image": {
-  "src": "/images/uploads/2023/10/Handmade-Soap-boxes.webp",
-  "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/Handmade-Soap-boxes.png",
-  "alt": "Handmade Soap boxes",
-  "title": "Handmade Soap boxes"
- },
- "gallery": [
-  {
-   "src": "/images/uploads/2023/10/Handmade-Soap-boxes.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/Handmade-Soap-boxes.png",
-   "alt": "Handmade Soap boxes",
-   "title": "Handmade Soap boxes"
-  },
-  {
-   "src": "/images/uploads/2023/10/handcrafted-soap-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/handcrafted-soap-packaging.png",
-   "alt": "handcrafted soap packaging",
-   "title": "handcrafted soap packaging"
-  },
-  {
-   "src": "/images/uploads/2023/10/Handmade-Soap-Packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/Handmade-Soap-Packaging.png",
-   "alt": "Handmade Soap Packaging",
-   "title": "Handmade Soap Packaging"
-  },
-  {
-   "src": "/images/uploads/2023/10/homemade-soap-packaging.webp",
-   "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/homemade-soap-packaging.png",
-   "alt": "homemade soap packaging",
-   "title": "homemade soap packaging"
-  }
- ],
- "related": [
-  "custom-soap-wrappers",
-  "soap-sleeve-packaging",
-  "custom-kraft-soap-boxes",
-  "homemade-soap-labels"
- ],
- "date": "2023-10-21 09:36:50",
- "pitch": "<p>Handmade soap boxes have to solve a problem machine-cut bars do not: no two are identical. Custom handmade soap boxes built to one nominal figure fit part of a batch and not the rest.</p><ul><li><strong>Built to your largest bar</strong>, with tolerance in the dieline rather than a nominal size</li><li><strong>Format matched to your spread</strong> &mdash; wrappers and sleeves where bars vary most</li><li><strong>Soap boxes for homemade soap</strong> measured from cured bars, which keep shrinking for weeks</li><li><strong>One neutral pack plus per-scent labels</strong>, so a dozen fragrances cost one setup</li></ul><p>Send ten cured bars' measurements and the spread between them.</p>"
+  "gallery": [
+    {
+      "src": "/images/uploads/2023/10/handcrafted-soap-packaging.webp",
+      "alt": "A kraft mailer box packed with four coloured bars — Handmade Soap Boxes",
+      "title": "Handmade Soap Boxes — a kraft mailer box packed with four coloured bars"
+    },
+    {
+      "src": "/images/uploads/2023/10/Handmade-Soap-Packaging.webp",
+      "alt": "A printed sleeve around a rough-cut bar — Handmade Soap Boxes",
+      "title": "Handmade Soap Boxes — a printed sleeve around a rough-cut bar"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-Soap-packaging.webp",
+      "alt": "Kraft cartons printed with a one-colour design — Handmade Soap Boxes",
+      "title": "Handmade Soap Boxes — kraft cartons printed with a one-colour design"
+    },
+    {
+      "src": "/images/uploads/2023/10/Soap-packaging.webp",
+      "alt": "A printed corrugated mailer — Handmade Soap Boxes",
+      "title": "Handmade Soap Boxes — a printed corrugated mailer"
+    },
+    {
+      "src": "/images/uploads/2023/10/wholesale-custom-Soap-Boxes.webp",
+      "alt": "Kraft tags and labels tied to bars with twine — Handmade Soap Boxes",
+      "title": "Handmade Soap Boxes — kraft tags and labels tied to bars with twine"
+    }
+  ],
+  "related": [
+    "custom-soap-wrappers",
+    "soap-sleeve-packaging",
+    "custom-kraft-soap-boxes",
+    "homemade-soap-labels"
+  ],
+  "date": "2023-10-21 09:36:50",
+  "pitch": "<p>Handmade soap boxes have to solve a problem machine-cut bars do not: no two are identical. Custom handmade soap boxes built to one nominal figure fit part of a batch and not the rest.</p><ul><li><strong>Built to your largest bar</strong>, with tolerance in the dieline rather than a nominal size</li><li><strong>Format matched to your spread</strong> &mdash; wrappers and sleeves where bars vary most</li><li><strong>Soap boxes for homemade soap</strong> measured from cured bars, which keep shrinking for weeks</li><li><strong>One neutral pack plus per-scent labels</strong>, so a dozen fragrances cost one setup</li></ul><p>Send ten cured bars' measurements and the spread between them.</p>"
 }

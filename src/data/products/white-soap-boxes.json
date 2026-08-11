@@ -29,6 +29,18 @@
     {
       "h": "Matte or gloss film on a white box",
       "body": "<p>A white box is the one place where the lamination changes the product more than the print does. Gloss film raises saturation and makes photography snap, which suits a bright, colourful range; it also mirrors the shop lighting and shows fingerprints on a large white panel. Matte film mutes the colour a shade and kills the reflection, so the box reads as calm and the white looks like paper rather than plastic.</p><p>Soft-touch is a matte film with a rubberised surface. It is the most expensive of the three and the most likely to mark, but on an otherwise plain white carton it is what people notice first. Whichever you choose, laminate the whole carton rather than one panel &mdash; a part-laminated white box shows the join under raking light, and the two surfaces age differently once the boxes have been handled in a shop.</p>"
+    },
+    {
+      "h": "Matching a white box to the rest of the brand",
+      "body": "<p>The reason to buy white board is usually that a colour has to match something &mdash; a label already in production, a bottle, a website, a shop fit. Matching across materials is a real job and it is worth setting up properly rather than hoping.</p><p>Specify the colour as a Pantone reference rather than as a CMYK build or a hex value. A hex value is a screen instruction and it means nothing on paper; a CMYK build will shift between substrates. A Pantone is a physical standard that a press can be matched against, and it is the only thing that makes \"the same blue as our label\" a checkable statement rather than an opinion.</p><h3>Where it will still differ</h3><p>Even with a Pantone, coated white and uncoated white will not look identical, and neither will match a vinyl label exactly, because the surfaces reflect light differently. Get a printed sample of each and decide which one is the reference. Chasing a perfect match across three substrates is a way to spend money without improving anything.</p>"
+    },
+    {
+      "h": "How a white carton photographs",
+      "body": "<p>Most soap is sold in a photograph before it is sold in a shop, and white board is the easiest thing in packaging to photograph badly. On a white background it disappears; the edges vanish and the box becomes a shape with no sides.</p><h3>Photographing it yourself</h3><p>Two fixes, neither of which needs a studio. Light it from one side so the front panel and the side panel land at visibly different brightnesses &mdash; that difference is what makes a box read as three-dimensional. And put it on a very slightly toned ground rather than pure white; a light grey or a warm off-white separates the carton from the background without looking like a coloured backdrop.</p><p>The corollary is that a white carton with a strong printed panel photographs beautifully, because the print does the separating for you. If the design is mostly white with a small logo, expect to spend longer on the photography than the design took. A <a href=\"/product/soap-boxes-with-window/\">soap box with a die-cut window</a> solves it a different way: the bar inside gives the eye something to land on.</p>"
+    },
+    {
+      "h": "Packing white so it arrives white",
+      "body": "<p>Everything that marks a white carton happens after it is printed. Board rubs against board in a stack, an edge catches a knuckle, a hand that has just handled kraft leaves a shadow on a white panel. It is not fragile, but it is unforgiving in a way brown board is not.</p><p>The practical measures are dull and they work. Keep the cartons in their delivery bundles until you are packing, rather than tipping them into a bin. Pack with clean dry hands and, if you are running a long session, wash them halfway through. Assemble on a clean surface rather than a workbench. And when you box the finished product for shipping, stop the cartons from moving inside the outer &mdash; scuffing in transit is by far the most common way a white box loses its point.</p><p>If a design is going to be handled heavily in retail, a matte laminate is worth the money. It is not there to look glossy; it is there so the box that has been picked up thirty times still looks like the box that came out of the carton.</p>"
     }
   ],
   "specs": [
@@ -136,35 +148,35 @@
     }
   ],
   "image": {
-    "src": "/images/uploads/2023/10/white-soap-boxes-with-window.webp",
-    "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes-with-window.png",
-    "alt": "white soap boxes with window",
-    "title": "white soap boxes with window"
+    "src": "/images/uploads/2023/10/white-soap-boxes.webp",
+    "alt": "Plain white and kraft cartons — White Soap Boxes",
+    "title": "White Soap Boxes — plain white and kraft cartons"
   },
   "gallery": [
     {
       "src": "/images/uploads/2023/10/custom-white-soap-boxes.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/custom-white-soap-boxes.png",
-      "alt": "custom white soap boxes",
-      "title": "custom white soap boxes"
+      "alt": "A white carton with a die-cut window — White Soap Boxes",
+      "title": "White Soap Boxes — a white carton with a die-cut window"
     },
     {
       "src": "/images/uploads/2023/10/white-soap-box-with-window.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-box-with-window.png",
-      "alt": "white soap box with window",
-      "title": "white soap box with window"
-    },
-    {
-      "src": "/images/uploads/2023/10/white-soap-boxes.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes.png",
-      "alt": "white soap boxes",
-      "title": "white soap boxes"
+      "alt": "A white slide-open box with a white bar — White Soap Boxes",
+      "title": "White Soap Boxes — a white slide-open box with a white bar"
     },
     {
       "src": "/images/uploads/2023/10/white-soap-boxes-with-window.webp",
-      "origUrl": "http://thesoappackaging.com/wp-content/uploads/2023/10/white-soap-boxes-with-window.png",
-      "alt": "white soap boxes with window",
-      "title": "white soap boxes with window"
+      "alt": "A white carton with a round window — White Soap Boxes",
+      "title": "White Soap Boxes — a white carton with a round window"
+    },
+    {
+      "src": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp",
+      "alt": "A black carton and a white carton side by side — White Soap Boxes",
+      "title": "White Soap Boxes — a black carton and a white carton side by side"
+    },
+    {
+      "src": "/images/uploads/2023/10/Custom-Soap-Boxes.webp",
+      "alt": "A flat carton printed edge to edge — White Soap Boxes",
+      "title": "White Soap Boxes — a flat carton printed edge to edge"
     }
   ],
   "related": [
