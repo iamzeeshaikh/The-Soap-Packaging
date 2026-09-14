@@ -273,14 +273,16 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
     await transporter.sendMail({
       from: { name: fromName, address: fromEmail ?? user },
       to: email,
-      replyTo: { name: fromName, address: toEmail },
+      // SMTP_TO is a comma-separated list, so a customer's reply reaches every
+      // lead inbox. The signature below shows the public address instead.
+      replyTo: toEmail,
       subject: 'We have your soap packaging request',
       text:
         `Hi ${name},\n\n` +
         `Thanks for your request — it has reached our quoting team and someone will come back to you with pricing and options.\n\n` +
         `Here is what you sent:\n\n${lines.filter((l) => !/^(IP|Lead context|Form|Submitted from|Submitted at)/.test(l)).join('\n')}\n\n` +
         `If anything above is wrong, just reply to this email.\n\n` +
-        `The Soap Packaging\n${toEmail} · 503-358-0443\nhttps://thesoappackaging.com/`,
+        `The Soap Packaging\ninfo@thesoappackaging.com · 503-358-0443\nhttps://thesoappackaging.com/`,
       html:
         `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#2a2724;line-height:1.6;">` +
         `<p>Hi ${esc(name)},</p>` +
@@ -290,7 +292,7 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
         (message ? `<p style="font-weight:600;margin-bottom:6px;">Your message</p><p>${esc(message).replace(/\n/g, '<br>')}</p>` : '') +
         `<p>If anything above is wrong, just reply to this email.</p>` +
         `<p style="color:#5e5851;font-size:13px;">The Soap Packaging<br>` +
-        `<a href="mailto:${esc(toEmail)}">${esc(toEmail)}</a> · 503-358-0443<br>` +
+        `<a href="mailto:info@thesoappackaging.com">info@thesoappackaging.com</a> · 503-358-0443<br>` +
         `<a href="https://thesoappackaging.com/">thesoappackaging.com</a></p></div>`,
     });
   } catch (err) {
