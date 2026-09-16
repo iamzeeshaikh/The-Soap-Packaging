@@ -13,7 +13,9 @@
  *     `document`, and one-shot events guard on a WeakSet, so a hydrated island
  *     or a re-render cannot double-count.
  */
-const gaId = import.meta.env.PUBLIC_GA4_ID ?? '';
+// Falls back to the site's own GA4 property (G-Y2G238VJLZ) so the tag ships
+// with the code; PUBLIC_GA4_ID still overrides it for a staging property.
+const gaId = import.meta.env.PUBLIC_GA4_ID || 'G-Y2G238VJLZ';
 ---
 
 {
