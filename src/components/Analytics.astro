@@ -38,6 +38,7 @@ const gaId = import.meta.env.PUBLIC_GA4_ID || 'G-Y2G238VJLZ';
           allow_google_signals: false,
         });
       </script>
+      <script is:inline defer src="/ga4-events.js"></script>
     </Fragment>
   )
 }
@@ -67,10 +68,9 @@ const gaId = import.meta.env.PUBLIC_GA4_ID || 'G-Y2G238VJLZ';
   });
 
   // --- clicks: one delegated listener for the whole document -------------
+  // phone / email / whatsapp clicks are sent by /ga4-events.js (portfolio-wide
+  // phone_call / email_click / whatsapp_click key events) — not duplicated here.
   const CLICK_EVENTS: Record<string, string> = {
-    phone: 'phone_click',
-    email: 'email_click',
-    whatsapp: 'whatsapp_click',
     'quote-cta': 'quote_cta_click',
     'blog-product': 'blog_to_product_click',
     'product-card': 'select_item',
