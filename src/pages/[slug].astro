@@ -6,6 +6,8 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import ProductCard from '@components/ProductCard.astro';
 import FormScript from '@components/FormScript.astro';
+import FAQSection from '@components/FAQSection.astro';
+import { faqsFor, faqSchema } from '@utils/faqs';
 import QuickQuoteForm from '@components/QuickQuoteForm.astro';
 import { posts, productBySlug, readingTime, type Post, type Product } from '@utils/data';
 import site from '@data/site.json';
@@ -53,6 +55,7 @@ const related = ((post as Post & { relatedProducts?: string[] }).relatedProducts
   .filter((p): p is Product => Boolean(p));
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Guides', url: '/our-blog/' }, { name: post.title }];
+const faqs = faqsFor(post.slug);
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -83,7 +86,7 @@ const articleSchema = {
   description={post.metaDescription}
   ogImage={post.image?.src}
   ogType="article"
-  schema={[breadcrumbSchema(crumbs, site.url), articleSchema]}
+  schema={[breadcrumbSchema(crumbs, site.url), articleSchema, ...(faqs.length ? [faqSchema(abs, faqs)] : [])]}
   pageType="article"
   preloadImage={post.image ? preloadSrc(post.image.src, 800) : undefined}
 >
@@ -93,7 +96,7 @@ const articleSchema = {
 
   <header class="post-head">
     <div class="container-narrow">
-      <p class="eyebrow"><a href="/our-blog/">{post.categoryName ?? 'Guides'}</a></p>
+      <p class="kicker"><a href="/our-blog/">{post.categoryName ?? 'Guides'}</a></p>
       <h1>{post.title}</h1>
       <p class="post-lede">{post.excerpt}</p>
       <div class="post-meta">
@@ -159,6 +162,7 @@ const articleSchema = {
     )
   }
 
+  <FAQSection faqs={faqs} heading={`${post.title}: common questions`} />
   <section class="section band">
     <div class="container-narrow">
       <QuickQuoteForm
@@ -232,10 +236,10 @@ const articleSchema = {
     padding-block: 30px 22px; background: var(--surface-2);
     border-bottom: 1px solid var(--border);
   }
-  .post-head .eyebrow { margin-bottom: 10px; }
+  .post-head .kicker { margin-bottom: 10px; }
   /* Both of these are standalone links rather than links inside a sentence, so
      WCAG 2.2 target size applies to them and 14px of line box is not enough. */
-  .post-head .eyebrow a {
+  .post-head .kicker a {
     display: inline-flex; align-items: center; min-height: 24px;
     color: var(--teal-dark); text-decoration: none;
   }

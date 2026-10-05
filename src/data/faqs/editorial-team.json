@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Who writes the guides on this site?",
+    "a": "<p>The Soap Packaging Editorial Team, which is made up of the people who quote, prepare and check soap packaging jobs. The page describes them as estimators and prepress staff, not a marketing agency. No individual author names are published. That is the same team that handles quoting, so the advice comes from the day-to-day work.</p>"
+  },
+  {
+    "q": "Why is there no author photo or personal bio?",
+    "a": "<p>The old articles were signed \"admin\", a WordPress default and not a person. Rather than invent a writer, the site describes the real process. Nobody here has a fabricated biography, stock headshot or made-up credential, and the page says that plainly.</p>"
+  },
+  {
+    "q": "How is a guide written and checked?",
+    "a": "<p>A topic comes from questions buyers ask when requesting a quote, or from searches with no straight answer. A draft is written against real production limits. Someone who quotes or prepares this work then reads it and corrects anything that does not match how the job is done.</p>"
+  },
+  {
+    "q": "Is the advice specific to soap or generic packaging?",
+    "a": "<p>It is specific to soap and bath bomb packaging. Drafts are written against board grades that are run, tolerances that are worked to, and the things that go wrong on press. Topics come from what soap makers ask, such as measuring a bar, labels and shipping.</p>"
+  },
+  {
+    "q": "What claims will the guides never make?",
+    "a": "<p>Material claims that cannot be evidenced for a specific stock, including compostable, biodegradable, plastic-free, FSC-certified and recycled percentages. Also no unidentified reviews, no sales-increase promises, and no turnaround, minimum order or shipping terms stated as universal when they are quoted per project.</p>"
+  },
+  {
+    "q": "What happens if I spot a mistake in a guide?",
+    "a": "<p>Email info@thesoappackaging.com with the page and what is inaccurate. It gets fixed. A substantive correction changes the article's updated date, while a simple typo fix does not, so the date tells you whether the content itself changed. Say which page it is on and what is wrong, so the correction can be made quickly.</p>"
+  },
+  {
+    "q": "Can I suggest a topic or ask something a guide misses?",
+    "a": "<p>Yes. Topics are chosen from real buyer questions, so yours is exactly the kind of thing that gets written about. Email info@thesoappackaging.com or phone 503-358-0443 with the question, and describe your product so the answer can be specific to it.</p>"
+  },
+  {
+    "q": "How many guides are in the library?",
+    "a": "<p>The page lists 18 articles. They cover subjects like measuring a bar, preparing artwork, labels, shipping without damage, sustainable packaging claims, costs, materials and board thickness, and the choice between sleeves and full boxes. New ones are added to the list on the page as they are published.</p>"
+  },
+  {
+    "q": "Why does the page mention material claims so much?",
+    "a": "<p>Because they are the claims most easily overstated. A word like compostable or FSC-certified needs documentation for the exact stock a run was printed on. If that cannot be shown, it does not go on the page, and the same rule applies to the guides.</p>"
+  },
+  {
+    "q": "Can I rely on a guide for a specific order?",
+    "a": "<p>Use it as background, then confirm details in your quote. Guides explain how soap packaging works in general. Your size, material, printing and quantity decide the actual spec and price, and anything stated as a general rule is settled per project once the quote is built.</p>"
+  }
+]

@@ -22,14 +22,6 @@ Disallow: /wp-includes/
 Disallow: /wp-json/
 Disallow: /xmlrpc.php
 
-# Query-parameter duplicates left over from WooCommerce
-Disallow: /*?add-to-cart=
-Disallow: /*?shop_view=
-Disallow: /*?per_page=
-Disallow: /*?orderby=
-Disallow: /*?gQT=
-Disallow: /*?amp
-Disallow: /*?replytocom=
 
 Sitemap: ${site.url}/sitemap.xml
 `;

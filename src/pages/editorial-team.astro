@@ -3,8 +3,12 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import { posts } from '@utils/data';
 import site from '@data/site.json';
+import FAQSection from '@components/FAQSection.astro';
+import { faqsFor, faqSchema } from '@utils/faqs';
 
 const url = '/editorial-team/';
+const faqs = faqsFor('editorial-team');
+const faqNode = faqSchema(new URL(url, site.url).href, faqs);
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Editorial team' }];
 
 // This page exists because /author/admin/ was indexed and "admin" is not a
@@ -24,13 +28,12 @@ const schema = {
 <BaseLayout
   title="Editorial Team and Content Policy | The Soap Packaging"
   description="Who writes and reviews our soap packaging guides, how claims are checked, and how to tell us when something on the site is wrong."
-  schema={[breadcrumbSchema(crumbs, site.url), schema]}
+  schema={[breadcrumbSchema(crumbs, site.url), schema, faqNode]}
   pageType="about"
 >
   <Breadcrumbs crumbs={crumbs} />
 
   <article class="container-narrow page-head prose">
-    <p class="eyebrow">About our content</p>
     <h1>The Soap Packaging Editorial Team</h1>
 
     <p class="lede">
@@ -88,6 +91,7 @@ const schema = {
       {posts.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
     </ul>
   </article>
+  <FAQSection faqs={faqs} heading="How the guides are written" tone="band" />
 </BaseLayout>
 
 <style>

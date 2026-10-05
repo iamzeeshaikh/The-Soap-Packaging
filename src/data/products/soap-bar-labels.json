@@ -1,194 +1,194 @@
 {
-  "slug": "soap-bar-labels",
-  "name": "Soap Bar Labels",
-  "category": "custom-soap-labels-sticker",
-  "categoryName": "Soap Labels and Stickers",
-  "metaTitle": "Custom Soap Bar Labels on Paper or Vinyl Stock",
-  "metaDescription": "Printed soap bar labels die-cut to shape. Paper for boxed bars, vinyl where the label must survive use. Send artwork for a quote.",
-  "h1": "Soap Bar Labels",
-  "primaryQuery": "soap bar labels",
-  "summary": "Front and wrap-around labels for bar soap, on paper or waterproof vinyl.",
-  "intro": "<p>Soap bar labels are the cheapest way to turn an unbranded bar into a product. They are also the piece of packaging most likely to be reprinted, because scents change, formulations change and ingredient lists change while the box stays the same.</p><p>The two decisions that matter for labels for soap bars are stock and format. Everything else follows from them.</p>",
-  "sections": [
-    {
-      "h": "Paper or vinyl",
-      "body": "<p>Paper stock looks and feels closer to a handmade product. It takes a matte varnish well, recycles with the packaging, and costs less. It is not waterproof &mdash; a paper label on a bar in a shower will cockle within a couple of days and lift within a week.</p><p>Vinyl and polypropylene resist water and the oils in soap, and stay legible until the bar is gone. They read as more industrial, and they do not recycle with paper.</p><p>The practical rule: if the bar is sold in a box and unwrapped before use, paper. If the label has to survive the bar being used, vinyl.</p>"
-    },
-    {
-      "h": "Front label or wrap-around",
-      "body": "<p>A front label brands the bar and nothing else. It is small, cheap, and leaves you needing somewhere for the ingredient declaration &mdash; usually the box, or a second label on the back.</p><p>A wrap-around label goes right around the bar and meets itself, giving you a continuous panel: brand on the front, ingredients and net weight on the back, batch code in the overlap. One label, one application, everything covered. It costs more per unit but usually less than two separate labels applied twice.</p>"
-    },
-    {
-      "h": "Adhesive and soap",
-      "body": "<p>Soap is a difficult surface for adhesive. It is slightly oily, sometimes still releasing moisture, and cold-process bars keep changing for weeks after cutting.</p><p>Standard permanent acrylic adhesive works on a cured, dry bar. On a freshly cut bar it will lift at the edges within days. If you label soon after cutting, say so &mdash; it changes which adhesive we specify.</p>"
-    },
-    {
-      "h": "Cutting and safe margins",
-      "body": "<p>Rectangles and rounded rectangles cut on standard tooling and cost least. A genuinely custom shape needs its own die, a one-off cost worth carrying only when the shape is part of the brand.</p><p>Keep type and logos at least 3&nbsp;mm inside the trim edge. Both roll and sheet cutting move very slightly, and artwork sitting tight to the edge is what produces labels that look shaved down one side.</p>"
-    },
-    {
-      "h": "Running a range on one label",
-      "body": "<p>If you sell eight scents, you do not need eight label orders. Digital printing handles multiple designs in a single run at little or no extra cost, so a range prints together and arrives sorted.</p><p>Say so when you request the quote, because it determines which press the job goes on.</p>"
-    },
-    {
-      "h": "Applying them by hand without bubbles",
-      "body": "<p>Most bubbles are not the label's fault. Lay one edge down first and roll the label onto the bar with a thumb, rather than dropping it flat and pressing the middle &mdash; dropping it flat traps air with nowhere to go. Work on a clean bar at room temperature: a cold bar brought out of storage will condense a film of moisture that the adhesive then has to grip through.</p><p>For a wrap-around, a simple jig is worth ten minutes of your time. A shallow box or a pair of blocks that holds the bar square means every label lands at the same height, which is what makes a shelf of them look bought rather than made. Leave the label to sit for a few hours before you box the bars; pressure-sensitive adhesive keeps building strength for a while after it is applied, and a bar boxed immediately is the one whose label lifts at the corner in transit.</p>"
-    },
-    {
-      "h": "Sizing the label against the bar",
-      "body": "<p>The proportion between label and bar does most of the work in whether a labelled bar looks designed or looks stickered.</p><p>A front label that covers roughly half to two-thirds of the face reads as a considered piece of packaging. Much smaller and it looks like a price sticker; much larger and you may as well have wrapped the bar, because you have lost the point of showing the soap.</p><p>A wrap-around band is a different calculation: what matters is the width of the band relative to the depth of the bar, and something in the region of half to three-quarters of the bar's height is the range that looks intentional. A band that nearly covers the bar is a wrapper with the ends left open, which is a legitimate format but a different one.</p><p>Whatever you choose, hold a paper mock-up against a real bar before ordering. Label proportions are almost impossible to judge on screen, and the difference between right and slightly wrong is a few millimetres.</p>"
-    },
-    {
-      "h": "Finishes on something this small",
-      "body": "<p>A label is a small area, and small areas are where finishes either read as expensive or read as nothing at all.</p><h3>What registers</h3><p>Matte lamination on a label is immediately noticeable against a gloss one, and it survives handling. An uncoated textured stock is the other end of the same idea and suits a natural range. Foil on a small mark &mdash; a monogram, a rule &mdash; is genuinely effective, because the foil is competing with very little else.</p><p>What does not register is a spot varnish on a design that is already busy, or a texture that is too fine to feel. Both cost money and neither will be noticed by anyone who is not looking for it.</p><p>The practical constraint is that most finishes need a minimum order and a setup, so on a run of two hundred labels the finish can easily cost more than the labels. It is worth pricing the plain version and the finished version side by side rather than adding it to the specification by default.</p>"
-    },
-    {
-      "h": "What to send, and what happens if you do not have it",
-      "body": "<p>The file that prints well is a vector file with the type converted to outlines, a bleed beyond the cut line, and the colours specified as Pantone or CMYK rather than RGB.</p><p>If you do not have that, the most common substitutes cause the most common problems. A JPEG of a design is a fixed number of pixels and cannot be enlarged; a Word or Canva export may have fonts that do not travel; an image pulled from a website is almost certainly too low-resolution to print at any useful size.</p><p>None of that is fatal. Artwork can be rebuilt, and for a simple label it is not a long job. But it is far cheaper to know at the start than to discover it when the file is opened for printing, so send whatever you have as early as possible rather than waiting until the specification is settled. Our <a href=\"/how-to-prepare-artwork-for-custom-soap-boxes/\">artwork guide for soap packaging</a> lists what a print-ready file looks like, and the same rules apply to labels as to cartons.</p>"
-    }
-  ],
-  "specs": [
-    {
-      "label": "Stock",
-      "value": "Uncoated paper, coated paper, white vinyl, clear polypropylene"
-    },
-    {
-      "label": "Formats",
-      "value": "Front label, back label, wrap-around band"
-    },
-    {
-      "label": "Shapes",
-      "value": "Rectangle, rounded rectangle, circle, oval, custom die"
-    },
-    {
-      "label": "Adhesive",
-      "value": "Permanent acrylic; specify if labelling uncured bars"
-    },
-    {
-      "label": "Printing",
-      "value": "Full-colour CMYK, PMS spot, or 1 colour"
-    },
-    {
-      "label": "Finish",
-      "value": "Matte or gloss varnish, matte or gloss lamination"
-    },
-    {
-      "label": "Safe margin",
-      "value": "Keep type 3 mm inside the trim edge"
-    },
-    {
-      "label": "Supply",
-      "value": "Rolls or sheets — state core size and unwind direction"
-    },
-    {
-      "label": "Variable designs",
-      "value": "Multiple scent designs in one run at no extra plate cost"
-    },
-    {
-      "label": "Ingredient panel",
-      "value": "Back of a wrap-around, or a separate rear label"
-    },
-    {
-      "label": "Proofing",
-      "value": "Digital proof at final size before print"
-    },
-    {
-      "label": "Artwork",
-      "value": "Vector preferred; 300 dpi at final size for images"
-    },
-    {
-      "label": "Colour standard",
-      "value": "PMS spot reference retained for reorders"
-    },
-    {
-      "label": "Minimum type size",
-      "value": "6 pt, larger on uncoated stock"
-    }
-  ],
-  "faqs": [
-    {
-      "q": "Will a paper label survive the shower?",
-      "a": "<p>No. Paper is for the bar as sold. If the label must stay readable while the soap is in use, specify vinyl or polypropylene.</p>"
-    },
-    {
-      "q": "When can I apply labels to cold-process soap?",
-      "a": "<p>After the bar has cured and stabilised &mdash; commonly four to six weeks depending on your recipe. Labelling earlier is possible but the adhesive specification changes, so tell us if that is what you intend.</p>"
-    },
-    {
-      "q": "Rolls or sheets?",
-      "a": "<p>Sheets for hand-application in small batches. Rolls if you use a hand dispenser or a semi-automatic applicator &mdash; send the core size and unwind direction your machine needs.</p>"
-    },
-    {
-      "q": "Can one label carry everything I need legally?",
-      "a": "<p>A wrap-around usually can. A small front label usually cannot, which is why most brands using front labels also carry the ingredient panel on the box or a rear label. <a href=\"/label-information-for-soap-packaging/\">What belongs on a soap label</a> lists the fields.</p>"
-    },
-    {
-      "q": "Do you print clear labels?",
-      "a": "<p>Yes, on clear polypropylene. Bear in mind that process inks are translucent, so a clear label on a dark bar will show the bar through pale artwork unless a white underbase is printed first.</p>"
-    },
-    {
-      "q": "How soon after cutting can I label?",
-      "a": "<p>Once the bar is cured and dry to the touch &mdash; four to six weeks for cold process. Applying earlier is the usual reason edges lift a fortnight later, after the boxes are packed.</p>"
-    },
-    {
-      "q": "Do you die-cut to any shape?",
-      "a": "<p>Yes, with its own die. Rectangles and rounded rectangles cut on standard tooling and cost least; a bespoke outline is a one-off cost worth carrying only when the shape is part of the brand.</p>"
-    },
-    {
-      "q": "Can I have a matte label that still shows fine detail?",
-      "a": "<p>Coated stock with a matte laminate gives you the ink holdout of a coated surface without the sheen. It costs more than a varnish and handles better.</p>"
-    },
-    {
-      "q": "What is the safe margin on a label?",
-      "a": "<p>Keep type and logos at least 3&nbsp;mm inside the trim. Both roll and sheet cutting move slightly, and artwork sitting tight to the edge produces labels that look shaved down one side.</p>"
-    },
-    {
-      "q": "Will the adhesive damage the soap?",
-      "a": "<p>No. Permanent acrylic adhesive sits on the surface and peels away with the label. What it will not do is hold on a bar that is still releasing moisture.</p>"
-    },
-    {
-      "q": "Can you match a label to a box we already have?",
-      "a": "<p>Yes, if you send a physical sample and a Pantone reference. Printing both together on the next order matches far more closely than matching to something printed months ago on different stock.</p>"
-    }
-  ],
-  "image": {
-    "src": "/images/uploads/2023/10/Handmade-Soap-boxes.webp",
-    "alt": "Three wrapped bars with printed labels — Soap Bar Labels",
-    "title": "Soap Bar Labels — three wrapped bars with printed labels"
+ "slug": "soap-bar-labels",
+ "name": "Soap Bar Labels",
+ "category": "custom-soap-labels-sticker",
+ "categoryName": "Soap Labels and Stickers",
+ "metaTitle": "Custom Soap Bar Labels on Paper or Vinyl Stock",
+ "metaDescription": "Printed soap bar labels die-cut to shape. Paper for boxed bars, vinyl where the label must survive use. Send artwork for a quote.",
+ "h1": "Soap Bar Labels",
+ "primaryQuery": "soap bar labels",
+ "summary": "Front and wrap-around labels for bar soap, on paper or waterproof vinyl.",
+ "intro": "<p>Soap bar labels are the cheapest way to turn an unbranded bar into a product. They are also the piece of packaging most likely to be reprinted, because scents change, formulations change and ingredient lists change while the box stays the same.</p><p>The two decisions that matter for labels for soap bars are stock and format. Everything else follows from them.</p>",
+ "sections": [
+  {
+   "h": "Paper or vinyl",
+   "body": "<p>Paper stock looks and feels closer to a handmade product. It takes a matte varnish well, recycles with the packaging, and costs less. It is not waterproof &mdash; a paper label on a bar in a shower will cockle within a couple of days and lift within a week.</p><p>Vinyl and polypropylene resist water and the oils in soap, and stay legible until the bar is gone. They read as more industrial, and they do not recycle with paper.</p><p>The practical rule: if the bar is sold in a box and unwrapped before use, paper. If the label has to survive the bar being used, vinyl.</p>"
   },
-  "gallery": [
-    {
-      "src": "/images/uploads/2023/10/wholesale-custom-Soap-Boxes.webp",
-      "alt": "Kraft tags and labels tied to bars with twine — Soap Bar Labels",
-      "title": "Soap Bar Labels — kraft tags and labels tied to bars with twine"
-    },
-    {
-      "src": "/images/uploads/2023/10/soap-bar-boxes.webp",
-      "alt": "A navy printed sleeve on a bar — Soap Bar Labels",
-      "title": "Soap Bar Labels — a navy printed sleeve on a bar"
-    },
-    {
-      "src": "/images/uploads/2023/10/Handmade-Soap-Packaging.webp",
-      "alt": "A printed sleeve around a rough-cut bar — Soap Bar Labels",
-      "title": "Soap Bar Labels — a printed sleeve around a rough-cut bar"
-    },
-    {
-      "src": "/images/uploads/2023/10/soap-sleeve-packaging.webp",
-      "alt": "A printed sleeve on a green bar — Soap Bar Labels",
-      "title": "Soap Bar Labels — a printed sleeve on a green bar"
-    },
-    {
-      "src": "/images/uploads/2023/10/bar-soap-wrappers.webp",
-      "alt": "A printed carton beside two wrapped bars — Soap Bar Labels",
-      "title": "Soap Bar Labels — a printed carton beside two wrapped bars"
-    }
-  ],
-  "related": [
-    "homemade-soap-labels",
-    "white-soap-labels",
-    "private-soap-labels",
-    "soap-sleeve-packaging"
-  ],
-  "date": "2023-11-08 10:29:49",
-  "pitch": "<p>Soap bar labels are the cheapest way to turn an unbranded bar into a product, and the piece you reprint most often as scents and formulations change.</p><ul><li><strong>Paper or waterproof vinyl</strong> &mdash; paper for boxed bars, vinyl where it must survive use</li><li><strong>Labels for soap bars</strong> as a front label, back label or full wrap-around</li><li><strong>Die-cut to any shape</strong>, with adhesive specified for cured soap</li><li><strong>Custom soap labels</strong> in multiple designs per run at no extra plate cost</li></ul><p>Send your bar size and how many scents, and we will price the range as one order.</p>"
+  {
+   "h": "Front label or wrap-around",
+   "body": "<p>A front label brands the bar and nothing else. It is small, cheap, and leaves you needing somewhere for the ingredient declaration &mdash; usually the box, or a second label on the back.</p><p>A wrap-around label goes right around the bar and meets itself, giving you a continuous panel: brand on the front, ingredients and net weight on the back, batch code in the overlap. One label, one application, everything covered. It costs more per unit but usually less than two separate labels applied twice. Before you pick, <a href=\"/label-information-for-soap-packaging/\">what belongs on a soap label</a> sets out which fields are mandatory and how much room they take.</p>"
+  },
+  {
+   "h": "Adhesive and soap",
+   "body": "<p>Soap is a difficult surface for adhesive. It is slightly oily, sometimes still releasing moisture, and cold-process bars keep changing for weeks after cutting.</p><p>Standard permanent acrylic adhesive works on a cured, dry bar. On a freshly cut bar it will lift at the edges within days. If you label soon after cutting, say so &mdash; it changes which adhesive we specify.</p>"
+  },
+  {
+   "h": "Cutting and safe margins",
+   "body": "<p>Rectangles and rounded rectangles cut on standard tooling and cost least. A genuinely custom shape needs its own die, a one-off cost worth carrying only when the shape is part of the brand.</p><p>Keep type and logos at least 3&nbsp;mm inside the trim edge. Both roll and sheet cutting move very slightly, and artwork sitting tight to the edge is what produces labels that look shaved down one side.</p>"
+  },
+  {
+   "h": "Running a range on one label",
+   "body": "<p>If you sell eight scents, you do not need eight label orders. Digital printing handles multiple designs in a single run at little or no extra cost, so a range prints together and arrives sorted.</p><p>Say so when you request the quote, because it determines which press the job goes on.</p>"
+  },
+  {
+   "h": "Applying them by hand without bubbles",
+   "body": "<p>Most bubbles are not the label's fault. Lay one edge down first and roll the label onto the bar with a thumb, rather than dropping it flat and pressing the middle &mdash; dropping it flat traps air with nowhere to go. Work on a clean bar at room temperature: a cold bar brought out of storage will condense a film of moisture that the adhesive then has to grip through.</p><p>For a wrap-around, a simple jig is worth ten minutes of your time. A shallow box or a pair of blocks that holds the bar square means every label lands at the same height, which is what makes a shelf of them look bought rather than made. Leave the label to sit for a few hours before you box the bars; pressure-sensitive adhesive keeps building strength for a while after it is applied, and a bar boxed immediately is the one whose label lifts at the corner in transit.</p>"
+  },
+  {
+   "h": "Sizing the label against the bar",
+   "body": "<p>The proportion between label and bar does most of the work in whether a labeled bar looks designed or looks stickered.</p><p>A front label that covers roughly half to two-thirds of the face reads as a considered piece of packaging. Much smaller and it looks like a price sticker; much larger and you may as well have wrapped the bar, because you have lost the point of showing the soap.</p><p>A wrap-around band is a different calculation: what matters is the width of the band relative to the depth of the bar, and something in the region of half to three-quarters of the bar's height is the range that looks intentional. A band that nearly covers the bar is a wrapper with the ends left open, which is a legitimate format but a different one.</p><p>Whatever you choose, hold a paper mock-up against a real bar before ordering. Label proportions are almost impossible to judge on screen, and the difference between right and slightly wrong is a few millimeters.</p>"
+  },
+  {
+   "h": "Finishes on something this small",
+   "body": "<p>A label is a small area, and small areas are where finishes either read as expensive or read as nothing at all.</p><h3>What registers</h3><p>Matte lamination on a label is immediately noticeable against a gloss one, and it survives handling. An uncoated textured stock is the other end of the same idea and suits a natural range. Foil on a small mark &mdash; a monogram, a rule &mdash; is genuinely effective, because the foil is competing with very little else.</p><p>What does not register is a spot varnish on a design that is already busy, or a texture that is too fine to feel. Both cost money and neither will be noticed by anyone who is not looking for it.</p><p>The practical constraint is that most finishes need a minimum order and a setup, so on a run of two hundred labels the finish can easily cost more than the labels. It is worth pricing the plain version and the finished version side by side rather than adding it to the specification by default.</p>"
+  },
+  {
+   "h": "What to send, and what happens if you do not have it",
+   "body": "<p>The file that prints well is a vector file with the type converted to outlines, a bleed beyond the cut line, and the colors specified as Pantone or CMYK rather than RGB.</p><p>If you do not have that, the most common substitutes cause the most common problems. A JPEG of a design is a fixed number of pixels and cannot be enlarged; a Word or Canva export may have fonts that do not travel; an image pulled from a website is almost certainly too low-resolution to print at any useful size.</p><p>None of that is fatal. Artwork can be rebuilt, and for a simple label it is not a long job. But it is far cheaper to know at the start than to discover it when the file is opened for printing, so send whatever you have as early as possible rather than waiting until the specification is settled. Our <a href=\"/how-to-prepare-artwork-for-custom-soap-boxes/\">artwork guide for soap packaging</a> lists what a print-ready file looks like, and the same rules apply to labels as to cartons.</p>"
+  }
+ ],
+ "specs": [
+  {
+   "label": "Stock",
+   "value": "Uncoated paper, coated paper, white vinyl, clear polypropylene"
+  },
+  {
+   "label": "Formats",
+   "value": "Front label, back label, wrap-around band"
+  },
+  {
+   "label": "Shapes",
+   "value": "Rectangle, rounded rectangle, circle, oval, custom die"
+  },
+  {
+   "label": "Adhesive",
+   "value": "Permanent acrylic; specify if labeling uncured bars"
+  },
+  {
+   "label": "Printing",
+   "value": "Full-color CMYK, PMS spot, or 1 color"
+  },
+  {
+   "label": "Finish",
+   "value": "Matte or gloss varnish, matte or gloss lamination"
+  },
+  {
+   "label": "Safe margin",
+   "value": "Keep type 3 mm inside the trim edge"
+  },
+  {
+   "label": "Supply",
+   "value": "Rolls or sheets — state core size and unwind direction"
+  },
+  {
+   "label": "Variable designs",
+   "value": "Multiple scent designs in one run at no extra plate cost"
+  },
+  {
+   "label": "Ingredient panel",
+   "value": "Back of a wrap-around, or a separate rear label"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Color standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Will a paper label survive the shower?",
+   "a": "<p>No. Paper is for the bar as sold. If the label must stay readable while the soap is in use, specify vinyl or polypropylene.</p>"
+  },
+  {
+   "q": "When can I apply labels to cold-process soap?",
+   "a": "<p>After the bar has cured and stabilized &mdash; commonly four to six weeks depending on your recipe. Labeling earlier is possible but the adhesive specification changes, so tell us if that is what you intend.</p>"
+  },
+  {
+   "q": "Rolls or sheets?",
+   "a": "<p>Sheets for hand-application in small batches. Rolls if you use a hand dispenser or a semi-automatic applicator &mdash; send the core size and unwind direction your machine needs.</p>"
+  },
+  {
+   "q": "Can one label carry everything I need legally?",
+   "a": "<p>A wrap-around usually can. A small front label usually cannot, which is why most brands using front labels also carry the ingredient panel on the box or a rear label. Our note on what belongs on a soap label lists the fields.</p>"
+  },
+  {
+   "q": "Do you print clear labels?",
+   "a": "<p>Yes, on clear polypropylene. Bear in mind that process inks are translucent, so a clear label on a dark bar will show the bar through pale artwork unless a white underbase is printed first.</p>"
+  },
+  {
+   "q": "How soon after cutting can I label?",
+   "a": "<p>Once the bar is cured and dry to the touch &mdash; four to six weeks for cold process. Applying earlier is the usual reason edges lift a fortnight later, after the boxes are packed.</p>"
+  },
+  {
+   "q": "Do you die-cut to any shape?",
+   "a": "<p>Yes, with its own die. Rectangles and rounded rectangles cut on standard tooling and cost least; a bespoke outline is a one-off cost worth carrying only when the shape is part of the brand.</p>"
+  },
+  {
+   "q": "Can I have a matte label that still shows fine detail?",
+   "a": "<p>Coated stock with a matte laminate gives you the ink holdout of a coated surface without the sheen. It costs more than a varnish and handles better.</p>"
+  },
+  {
+   "q": "What is the safe margin on a label?",
+   "a": "<p>Keep type and logos at least 3&nbsp;mm inside the trim. Both roll and sheet cutting move slightly, and artwork sitting tight to the edge produces labels that look shaved down one side.</p>"
+  },
+  {
+   "q": "Will the adhesive damage the soap?",
+   "a": "<p>No. Permanent acrylic adhesive sits on the surface and peels away with the label. What it will not do is hold on a bar that is still releasing moisture.</p>"
+  },
+  {
+   "q": "Can you match a label to a box we already have?",
+   "a": "<p>Yes, if you send a physical sample and a Pantone reference. Printing both together on the next order matches far more closely than matching to something printed months ago on different stock.</p>"
+  }
+ ],
+ "image": {
+  "src": "/images/uploads/2023/10/Handmade-Soap-boxes.webp",
+  "alt": "Three wrapped bars with printed labels — Soap Bar Labels",
+  "title": "Soap Bar Labels — three wrapped bars with printed labels"
+ },
+ "gallery": [
+  {
+   "src": "/images/uploads/2023/10/wholesale-custom-Soap-Boxes.webp",
+   "alt": "Kraft tags and labels tied to bars with twine — Soap Bar Labels",
+   "title": "Soap Bar Labels — kraft tags and labels tied to bars with twine"
+  },
+  {
+   "src": "/images/uploads/2023/10/soap-bar-boxes.webp",
+   "alt": "A navy printed sleeve on a bar — Soap Bar Labels",
+   "title": "Soap Bar Labels — a navy printed sleeve on a bar"
+  },
+  {
+   "src": "/images/uploads/2023/10/Handmade-Soap-Packaging.webp",
+   "alt": "A printed sleeve around a rough-cut bar — Soap Bar Labels",
+   "title": "Soap Bar Labels — a printed sleeve around a rough-cut bar"
+  },
+  {
+   "src": "/images/uploads/2023/10/soap-sleeve-packaging.webp",
+   "alt": "A printed sleeve on a green bar — Soap Bar Labels",
+   "title": "Soap Bar Labels — a printed sleeve on a green bar"
+  },
+  {
+   "src": "/images/uploads/2023/10/bar-soap-wrappers.webp",
+   "alt": "A printed carton beside two wrapped bars — Soap Bar Labels",
+   "title": "Soap Bar Labels — a printed carton beside two wrapped bars"
+  }
+ ],
+ "related": [
+  "homemade-soap-labels",
+  "white-soap-labels",
+  "private-soap-labels",
+  "soap-sleeve-packaging"
+ ],
+ "date": "2023-11-08 10:29:49",
+ "pitch": "<p>Soap bar labels are the cheapest way to turn an unbranded bar into a product, and the piece you reprint most often as scents and formulations change.</p><ul><li><strong>Paper or waterproof vinyl</strong> &mdash; paper for boxed bars, vinyl where it must survive use</li><li><strong>Labels for soap bars</strong> as a front label, back label or full wrap-around</li><li><strong>Die-cut to any shape</strong>, with adhesive specified for cured soap</li><li><strong>Custom soap labels</strong> in multiple designs per run at no extra plate cost</li></ul><p>Send your bar size and how many scents, and we will price the range as one order.</p>"
 }

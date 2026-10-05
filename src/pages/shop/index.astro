@@ -6,8 +6,12 @@ import FormScript from '@components/FormScript.astro';
 import FullQuoteForm from '@components/FullQuoteForm.astro';
 import { categories, productBySlug, products, type Product } from '@utils/data';
 import site from '@data/site.json';
+import FAQSection from '@components/FAQSection.astro';
+import { faqsFor, faqSchema } from '@utils/faqs';
 
 const url = '/shop/';
+const faqs = faqsFor('shop');
+const faqNode = faqSchema(new URL(url, site.url).href, faqs);
 const abs = new URL(url, site.url).href;
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'All packaging' }];
 
@@ -43,7 +47,7 @@ const listSchema = {
 <BaseLayout
   title="Soap Packaging Supplies — Every Box, Sleeve and Label"
   description="All 23 custom soap packaging products in one place — boxes, sleeves, wrappers, labels and bath bomb packs, grouped by what they do."
-  schema={[breadcrumbSchema(crumbs, site.url), listSchema]}
+  schema={[breadcrumbSchema(crumbs, site.url), listSchema, faqNode]}
   pageType="shop"
   itemCategory="All products"
 >
@@ -79,6 +83,7 @@ const listSchema = {
     ))
   }
 
+  <FAQSection faqs={faqs} heading="Choosing between the product groups" tone="band" />
   <FullQuoteForm sourcePage={url} heading="Tell us what you are packing" />
   <FormScript />
 </BaseLayout>

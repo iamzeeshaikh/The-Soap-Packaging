@@ -18,7 +18,7 @@ interface Props {
   idle?: boolean;
   class?: string;
 }
-const { label = 'YOUR BRAND', idle = true, class: className = '' } = Astro.props;
+const { label = 'MORNING MINT', idle = true, class: className = '' } = Astro.props;
 ---
 
 <div class={`box3d-wrap ${className}`} data-box3d data-idle={idle ? 'true' : 'false'}>
@@ -178,7 +178,7 @@ const { label = 'YOUR BRAND', idle = true, class: className = '' } = Astro.props
     align-items: center;
     justify-content: center;
     background: var(--board);
-    /* The board's own fibre, so the faces do not read as flat vector shapes. */
+    /* The board's own fiber, so the faces do not read as flat vector shapes. */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23f)' opacity='0.16'/%3E%3C/svg%3E");
     backface-visibility: hidden;
   }

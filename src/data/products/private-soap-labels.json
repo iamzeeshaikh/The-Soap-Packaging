@@ -1,194 +1,194 @@
 {
-  "slug": "private-soap-labels",
-  "name": "Private Soap Labels",
-  "category": "custom-soap-labels-sticker",
-  "categoryName": "Soap Labels and Stickers",
-  "metaTitle": "Private Label Soap Labels for Contract Production",
-  "metaDescription": "Private label soap labels built to a locked specification so repeat runs match. Multi-client formats and stored dielines. Get a quote.",
-  "h1": "Private Soap Labels",
-  "primaryQuery": "private label soap",
-  "summary": "Labels for contract and private-label production, specified to repeat exactly.",
-  "intro": "<p>Private label soap work is judged on repeatability rather than originality. The same label, the same colour, the same stock, run after run, sometimes for several brands off one production line.</p><p>That changes what matters. On a one-off retail job the interesting question is how it looks; here it is whether the run in eight months will match the run today.</p>",
-  "sections": [
-    {
-      "h": "Locking the specification",
-      "body": "<p>A repeatable label needs three things written down and held on file: the exact stock, a colour reference expressed as a Pantone rather than a CMYK build, and the approved dieline.</p><p>We keep all three against your job. A reorder then quotes and prints against the stored specification instead of being re-interpreted, which is where drift comes from.</p>"
-    },
-    {
-      "h": "Colour across clients and runs",
-      "body": "<p>CMYK builds shift between presses, stocks and even batches of the same stock. For a brand colour that has to match a bottle, a carton and a label produced at different times, a spot Pantone is the only reliable route.</p><p>Where a client's colour genuinely cannot be hit in spot, we will say so and quote the closest achievable match with a stated tolerance rather than promising something that will not hold.</p>"
-    },
-    {
-      "h": "Running several brands together",
-      "body": "<p>Contract manufacturers frequently need the same label format carrying different branding for different clients. Digital printing handles that in one run, so six clients' labels can be produced together on the same stock with the same cut.</p><p>The practical benefit is not only price. Items printed together on one stock match each other in substrate and finish, which makes the whole output look consistent even where the artwork differs.</p>"
-    },
-    {
-      "h": "Responsibility for the artwork",
-      "body": "<p>On private label work the artwork usually arrives from the client rather than from you. That creates a gap in accountability that is worth closing before print: who has confirmed the ingredient list is current, and who is signing off the proof.</p><p>We check files technically &mdash; resolution, bleed, colour space, type too close to a crease &mdash; and we flag anything that will not reproduce. What we cannot verify is whether the ingredient declaration is accurate for the formulation being packed. Somebody on your side has to own that.</p>"
-    },
-    {
-      "h": "Neutral stock as a hedge",
-      "body": "<p>Many contract producers hold an unprinted or minimally printed label alongside branded stock, so a short-notice run can go out while branded material is being produced.</p><p>It is worth quoting both at once. The neutral version usually costs very little to add to an existing order and removes a common scheduling problem.</p>"
-    },
-    {
-      "h": "Barcodes, batch codes and variable data",
-      "body": "<p>Private label work almost always carries a barcode, and a barcode is the one element on a label that cannot be redrawn to fit. Supply it as vector artwork at full size, keep the quiet zone either side clear of any other element, and do not scale it below about 80% of nominal. A barcode printed too small, or reversed out of a dark colour, will scan on your phone and then fail at the till, which is where you find out.</p><p>Batch numbers and best-before dates are a separate problem because they change between runs. Printing them into the label means a new plate every batch, so most brands leave a plain panel for a hand stamp or an inkjet coder instead. Mark that panel on the artwork and keep the varnish off it &mdash; a laminated surface will not take stamp ink reliably, and the code will smudge in the box on the way to the customer.</p>"
-    },
-    {
-      "h": "Who owns the artwork, the die and the files",
-      "body": "<p>Private label work involves at least three parties &mdash; the brand, the soap maker and the printer &mdash; and the awkward conversations are almost always about who owns what when someone wants to leave.</p><h3>What to agree in writing</h3><p>Who owns the design files. Who holds the cutting die and what happens to it if the relationship ends. Whether the brand can take the artwork to another printer. Who is responsible if the ingredient list on a label turns out to be wrong.</p><p>None of that is difficult to settle at the start and all of it is expensive to settle at the end. The default assumption worth stating explicitly is that the brand owns its own artwork and can take it anywhere; the printer owns its own dielines and processes; and the party that supplied the ingredient information is responsible for it being right. If a contract says something different, everybody should know that before the first run rather than during a dispute.</p>"
-    },
-    {
-      "h": "Holding stock without holding the risk",
-      "body": "<p>Private label runs are usually larger than a small brand's own runs, which means somebody is holding inventory, and the question of who is a commercial one with a packaging answer.</p><p>Labels are the cheapest thing in the chain to hold. Board is bulkier, soap has a shelf life, and finished labelled stock is committed to one client. So the arrangement that carries least risk is to hold unlabelled product and label to order, with a modest buffer of printed labels for each client.</p><p>That has a real cost: an extra handling step at dispatch, and labels that have to be applied accurately by someone who is not applying them at leisure. What it buys is that a client who pauses, changes their design or disappears leaves you holding a few hundred labels rather than a pallet of finished goods with their name on it.</p><p>The threshold worth watching is when one client's volume becomes predictable enough that pre-labelling is genuinely lower risk than the handling cost. That is a real point, and it is later than most people assume.</p>"
-    },
-    {
-      "h": "Version control when there are twelve of them",
-      "body": "<p>One brand with three scents is manageable in your head. Six brands with four scents each is forty-eight artworks, and forty-eight artworks with no system will produce a wrong label eventually.</p><p>What works is boring and it works completely. Every artwork file carries the client, the product, and a version number in its filename. Every printed label carries a small code &mdash; it can be tiny, and it can live next to the batch panel &mdash; that identifies which version it is. Every approval is recorded against a version number rather than against a date or an email.</p><p>The reason to do this is that the expensive failure in private label is not a bad label; it is the right label printed from the wrong file, discovered after five thousand bars have been packed. A version code on the label makes that recoverable in minutes instead of by inspection. It also settles the question of whose fault it was, which is worth something on its own. Where a design is still moving, a <a href=\"/product/white-soap-labels/\">plain white label stock</a> held in blank is a useful hedge.</p>"
-    }
-  ],
-  "specs": [
-    {
-      "label": "Stock",
-      "value": "Coated paper, uncoated paper, white or clear polypropylene"
-    },
-    {
-      "label": "Colour standard",
-      "value": "PMS spot reference stored against the job"
-    },
-    {
-      "label": "Dieline",
-      "value": "Approved template retained for reorders"
-    },
-    {
-      "label": "Multi-client runs",
-      "value": "Several brands produced together on one stock"
-    },
-    {
-      "label": "Printing",
-      "value": "Digital for variable designs, litho for long single runs"
-    },
-    {
-      "label": "Finish",
-      "value": "Matte or gloss varnish or lamination"
-    },
-    {
-      "label": "Supply",
-      "value": "Rolls to your applicator spec, or sheets"
-    },
-    {
-      "label": "Artwork check",
-      "value": "Technical prepress check; content accuracy stays with the client"
-    },
-    {
-      "label": "Batch coding",
-      "value": "Space allocated in the layout, applied by you"
-    },
-    {
-      "label": "Reorder",
-      "value": "Quoted against the stored specification"
-    },
-    {
-      "label": "Proofing",
-      "value": "Digital proof at final size before print"
-    },
-    {
-      "label": "Artwork",
-      "value": "Vector preferred; 300 dpi at final size for images"
-    },
-    {
-      "label": "Colour standard",
-      "value": "PMS spot reference retained for reorders"
-    },
-    {
-      "label": "Minimum type size",
-      "value": "6 pt, larger on uncoated stock"
-    }
-  ],
-  "faqs": [
-    {
-      "q": "Will a reorder match the original run?",
-      "a": "<p>Where the colour is specified as a spot Pantone and the stock is held on file, closely. Where it was built in CMYK, expect some drift between runs &mdash; that is a property of process printing, not of a particular supplier.</p>"
-    },
-    {
-      "q": "Can you produce labels for several of our clients together?",
-      "a": "<p>Yes. Digital printing carries multiple designs through one run, which is both cheaper and more consistent than producing them separately.</p>"
-    },
-    {
-      "q": "Do you keep our dieline on file?",
-      "a": "<p>Yes. The approved dieline and print specification are retained so a reorder quotes against the same template rather than being rebuilt.</p>"
-    },
-    {
-      "q": "Who is responsible for the ingredient list?",
-      "a": "<p>The client supplying the formulation. We check files technically and flag reproduction problems, but we cannot verify that a declaration is accurate for what is being packed.</p>"
-    },
-    {
-      "q": "Can we get unbranded labels as backup stock?",
-      "a": "<p>Yes, and it is usually cheap to add to an existing order. It is a practical hedge against a branded run arriving later than a production slot.</p>"
-    },
-    {
-      "q": "Can you hold stock for scheduled releases?",
-      "a": "<p>Ask at quote stage. What is workable depends on the run and the storage involved, so it is answered per account rather than as a standing offer.</p>"
-    },
-    {
-      "q": "How do we lock a colour across suppliers?",
-      "a": "<p>Specify a Pantone reference, not a CMYK build, and put it on the spec sheet. A build shifts between presses; a spot colour is mixed to a standard and holds.</p>"
-    },
-    {
-      "q": "Who signs off the proof on a client job?",
-      "a": "<p>Whoever owns the content. We check files technically, but only your client can confirm the ingredient declaration is current for what is being packed. Agree that before the first run, not during it.</p>"
-    },
-    {
-      "q": "Can we run several clients in one order?",
-      "a": "<p>Yes. Digital printing handles multiple designs in one run, which is cheaper and produces more consistent stock than separate orders on different days.</p>"
-    },
-    {
-      "q": "Do you keep our specification on file?",
-      "a": "<p>Yes &mdash; the approved dieline, stock and colour reference are retained, so a reorder quotes against the same specification instead of being rebuilt.</p>"
-    },
-    {
-      "q": "What if the client changes the formulation mid-contract?",
-      "a": "<p>Only the label needs reprinting, which is the cheapest item in the pack. It is the main argument for keeping ingredients off the box and on the label.</p>"
-    }
-  ],
-  "image": {
-    "src": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp",
-    "alt": "A black carton and a white carton side by side — Private Soap Labels",
-    "title": "Private Soap Labels — a black carton and a white carton side by side"
+ "slug": "private-soap-labels",
+ "name": "Private Soap Labels",
+ "category": "custom-soap-labels-sticker",
+ "categoryName": "Soap Labels and Stickers",
+ "metaTitle": "Private Label Soap Labels for Contract Production",
+ "metaDescription": "Private label soap labels built to a locked specification so repeat runs match. Multi-client formats and stored dielines. Get a quote.",
+ "h1": "Private Soap Labels",
+ "primaryQuery": "private label soap",
+ "summary": "Labels for contract and private-label production, specified to repeat exactly.",
+ "intro": "<p>Private label soap work is judged on repeatability rather than originality. The same label, the same color, the same stock, run after run, sometimes for several brands off one production line.</p><p>That changes what matters. On a one-off retail job the interesting question is how it looks; here it is whether the run in eight months will match the run today.</p>",
+ "sections": [
+  {
+   "h": "Locking the specification",
+   "body": "<p>A repeatable label needs three things written down and held on file: the exact stock, a color reference expressed as a Pantone rather than a CMYK build, and the approved dieline.</p><p>We keep all three against your job. A reorder then quotes and prints against the stored specification instead of being re-interpreted, which is where drift comes from.</p>"
   },
-  "gallery": [
-    {
-      "src": "/images/uploads/2023/10/Soap-Boxes.webp",
-      "alt": "A pink and orange printed carton — Private Soap Labels",
-      "title": "Private Soap Labels — a pink and orange printed carton"
-    },
-    {
-      "src": "/images/uploads/2023/10/Custom-Soap-Boxes.webp",
-      "alt": "A flat carton printed edge to edge — Private Soap Labels",
-      "title": "Private Soap Labels — a flat carton printed edge to edge"
-    },
-    {
-      "src": "/images/uploads/2023/10/homemade-soap-wrappers.webp",
-      "alt": "Grey and white patterned cartons — Private Soap Labels",
-      "title": "Private Soap Labels — grey and white patterned cartons"
-    },
-    {
-      "src": "/images/uploads/2023/10/bar-of-soap-packaging.webp",
-      "alt": "A printed rectangular soap carton — Private Soap Labels",
-      "title": "Private Soap Labels — a printed rectangular soap carton"
-    },
-    {
-      "src": "/images/uploads/2023/10/homemade-soap-packaging.webp",
-      "alt": "Small pastel cartons tumbling together — Private Soap Labels",
-      "title": "Private Soap Labels — small pastel cartons tumbling together"
-    }
-  ],
-  "related": [
-    "white-soap-labels",
-    "soap-bar-labels",
-    "bathroom-soap-boxes",
-    "soap-bar-boxes"
-  ],
-  "date": "2023-11-08 10:10:33",
-  "pitch": "<p>Private label soap packaging is judged on repeatability, not originality. The same label, the same colour, the same stock, run after run &mdash; sometimes for several brands off one line.</p><ul><li><strong>Locked specification</strong> &mdash; stock, Pantone reference and dieline stored against the job</li><li><strong>Spot colour, not CMYK builds</strong>, because builds drift between presses and runs</li><li><strong>Several clients in one run</strong>, cheaper and more consistent than separate orders</li><li><strong>Neutral backup stock</strong>, so a short-notice run is never blocked by branded material</li></ul><p>Send the spec you already work to and we will quote against it rather than proposing something else.</p>"
+  {
+   "h": "Color across clients and runs",
+   "body": "<p>CMYK builds shift between presses, stocks and even batches of the same stock. For a brand color that has to match a bottle, a carton and a label produced at different times, a spot Pantone is the only reliable route.</p><p>Where a client's color genuinely cannot be hit in spot, we will say so and quote the closest achievable match with a stated tolerance rather than promising something that will not hold.</p>"
+  },
+  {
+   "h": "Running several brands together",
+   "body": "<p>Contract manufacturers frequently need the same label format carrying different branding for different clients. Digital printing handles that in one run, so six clients' labels can be produced together on the same stock with the same cut.</p><p>The practical benefit is not only price. Items printed together on one stock match each other in substrate and finish, which makes the whole output look consistent even where the artwork differs.</p>"
+  },
+  {
+   "h": "Responsibility for the artwork",
+   "body": "<p>On private label work the artwork usually arrives from the client rather than from you. That creates a gap in accountability that is worth closing before print: who has confirmed the ingredient list is current, and who is signing off the proof.</p><p>We check files technically &mdash; resolution, bleed, color space, type too close to a crease &mdash; and we flag anything that will not reproduce. What we cannot verify is whether the ingredient declaration is accurate for the formulation being packed. Somebody on your side has to own that.</p>"
+  },
+  {
+   "h": "Neutral stock as a hedge",
+   "body": "<p>Many contract producers hold an unprinted or minimally printed label alongside branded stock, so a short-notice run can go out while branded material is being produced.</p><p>It is worth quoting both at once. The neutral version usually costs very little to add to an existing order and removes a common scheduling problem.</p>"
+  },
+  {
+   "h": "Barcodes, batch codes and variable data",
+   "body": "<p>Private label work almost always carries a barcode, and a barcode is the one element on a label that cannot be redrawn to fit. Supply it as vector artwork at full size, keep the quiet zone either side clear of any other element, and do not scale it below about 80% of nominal. A barcode printed too small, or reversed out of a dark color, will scan on your phone and then fail at the till, which is where you find out.</p><p>Batch numbers and best-before dates are a separate problem because they change between runs. Printing them into the label means a new plate every batch, so most brands leave a plain panel for a hand stamp or an inkjet coder instead. Mark that panel on the artwork and keep the varnish off it &mdash; a laminated surface will not take stamp ink reliably, and the code will smudge in the box on the way to the customer.</p>"
+  },
+  {
+   "h": "Who owns the artwork, the die and the files",
+   "body": "<p>Private label work involves at least three parties &mdash; the brand, the soap maker and the printer &mdash; and the awkward conversations are almost always about who owns what when someone wants to leave.</p><h3>What to agree in writing</h3><p>Who owns the design files. Who holds the cutting die and what happens to it if the relationship ends. Whether the brand can take the artwork to another printer. Who is responsible if the ingredient list on a label turns out to be wrong.</p><p>None of that is difficult to settle at the start and all of it is expensive to settle at the end. The default assumption worth stating explicitly is that the brand owns its own artwork and can take it anywhere; the printer owns its own dielines and processes; and the party that supplied the ingredient information is responsible for it being right. If a contract says something different, everybody should know that before the first run rather than during a dispute.</p>"
+  },
+  {
+   "h": "Holding stock without holding the risk",
+   "body": "<p>Private label runs are usually larger than a small brand's own runs, which means somebody is holding inventory, and the question of who is a commercial one with a packaging answer.</p><p>Labels are the cheapest thing in the chain to hold. Board is bulkier, soap has a shelf life, and finished labeled stock is committed to one client. So the arrangement that carries least risk is to hold unlabelled product and label to order, with a modest buffer of printed labels for each client.</p><p>That has a real cost: an extra handling step at dispatch, and labels that have to be applied accurately by someone who is not applying them at leisure. What it buys is that a client who pauses, changes their design or disappears leaves you holding a few hundred labels rather than a pallet of finished goods with their name on it.</p><p>The threshold worth watching is when one client's volume becomes predictable enough that pre-labeling is genuinely lower risk than the handling cost. That is a real point, and it is later than most people assume.</p>"
+  },
+  {
+   "h": "Version control when there are twelve of them",
+   "body": "<p>One brand with three scents is manageable in your head. Six brands with four scents each is forty-eight artworks, and forty-eight artworks with no system will produce a wrong label eventually.</p><p>What works is boring and it works completely. Every artwork file carries the client, the product, and a version number in its filename. Every printed label carries a small code &mdash; it can be tiny, and it can live next to the batch panel &mdash; that identifies which version it is. Every approval is recorded against a version number rather than against a date or an email.</p><p>The reason to do this is that the expensive failure in private label is not a bad label; it is the right label printed from the wrong file, discovered after five thousand bars have been packed. A version code on the label makes that recoverable in minutes instead of by inspection. It also settles the question of whose fault it was, which is worth something on its own. Where a design is still moving, a <a href=\"/product/white-soap-labels/\">plain white label stock</a> held in blank is a useful hedge.</p>"
+  }
+ ],
+ "specs": [
+  {
+   "label": "Stock",
+   "value": "Coated paper, uncoated paper, white or clear polypropylene"
+  },
+  {
+   "label": "Color standard",
+   "value": "PMS spot reference stored against the job"
+  },
+  {
+   "label": "Dieline",
+   "value": "Approved template retained for reorders"
+  },
+  {
+   "label": "Multi-client runs",
+   "value": "Several brands produced together on one stock"
+  },
+  {
+   "label": "Printing",
+   "value": "Digital for variable designs, litho for long single runs"
+  },
+  {
+   "label": "Finish",
+   "value": "Matte or gloss varnish or lamination"
+  },
+  {
+   "label": "Supply",
+   "value": "Rolls to your applicator spec, or sheets"
+  },
+  {
+   "label": "Artwork check",
+   "value": "Technical prepress check; content accuracy stays with the client"
+  },
+  {
+   "label": "Batch coding",
+   "value": "Space allocated in the layout, applied by you"
+  },
+  {
+   "label": "Reorder",
+   "value": "Quoted against the stored specification"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Color standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Will a reorder match the original run?",
+   "a": "<p>Where the color is specified as a spot Pantone and the stock is held on file, closely. Where it was built in CMYK, expect some drift between runs &mdash; that is a property of process printing, not of a particular supplier.</p>"
+  },
+  {
+   "q": "Can you produce labels for several of our clients together?",
+   "a": "<p>Yes. Digital printing carries multiple designs through one run, which is both cheaper and more consistent than producing them separately.</p>"
+  },
+  {
+   "q": "Do you keep our dieline on file?",
+   "a": "<p>Yes. The approved dieline and print specification are retained so a reorder quotes against the same template rather than being rebuilt.</p>"
+  },
+  {
+   "q": "Who is responsible for the ingredient list?",
+   "a": "<p>The client supplying the formulation. We check files technically and flag reproduction problems, but we cannot verify that a declaration is accurate for what is being packed.</p>"
+  },
+  {
+   "q": "Can we get unbranded labels as backup stock?",
+   "a": "<p>Yes, and it is usually cheap to add to an existing order. It is a practical hedge against a branded run arriving later than a production slot.</p>"
+  },
+  {
+   "q": "Can you hold stock for scheduled releases?",
+   "a": "<p>Ask at quote stage. What is workable depends on the run and the storage involved, so it is answered per account rather than as a standing offer.</p>"
+  },
+  {
+   "q": "How do we lock a color across suppliers?",
+   "a": "<p>Specify a Pantone reference, not a CMYK build, and put it on the spec sheet. A build shifts between presses; a spot color is mixed to a standard and holds.</p>"
+  },
+  {
+   "q": "Who signs off the proof on a client job?",
+   "a": "<p>Whoever owns the content. We check files technically, but only your client can confirm the ingredient declaration is current for what is being packed. Agree that before the first run, not during it.</p>"
+  },
+  {
+   "q": "Can we run several clients in one order?",
+   "a": "<p>Yes. Digital printing handles multiple designs in one run, which is cheaper and produces more consistent stock than separate orders on different days.</p>"
+  },
+  {
+   "q": "Do you keep our specification on file?",
+   "a": "<p>Yes &mdash; the approved dieline, stock and color reference are retained, so a reorder quotes against the same specification instead of being rebuilt.</p>"
+  },
+  {
+   "q": "What if the client changes the formulation mid-contract?",
+   "a": "<p>Only the label needs reprinting, which is the cheapest item in the pack. It is the main argument for keeping ingredients off the box and on the label.</p>"
+  }
+ ],
+ "image": {
+  "src": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp",
+  "alt": "A black carton and a white carton side by side — Private Soap Labels",
+  "title": "Private Soap Labels — a black carton and a white carton side by side"
+ },
+ "gallery": [
+  {
+   "src": "/images/uploads/2023/10/Soap-Boxes.webp",
+   "alt": "A pink and orange printed carton — Private Soap Labels",
+   "title": "Private Soap Labels — a pink and orange printed carton"
+  },
+  {
+   "src": "/images/uploads/2023/10/Custom-Soap-Boxes.webp",
+   "alt": "A flat carton printed edge to edge — Private Soap Labels",
+   "title": "Private Soap Labels — a flat carton printed edge to edge"
+  },
+  {
+   "src": "/images/uploads/2023/10/homemade-soap-wrappers.webp",
+   "alt": "Gray and white patterned cartons — Private Soap Labels",
+   "title": "Private Soap Labels — gray and white patterned cartons"
+  },
+  {
+   "src": "/images/uploads/2023/10/bar-of-soap-packaging.webp",
+   "alt": "A printed rectangular soap carton — Private Soap Labels",
+   "title": "Private Soap Labels — a printed rectangular soap carton"
+  },
+  {
+   "src": "/images/uploads/2023/10/homemade-soap-packaging.webp",
+   "alt": "Small pastel cartons tumbling together — Private Soap Labels",
+   "title": "Private Soap Labels — small pastel cartons tumbling together"
+  }
+ ],
+ "related": [
+  "white-soap-labels",
+  "soap-bar-labels",
+  "bathroom-soap-boxes",
+  "soap-bar-boxes"
+ ],
+ "date": "2023-11-08 10:10:33",
+ "pitch": "<p>Private label soap packaging is judged on repeatability, not originality. The same label, the same color, the same stock, run after run &mdash; sometimes for several brands off one line.</p><ul><li><strong>Locked specification</strong> &mdash; stock, Pantone reference and dieline stored against the job</li><li><strong>Spot color, not CMYK builds</strong>, because builds drift between presses and runs</li><li><strong>Several clients in one run</strong>, cheaper and more consistent than separate orders</li><li><strong>Neutral backup stock</strong>, so a short-notice run is never blocked by branded material</li></ul><p>Send the spec you already work to and we will quote against it rather than proposing something else.</p>"
 }

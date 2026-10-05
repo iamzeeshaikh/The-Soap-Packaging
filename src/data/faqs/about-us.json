@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Who am I actually dealing with when I order?",
+    "a": "<p>You are dealing with a US company based in San Jose, California, that works only on soap and bath bomb packaging. The people who quote your job are the same ones who prepare and check the files. Because the work is narrow, they can flag soap-specific problems with your bar size or artwork before anything is printed.</p>"
+  },
+  {
+    "q": "Does the site have an add to cart button?",
+    "a": "<p>No, and that is on purpose. Every job is cut to a dieline built around your product, so there is nothing standard to put in a cart. You send bar dimensions and a rough quantity, and you get back a price and a flat template.</p>"
+  },
+  {
+    "q": "Why does a fresh batch of soap cause sizing trouble?",
+    "a": "<p>A cold-process bar can lose about a millimeter in every direction as it cures. If you measure a fresh batch, the packaging made from those numbers can end up loose and rattle on the shelf. Measure fully cured bars, and tell us if your recipe keeps shrinking after that.</p>"
+  },
+  {
+    "q": "What gets checked on my artwork before printing?",
+    "a": "<p>Your files go onto the dieline and are checked at final size. That covers image resolution, colors that will not hold on the board you picked, and type sitting too close to a fold. Barcodes are looked at too, since one printed across a crease can fail at the register. A proof must be approved before press.</p>"
+  },
+  {
+    "q": "How does quoting work, and what will I receive?",
+    "a": "<p>Send bar dimensions and a rough idea of quantity. In return you get a price and a flat dieline showing where artwork sits, where the board folds and where the glue tab lands. Final pricing depends on size, material, printing and quantity, so the number is built around your spec.</p>"
+  },
+  {
+    "q": "Is the $0.30 per piece price what I will pay?",
+    "a": "<p>Probably not, and the site says so. Pricing starts from $0.30 per piece only on large volume orders. It is a floor for a long run, not a promise about yours. Your own price depends on size, material, printing and quantity, and you see it in the quote.</p>"
+  },
+  {
+    "q": "Will you call my packaging compostable or FSC-certified?",
+    "a": "<p>Only if there is documentation for the exact stock your run is printed on. Compostable, biodegradable, plastic-free, FSC-certified and specific recycled percentages all need that paperwork. Where it does not exist, you will be told so instead of having the word printed. What can be said is that uncoated paperboard goes in paper recycling across most of the United States.</p>"
+  },
+  {
+    "q": "Do you only sell within the United States?",
+    "a": "<p>Most work is delivered within the United States. Quotes are also given for Canada, the United Kingdom and Europe, priced against the delivery address and the finished weight of the run. Shipping cost for a given order is confirmed in the quote, not fixed in advance.</p>"
+  },
+  {
+    "q": "Why are the guides signed by a team and not a person?",
+    "a": "<p>Because a team really does produce them. The guides are written and reviewed by people who quote and prepare this work, not an outside agency. There are no invented authors or stock headshots on the site. The process behind them is explained on the <a href=\"/editorial-team/\">editorial team page for our guides</a>.</p>"
+  },
+  {
+    "q": "Why were some claims removed from the old site?",
+    "a": "<p>The earlier site carried claims that could not be backed up, including a customer count, a guaranteed turnaround, free worldwide shipping, a satisfaction guarantee and material claims like biodegradable and food-safe. They were removed outright rather than reworded. What remains are statements you can check, and anything uncertain is settled in your quote.</p>"
+  }
+]

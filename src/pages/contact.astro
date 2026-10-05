@@ -5,8 +5,12 @@ import QuickQuoteForm from '@components/QuickQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
 import Icon from '@components/Icon.astro';
 import site from '@data/site.json';
+import FAQSection from '@components/FAQSection.astro';
+import { faqsFor, faqSchema } from '@utils/faqs';
 
 const url = '/contact/';
+const faqs = faqsFor('contact');
+const faqNode = faqSchema(new URL(url, site.url).href, faqs);
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Contact' }];
 
 const contactSchema = {
@@ -25,18 +29,18 @@ const routes = [
     icon: 'comments-dollar',
     title: 'A new quote',
     body: 'Send bar dimensions, roughly how many, and artwork if you have it. That is enough for a real number rather than a range.',
-    link: { href: '/get-quote/', label: 'Quote form' },
+    link: { href: '/get-quote/', label: 'Open the quote form' },
   },
   {
     icon: 'ruler',
     title: 'Not sure what you need',
     body: 'Describe the product and how you sell it. We will tell you which formats fit and what each one is likely to cost.',
-    link: { href: '/packaging-configurator/', label: 'Work through the options' },
+    link: { href: '/design-your-soap-packaging/', label: 'Design your custom packaging' },
   },
   {
     icon: 'upload',
     title: 'An order already in progress',
-    body: 'Reply to the email thread your quote came in on so it reaches the person handling the job, rather than starting a new enquiry.',
+    body: 'Reply to the email thread your quote came in on so it reaches the person handling the job, rather than starting a new inquiry.',
   },
   {
     icon: 'shield',
@@ -48,15 +52,14 @@ const routes = [
 ---
 
 <BaseLayout
-  title="Contact The Soap Packaging | Quotes and Enquiries"
+  title="Contact The Soap Packaging | Quotes and Inquiries"
   description="Reach The Soap Packaging in San Jose, CA for custom soap boxes, sleeves and labels. Call 503-358-0443 or send your bar size online."
-  schema={[breadcrumbSchema(crumbs, site.url), contactSchema]}
+  schema={[breadcrumbSchema(crumbs, site.url), contactSchema, faqNode]}
   pageType="contact"
 >
   <Breadcrumbs crumbs={crumbs} />
 
   <header class="container page-head">
-    <p class="eyebrow">Contact</p>
     <h1>Contact The Soap Packaging</h1>
     <p class="lede">
       Everything here reaches the same team. Which route you pick only changes how quickly it gets
@@ -103,7 +106,7 @@ const routes = [
         <Icon name="clock" size="18" />
         <span>
           We have not published a guaranteed response time, because we would rather not print one
-          we cannot hold to on every enquiry. Quote requests are worked through in the order they
+          we cannot hold to on every inquiry. Quote requests are worked through in the order they
           arrive. If yours is urgent, say so and say when you need it by.
         </span>
       </div>
@@ -135,6 +138,7 @@ const routes = [
     </div>
   </section>
 
+  <FAQSection faqs={faqs} heading="Questions about getting in touch" tone="band" />
   <FormScript />
 </BaseLayout>
 

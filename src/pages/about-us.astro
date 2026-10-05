@@ -4,8 +4,12 @@ import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
 import site from '@data/site.json';
+import FAQSection from '@components/FAQSection.astro';
+import { faqsFor, faqSchema } from '@utils/faqs';
 
 const url = '/about-us/';
+const faqs = faqsFor('about-us');
+const faqNode = faqSchema(new URL(url, site.url).href, faqs);
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'About us' }];
 
 const aboutSchema = {
@@ -23,18 +27,17 @@ const aboutSchema = {
 <BaseLayout
   title="About The Soap Packaging | Custom Soap Packaging"
   description="A specialist supplier of custom soap boxes, sleeves, wrappers and labels. How we quote, what we check, and what we will not claim."
-  schema={[breadcrumbSchema(crumbs, site.url), aboutSchema]}
+  schema={[breadcrumbSchema(crumbs, site.url), aboutSchema, faqNode]}
   pageType="about"
 >
   <Breadcrumbs crumbs={crumbs} />
 
   <header class="container-narrow page-head">
-    <p class="eyebrow">About us</p>
     <h1>We Only Package Soap</h1>
     <p class="lede">
       The Soap Packaging is a custom packaging supplier working with soap, bath and skincare
       brands in the United States. Boxes, sleeves, wrappers and labels, printed to order, quoted
-      against your bar rather than picked from a catalogue.
+      against your bar rather than picked from a catalog.
     </p>
   </header>
 
@@ -42,7 +45,7 @@ const aboutSchema = {
     <h2>Why the specialism matters</h2>
     <p>
       A general packaging supplier will make you a small box. They will not tell you that a
-      cold-process bar loses a millimetre in every direction while it cures, so the dimensions you
+      cold-process bar loses a millimeter in every direction while it cures, so the dimensions you
       sent from a fresh batch will produce packaging that rattles on the shelf. They will not
       mention that fragrance oil migrates into uncoated board over a few months and leaves a
       shadow, or that a barcode printed across a crease will fail at the till.
@@ -62,9 +65,9 @@ const aboutSchema = {
     </p>
     <p>
       From there your files go onto that template and get checked properly — resolution at final
-      size, colours that will not hold on the board you picked, type sitting too close to a crease.
+      size, colors that will not hold on the board you picked, type sitting too close to a crease.
       Nothing goes on press until you have approved a proof. The full sequence is set out on the
-      <a href="/get-quote/">quote page</a>.
+      <a href="/get-quote/">soap packaging quote page</a>.
     </p>
 
     <h2>What we will not tell you</h2>
@@ -75,7 +78,7 @@ const aboutSchema = {
       softened.
     </p>
     <p>
-      What replaced them is narrower and checkable. Uncoated paperboard goes in kerbside paper
+      What replaced them is narrower and checkable. Uncoated paperboard goes in curbside paper
       recycling across most of the United States — we will say that. Compostable, biodegradable,
       plastic-free, FSC-certified and any specific recycled percentage need documentation for the
       exact stock a run was printed on, and where that documentation does not exist we will tell
@@ -109,6 +112,7 @@ const aboutSchema = {
     </p>
   </article>
 
+  <FAQSection faqs={faqs} heading="What buyers ask before they order" tone="band" />
   <FullQuoteForm sourcePage={url} heading="Tell us what you are packaging" />
   <FormScript />
 </BaseLayout>

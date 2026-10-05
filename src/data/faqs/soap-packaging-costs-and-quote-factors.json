@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Why is the same box pricier per piece in short runs?",
+    "a": "<p>A print run has fixed costs that happen once: making the die, setting up the press, mixing ink and running sheets until color is stable. Those get divided across the run. At 250 units each box carries a large share, while at 5,000 the same costs spread across twenty times as many pieces and the unit price falls sharply.</p>"
+  },
+  {
+    "q": "Does the $0.30 starting price apply to a first order?",
+    "a": "<p>No. Pricing starts from $0.30 per piece on large volume orders, and that floor describes a long run, not a first order of a few hundred. Final price depends on size, material, printing and quantity. The practical move is to ask for the same specification at two or three quantities and compare.</p>"
+  },
+  {
+    "q": "What is the hidden cost on pale artwork printed on kraft?",
+    "a": "<p>White ink. Pale artwork on kraft, recycled or clear stock needs a white underbase printed first, which is an extra pass people rarely budget for. On a mostly pale design it can turn a two-color job into a four-color one. Designs that use the board as a color, such as dark ink on brown kraft, are among the cheapest good-looking options.</p>"
+  },
+  {
+    "q": "Which finishing choices add one-off die costs?",
+    "a": "<ul><li>A die-cut window, plus film and a patching step if filmed</li><li>Foil stamping, which needs its own heated die</li><li>Embossing or debossing, which needs a die too</li><li>Spot UV, which needs a separate artwork layer and another pass</li></ul><p>Dies hurt on short runs and nearly vanish on long ones.</p>"
+  },
+  {
+    "q": "Why does a rigid box cost several times a folding carton?",
+    "a": "<p>Rigid is the step change in construction. A wrapped grayboard box is several times the unit price of a folding carton, and because it cannot fold flat, you pay freight on made-up boxes as well. In ascending order of cost the page lists sleeve, straight tuck, reverse tuck, auto-lock bottom, window box, corrugated mailer, then two-piece rigid.</p>"
+  },
+  {
+    "q": "Can changing my box size by a few millimeters change the price?",
+    "a": "<p>Sometimes. Boxes are laid out on a press sheet, and a size that nests well leaves little waste. A size a few millimeters larger can drop the number of boxes per sheet and add more cost than the extra material explains. If your dimensions have any flexibility, say so when you ask for the quote.</p>"
+  },
+  {
+    "q": "Does complicated artwork make the price go up?",
+    "a": "<p>Not by itself. A detailed illustration costs the same to print as a simple one, provided the color count is the same. Twelve scent variants on a digital run can print together at little or no premium, and inside printing on a digital job is cheaper than most people assume. Colors and finishes move the number, not complexity.</p>"
+  },
+  {
+    "q": "Why do quotes from two suppliers for the same box differ so much?",
+    "a": "<p>The specifications are rarely identical. Check the board grade, since 16 pt from two mills is not the same board. Check whether a white underbase is included, whether die cost is itemized or buried in the unit price, whether shipping is included, and what quantity tolerance applies. Ask each supplier for a delivered price at the same quantity.</p>"
+  },
+  {
+    "q": "What costs sit outside the printing price?",
+    "a": "<p>Two real ones. Your packing time: a carton that takes eight seconds to fold and fill instead of three costs you an hour for every 720 units, which is why an auto-lock bottom can pay for itself. And storage: flat cartons stack efficiently, but assembled rigid boxes take a surprising amount of shelf space.</p>"
+  },
+  {
+    "q": "What do you need from me to quote accurately?",
+    "a": "<ul><li>Bar dimensions from a cured bar</li><li>A quantity, or a range of two or three</li><li>The style, or a description of how you sell the product</li><li>Board preference and color count, or the artwork itself</li><li>Your delivery ZIP or postal code, since shipping is quoted on weight and destination</li></ul>"
+  }
+]

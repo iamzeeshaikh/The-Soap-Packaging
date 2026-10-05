@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
+import PackagingConfigurator from '@components/PackagingConfigurator.astro';
+import FAQSection from '@components/FAQSection.astro';
+import FormScript from '@components/FormScript.astro';
+import { faqsFor, faqSchema } from '@utils/faqs';
+import site from '@data/site.json';
+
+const url = '/design-your-soap-packaging/';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Design your custom soap packaging' }];
+const faqs = faqsFor('design-your-soap-packaging');
+const faqNode = faqSchema(new URL(url, site.url).href, faqs);
+---
+
+<BaseLayout
+  title="Design Your Custom Soap Packaging | Step-by-Step Order Form"
+  description="Choose the packaging type, bar shape, size, board, printing and finish for your soap, then send the whole specification to us as a quote request."
+  schema={[breadcrumbSchema(crumbs, site.url), faqNode]}
+  pageType="configurator"
+  stickyCta={false}
+>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <header class="container page-head">
+    <h1>Design Your Custom Soap Packaging</h1>
+    <p class="lede">
+      Work through the steps below and send the result as a quote request. Nothing is priced on
+      screen, because a soap carton has too many variables for an on-page calculator to give you a
+      number you could rely on. What this step-by-step order form does is make sure the estimator
+      gets everything they need the first time.
+    </p>
+  </header>
+
+  <div class="container">
+    <PackagingConfigurator sourcePage={url} />
+  </div>
+
+  <FAQSection faqs={faqs} heading="Questions about the step-by-step order form" tone="band" />
+  <FormScript />
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--sp-5) var(--sp-6); }
+</style>

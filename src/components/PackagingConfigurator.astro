@@ -1,4 +1,5 @@
 ---
+import { responsive } from '@utils/img';
 import BoxPreview3D from './BoxPreview3D.astro';
 import FileField from './FileField.astro';
 import Icon from './Icon.astro';
@@ -27,14 +28,14 @@ const steps = [
     help: 'What form does the packaging take?',
     name: 'pkg_type',
     options: [
-      ['Folding carton', 'Tuck-end box, ships flat'],
-      ['Sleeve', 'Band around the middle of the bar'],
-      ['Wrapper', 'Sheet folded around the bar'],
-      ['Rigid box', 'Lid and base, does not fold flat'],
-      ['Window box', 'Carton with a die-cut opening'],
-      ['Display box', 'Counter unit holding several bars'],
-      ['Label', 'Applied to a bar or another pack'],
-      ['Bath bomb box', 'Single, set or subscription'],
+      ['Folding carton', 'Tuck-end box, ships flat', '/images/uploads/2023/10/soap-bar-boxes.webp'],
+      ['Sleeve', 'Band around the middle of the bar', '/images/uploads/2023/10/soap-sleeve-packaging.webp'],
+      ['Wrapper', 'Sheet folded around the bar', '/images/uploads/2023/10/custom-soap-wrappers.webp'],
+      ['Rigid box', 'Lid and base, does not fold flat', '/images/uploads/2023/10/luxury-soap-packaging.webp'],
+      ['Window box', 'Carton with a die-cut opening', '/images/uploads/2023/10/soap-boxes-with-window.webp'],
+      ['Display box', 'Counter unit holding several bars', '/images/uploads/2023/10/custom-soap-gift-boxes.webp'],
+      ['Label', 'Applied to a bar or another pack', '/images/uploads/2023/10/wholesale-custom-Soap-Boxes.webp'],
+      ['Bath bomb box', 'Single, set or subscription', '/images/uploads/2023/11/single-bath-bomb-packaging.webp'],
     ],
   },
   {
@@ -46,7 +47,7 @@ const steps = [
       ['Rectangle', 'The usual cut bar'],
       ['Square', 'Equal length and width'],
       ['Round', 'Discs and spheres'],
-      ['Oval', 'Moulded ovals'],
+      ['Oval', 'Molded ovals'],
       ['Custom', 'Anything else — describe it below'],
     ],
   },
@@ -56,10 +57,10 @@ const steps = [
     help: 'The board or stock the packaging is made from.',
     name: 'material',
     options: [
-      ['Kraft board', 'Brown, uncoated, visible fibre'],
+      ['Kraft board', 'Brown, uncoated, visible fiber'],
       ['White cardstock', 'Coated SBS, best for detail'],
       ['Corrugated', 'E-flute, for weight and transit'],
-      ['Rigid board', 'Wrapped greyboard, gift standard'],
+      ['Rigid board', 'Wrapped grayboard, gift standard'],
       ['Recycled stock', 'Post-consumer content'],
       ['Not sure', 'We will recommend one'],
     ],
@@ -67,12 +68,12 @@ const steps = [
   {
     id: 'printing',
     legend: 'Printing',
-    help: 'How many colours, and which colour system.',
+    help: 'How many colors, and which color system.',
     name: 'printing',
     options: [
-      ['One colour', 'Cheapest, works well on kraft'],
-      ['Full colour', 'CMYK process printing'],
-      ['PMS spot colour', 'Matched to a Pantone reference'],
+      ['One color', 'Cheapest, works well on kraft'],
+      ['Full color', 'CMYK process printing'],
+      ['PMS spot color', 'Matched to a Pantone reference'],
       ['Unprinted', 'Plain board, no ink'],
     ],
   },
@@ -83,9 +84,9 @@ const steps = [
     name: 'finish',
     options: [
       ['Matte', 'Soft, non-reflective film'],
-      ['Gloss', 'Reflective film, strong colour'],
+      ['Gloss', 'Reflective film, strong color'],
       ['Soft-touch', 'Velvet feel, premium'],
-      ['Uncoated', 'No film — keeps it kerbside recyclable'],
+      ['Uncoated', 'No film — keeps it curbside recyclable'],
       ['Not sure', 'We will advise'],
     ],
   },
@@ -133,8 +134,8 @@ const addons = [
             <legend>{step.legend}</legend>
             <p class="conf-help">{step.help}</p>
             <div class="tile-set">
-              {step.options.map(([label, note], oi) => (
-                <label class="tile">
+              {step.options.map(([label, note, photo], oi) => (
+                <label class:list={['tile', photo && 'tile-photo']}>
                   <input
                     type="radio"
                     name={step.name}
@@ -143,6 +144,16 @@ const addons = [
                     checked={i === 0 && oi === 0 ? undefined : undefined}
                   />
                   <span class="tile-face">
+                    {photo && (
+                      <img
+                        {...responsive(photo, 160, '160px')}
+                        alt={`${label} sample from the range`}
+                        width="160"
+                        height="160"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                     {label}
                     <small>{note}</small>
                   </span>
@@ -173,8 +184,8 @@ const addons = [
             <label for="c-unit">Unit</label>
             <select id="c-unit" name="unit" data-conf-field="Unit">
               <option>Inches</option>
-              <option>Centimetres</option>
-              <option>Millimetres</option>
+              <option>Centimeters</option>
+              <option>Millimeters</option>
             </select>
           </div>
           <div class="field">
@@ -254,9 +265,9 @@ const addons = [
     <aside class="conf-side">
       <div class="conf-preview">
         <AsideHeading>Preview</AsideHeading>
-        <BoxPreview3D label="YOUR BRAND" idle={false} />
+        <BoxPreview3D label="MORNING MINT" idle={false} />
         <p class="small muted center">
-          Drag to rotate. An indication of proportion and board colour, not a print proof.
+          Drag to rotate. An indication of proportion and board color, not a print proof.
         </p>
       </div>
 
@@ -274,8 +285,7 @@ const addons = [
       </div>
 
       <p class="small muted">
-        Prefer not to use this? The <a href="/get-quote/">standard quote form</a> covers the same
-        ground in one page, or call
+        Prefer to type it out instead? The <a href="/get-quote/">standard quote form</a> covers the same ground on one page, or call
         <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>.
       </p>
     </aside>

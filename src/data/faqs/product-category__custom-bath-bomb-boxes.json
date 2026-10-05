@@ -1,0 +1,26 @@
+[
+ {
+  "q": "Which of the three bath bomb formats should I start with?",
+  "a": "<p>Pick by how the bomb will be sold. A single carton suits one bomb on a retail shelf, a gift box holds three to twelve in fitted cavities, and a subscription box is built to survive the mail. If you sell all three ways, send the diameter once and we quote each format.</p>"
+ },
+ {
+  "q": "Why is the measured diameter different from my mold size?",
+  "a": "<p>A bomb rarely comes out exactly as large as the mold it was pressed in. It changes as it is pressed and dries. Measure the finished, dry bomb with calipers or a ruler and send that figure. We cut the cavity to it, so the bomb does not rattle or rub.</p>"
+ },
+ {
+  "q": "What causes the flat spot and loose powder in the corner of a box?",
+  "a": "<p>A bomb that can move abrades against the board, leaving a flat spot and powder in the corner. The fix is a snug cavity, not heavier board. Send the measured diameter and we size the cavity to hold the bomb in place without pressing on it.</p>"
+ },
+ {
+  "q": "Which insert is best for a set of four or more bath bombs?",
+  "a": "<p>A fitted die-cut board insert is usually the right balance of cost and protection. It ships flat and folds up into cavities. Pulp or molded fiber trays hold a sphere more firmly but cost more and need their own tooling. Crinkle fill is cheapest and the least reliable.</p>"
+ },
+ {
+  "q": "Can a printed paperboard box protect bath bombs from humidity?",
+  "a": "<p>Not by itself. A carton slows humidity down but is not a moisture barrier, and we will not describe paperboard as moisture-resistant. Brands that need real shelf life shrink-wrap or heat-seal each bomb first, then use the printed box as the outer pack for knocks, powder and branding.</p>"
+ },
+ {
+  "q": "How should I pack bath bombs to ship them directly to customers?",
+  "a": "<p>A retail carton alone will not survive a courier network. Use E-flute corrugated construction, or put a retail box inside a separate mailer. Corner drops cause most failures, so a fitted insert that holds the bomb away from the walls helps more than thicker board.</p>"
+ }
+]

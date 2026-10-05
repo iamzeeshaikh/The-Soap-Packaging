@@ -300,7 +300,9 @@ for (const r of manifest.redirects) {
   const target = r.headers?.Location;
   if (!target || target.startsWith('http') || target.includes('$')) continue;
   ampChecked++;
-  if (!pageByUrl.has(target)) problem(fail, 'redirect-target-404', `${r.src} → ${target}`);
+  let fileExists = false;
+  try { await fs.access(path.join(staticDir, target)); fileExists = true; } catch {}
+  if (!pageByUrl.has(target) && !fileExists) problem(fail, 'redirect-target-404', `${r.src} → ${target}`);
 }
 info.push({ code: 'redirect-targets', detail: `${ampChecked} literal redirect targets resolve to a built page` });
 

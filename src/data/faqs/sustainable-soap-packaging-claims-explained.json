@@ -1,0 +1,42 @@
+[
+  {
+    "q": "When can I honestly call soap packaging recyclable?",
+    "a": "<p>When it is uncoated paperboard with no film lamination. That goes in curbside paper recycling across most of the United States, and anyone can verify it by looking at the pack. Add gloss or matte lamination and the claim stops being straightforwardly true, because the box becomes a paper and plastic composite. A filmed window has the same effect on a smaller scale.</p>"
+  },
+  {
+    "q": "Is plain kraft board automatically compostable at home?",
+    "a": "<p>No. Compostable is a certified property, not a description of paper. Certification is to a standard such as ASTM D6400 or D6868, and it usually means industrial composting at temperatures a garden heap does not reach. We will not print compostable on a box without certification for the specific stock the run was made on.</p>"
+  },
+  {
+    "q": "Why should I avoid the word biodegradable?",
+    "a": "<p>Almost everything biodegrades eventually, so the term only means something with a stated timeframe and disposal environment. Unqualified use is one of the things the FTC Green Guides specifically warn against. If you were going to say biodegradable, say recyclable instead. It is more useful to the customer, more accurate and much easier to support.</p>"
+  },
+  {
+    "q": "What can break a plastic-free claim by accident?",
+    "a": "<p>Any plastic anywhere in the pack: film lamination, a filmed window, a plastic-based label adhesive, or even the polypropylene banding a pallet arrived on. A genuinely plastic-free pack is achievable with uncoated board, no lamination, no filmed window and paper labels with a suitable adhesive, but every component has to be checked, not assumed.</p>"
+  },
+  {
+    "q": "Where does a recycled content percentage come from?",
+    "a": "<p>The mill certificate for the specific stock your run was printed on. Recovered fiber content varies between mills and batches, so recycled board as a category carries no fixed number. Ask for the certificate at quote stage. If none exists for your stock, print the material description without a percentage rather than estimating one.</p>"
+  },
+  {
+    "q": "Can I put the FSC mark on a box because the board is certified?",
+    "a": "<p>No. The mark requires chain-of-custody certification covering every step for that specific job, including the printer. Availability depends on the stock and the mill supplying a run, so it is answered per order and not as a blanket yes. If you want to carry the mark, raise it before the job is quoted, since it changes what can be used.</p>"
+  },
+  {
+    "q": "What reduces packaging impact more than any certificate?",
+    "a": "<ul><li>Use less material, such as a sleeve at about a third of a carton's board</li><li>Leave the film off</li><li>Print fewer colors</li><li>Order once instead of three times</li><li>Do not over-order dated packaging</li></ul><p>Each one is verifiable by looking at the finished pack.</p>"
+  },
+  {
+    "q": "What evidence do the Green Guides expect before I print a claim?",
+    "a": "<p>Competent and reliable evidence held at the time the claim is made. Not whether it is arguably true, and not whether the material category generally supports it. In practice that means paperwork tied to your job. Ask for documentation at quote stage, check it covers your exact stock and the whole pack, and keep it on file.</p>"
+  },
+  {
+    "q": "Should I re-check environmental documents when I reorder?",
+    "a": "<p>Yes. Mills change, stock substitutions happen, and a certificate from two years ago may not describe the board your latest run was printed on. Treat each reorder as a new check. Once a run is printed, a certificate that does not exist cannot be produced retroactively, so the time to ask is before production.</p>"
+  },
+  {
+    "q": "What wording about my pack is safe to print?",
+    "a": "<p>Specific, checkable statements. For example: uncoated paperboard recyclable in curbside paper collection in most of the US; printed on unbleached kraft board with no plastic film; this sleeve uses about a third of the board of a full carton. Add recovered fiber with a percentage only where you hold the certificate.</p>"
+  }
+]

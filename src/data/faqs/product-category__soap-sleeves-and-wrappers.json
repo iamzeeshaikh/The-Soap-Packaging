@@ -1,0 +1,26 @@
+[
+ {
+  "q": "How is a soap sleeve measured?",
+  "a": "<p>A sleeve is measured by girth, not by the bar's dimensions. Add twice the width to twice the depth, then add 3 to 5 mm for the glue lap and the board thickness. Too tight and it tears the print going on. Too loose and it slides off in a basket.</p>"
+ },
+ {
+  "q": "How do I check a wrapper will fit before printing?",
+  "a": "<p>We supply the flat template, so you can fold a paper copy around a real bar first. Wrappers are sized as a flat sheet with fold allowances at each end, and one that is 5 mm short looks obviously wrong. A test fold takes minutes and saves a reprint.</p>"
+ },
+ {
+  "q": "What paper weight are soap sleeves and wrappers printed on?",
+  "a": "<p>Sleeves are normally 12 to 16 pt board. Thicker will not curve neatly around the bar, and thinner buckles as it goes on. Wrappers run on lighter paper, from about 80 gsm upwards, because they need to fold without cracking along the edges.</p>"
+ },
+ {
+  "q": "Will fragrance oil leave a mark on a plain sleeve?",
+  "a": "<p>It can. Uncoated kraft and recycled stock absorb fragrance oils, so a bar left in a plain sleeve for months may leave a shadow on the board. For heavily scented soaps that will sit in stock, ask about a coated inner face or an inner wrap.</p>"
+ },
+ {
+  "q": "Does a sleeve have enough space for the ingredient list and barcode?",
+  "a": "<p>Sometimes not. A carton gives you five panels, while a sleeve gives you a band. If your labeling will not fit, the usual answer is a sleeve plus a separate ingredient label. Check how much text you need before choosing, and tell us when you ask for a quote.</p>"
+ },
+ {
+  "q": "Is a wrapper or a sleeve better for round or oval soap?",
+  "a": "<p>A fold-around wrapper, in most cases. A sleeve grips by friction and needs a predictable bar, while a wrapper handles varied shapes and sizes. For round and oval bars, there are also bands and fitted cartons. Send the measured shape and we suggest a format.</p>"
+ }
+]

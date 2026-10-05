@@ -1,0 +1,42 @@
+[
+  {
+    "q": "What belongs on the front panel of a soap box?",
+    "a": "<p>The brand, the product identity, and the one thing that tells this variant apart from its neighbors, usually the scent. Keep the ingredient list, website, social handles, process story and certifications off the front. One dominant element and one supporting element is the target.</p>"
+  },
+  {
+    "q": "Should I put a photo of the soap on the box?",
+    "a": "<p>Usually not. A photograph of soap on a box of soap is a strange compromise. If the look of the bar sells it, cut a die-cut window and show the real thing, or trust the scent description and let the front panel stay clean.</p>"
+  },
+  {
+    "q": "How should I split content across a tuck-end carton?",
+    "a": "<p>Use all five printed surfaces. Front for brand, identity and variant. Back for ingredients, net weight and warnings. One side for business name, address and a batch code field. The other side for the barcode on a flat area. The top flap, often left blank, is what shows in a stacked display.</p>"
+  },
+  {
+    "q": "How does kraft board change my box design?",
+    "a": "<p>Ink soaks into the absorbent brown surface, so every color prints darker and softer, fine detail spreads, and pale elements take on the brown beneath. Designs that work use one or two solid colors, generous type and plenty of exposed board. White SBS is better for photography and exact brand colors.</p>"
+  },
+  {
+    "q": "How do I design a whole range of scents, not just one box?",
+    "a": "<p>Fix the layout and vary one element. Brand, panel hierarchy, type and the ingredient panel position stay identical, while only the color and variant name change. The range then reads as a family from a distance and is easy to extend, since a new fragrance is a color and a name.</p>"
+  },
+  {
+    "q": "How much empty space should a soap box front have?",
+    "a": "<p>More than feels comfortable. Remove one element from the front and look again, then remove another. Most soap boxes improve twice before they get worse. A single mark on a large uninterrupted panel reads as confident, while a crowded panel reads as a brand explaining itself.</p>"
+  },
+  {
+    "q": "How much room does an ingredient list really need?",
+    "a": "<p>A typical handmade bar's list runs 30 to 60 words, which at a legible size takes more area than designers expect. Place the required fields at their real print size before designing anything else, then work with the space left. Resolving the front first is the most common cause of reprints.</p>"
+  },
+  {
+    "q": "How can I test a soap box design before printing?",
+    "a": "<p>Print the dieline at 100% on plain paper, fold it and put a real bar inside. Look at the front panel from three meters to check the hierarchy. Then place the mock-up next to the actual competitors it will sit beside, because packaging is judged comparatively, never in isolation.</p>"
+  },
+  {
+    "q": "Why does type near a crease look wrong?",
+    "a": "<p>A fold through a word distorts it, and a fold through a barcode can make it unscannable. Keep readable type clear of creases and trim edges, and keep the barcode on a flat side panel with a clear quiet zone around it.</p>"
+  },
+  {
+    "q": "What does the design guide say about pale artwork on kraft?",
+    "a": "<p>Process inks are translucent, so pale artwork on kraft comes back muddy unless a white underbase is added, which is an extra pass and a real cost. Choosing a design language that suits the kraft, with dark inks and exposed board, usually costs less and looks better than forcing it.</p>"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Why does a wrapper fit bars that vary in size?",
+    "a": "<p>Paper folds around whatever is inside it. Hand-cut bars often differ by two or three millimeters, and cold-process bars keep shrinking for weeks. A wrapper just moves its back overlap by a millimeter or two, and nobody notices. A rigid carton built to one figure would fit only part of the batch.</p>"
+  },
+  {
+    "q": "At what volume does hand-folding wrappers stop making sense?",
+    "a": "<p>The paper is cheap, but folding is slower than sliding on a sleeve. Time yourself folding twenty bars. At fifteen seconds a bar, a thousand bars is over four hours of work. Once you reach several thousand units, labor can outweigh the material saving, so a simpler fold or a sleeve may win.</p>"
+  },
+  {
+    "q": "How big should the overlap at the back of a wrapper be?",
+    "a": "<p>Plan on about 15 mm of overlap at the back, where a sticker or band seals it. The flat layout puts the bar footprint in the middle with fold allowances on all four sides. A wrapper that comes up five millimeters short looks obviously wrong, not slightly wrong, so check the fit on a mock-up first.</p>"
+  },
+  {
+    "q": "How do I test a wrapper before approving it?",
+    "a": "<p>Print the flat template at 100% on plain paper, fold it around a real cured bar, and see where the ends land. It takes about five minutes and catches problems that are expensive to find on a pallet. If something is off, the dieline changes and nothing has been printed yet.</p>"
+  },
+  {
+    "q": "What paper weight works best for soap wrappers?",
+    "a": "<p>Roughly 80 to 120 gsm. Lighter paper feels flimsy and tears at the fold. Heavier paper will not crease sharply, so the corners stay rounded and the pack looks unfinished. Uncoated white folds crisply, while natural kraft prints softer and darker. Glassine and greaseproof stocks are the options for oily bars.</p>"
+  },
+  {
+    "q": "Will oil from a rich bar show through a plain paper wrapper?",
+    "a": "<p>It can. Plain uncoated paper absorbs oil, and over months a high superfat or heavily fragranced bar may leave a translucent patch. Glassine and greaseproof stocks resist this much better. It is a specification choice rather than a reason to avoid wrappers, but raise it before print, not after.</p>"
+  },
+  {
+    "q": "What should I print on the inside of a wrapper?",
+    "a": "<p>The inner face is a real second panel because the customer opens the wrapper to reach the bar. Ingredients, directions, a note about the maker and batch information all fit there, leaving the outer face clean for the brand. It costs a second side on press, usually less than a separate label.</p>"
+  },
+  {
+    "q": "Why does paper grain direction matter for a wrapper?",
+    "a": "<p>Paper folds cleanly along the grain and cracks across it. If the grain runs the wrong way, a wrapper can look sharp on one axis and ragged on the other. Nobody thinks to ask about it, so the grain direction is set correctly on the dieline instead of being left to chance.</p>"
+  },
+  {
+    "q": "Can a wrapper get my soap onto a grocery or pharmacy shelf?",
+    "a": "<p>Rarely on its own. Wrapped bars do not stack or face forward, and they read as loose product. Chain buyers generally expect a carton with a barcode on a flat panel. A wrapper suits markets, your own website and gifting, and a carton can be added when a wholesale account asks for one.</p>"
+  },
+  {
+    "q": "Is it safe to post a wrapped bar with nothing else around it?",
+    "a": "<p>No. A wrapper gives no structural protection, so a bar posted in paper alone tends to arrive with rounded corners and scuffs. Put it inside a carton or mailer for shipping, and count that extra cost against the wrapper's low unit price when you compare formats.</p>"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "q": "How does the step-by-step order form work?",
+    "a": "<p>Design Your Custom Soap Packaging walks you through your specification one answer at a time, with a preview of the box beside it. You can change an earlier answer without losing the rest. Nothing is sent until you submit. Fill in what you know, leave out what you do not, and send it when you are ready.</p>"
+  },
+  {
+    "q": "What does the form ask me for?",
+    "a": "<p>It covers the same ground as the standard quote form: bar size, quantity, the style you want and your artwork if you have it. Since the details travel the same way, a few blanks are fine. Anything you leave unsure gets answered with options in the quote.</p>"
+  },
+  {
+    "q": "Will I see a price on screen?",
+    "a": "<p>No. Nothing is priced on the page, because every job is quoted against your bar size, quantity and artwork. Pricing starts from $0.30 per piece on large volume orders, and your figure arrives in the quote once the team has read your specification.</p>"
+  },
+  {
+    "q": "Is my progress saved if I leave?",
+    "a": "<p>Progress is kept in the browser tab while you work, so you can change an answer without losing the rest. That is tab storage only. Close the tab before sending and you should expect to start again, so submit once you are happy with your answers.</p>"
+  },
+  {
+    "q": "What does the preview actually show?",
+    "a": "<p>An indication of proportion and board color. You can drag it to rotate it and check how the box sits. It is not a print proof, so do not judge final color or artwork placement from it. A digital proof is approved separately before printing.</p>"
+  },
+  {
+    "q": "Can I rely on the preview to approve my artwork?",
+    "a": "<p>No. The page says plainly that the preview is not a print proof. Your artwork is checked against the dieline supplied with the quote, and you approve a digital proof before anything goes to press. The preview only helps you judge shape and board color.</p>"
+  },
+  {
+    "q": "What happens after I submit?",
+    "a": "<p>Your specification goes to the team, and requests are worked through in the order they arrive. You get back a price and a dieline. If it is urgent, call 503-358-0443 and give the date you need it by. Requests that are urgent should say so, so the team knows how soon you need an answer.</p>"
+  },
+  {
+    "q": "How is it different from the standard quote form?",
+    "a": "<p>The content is the same, the pace is different. The standard form puts everything on one page. The step-by-step order form takes one question at a time and shows proportions as you answer. Both reach the same team and both end in a quote.</p>"
+  },
+  {
+    "q": "Can I skip it and use another route?",
+    "a": "<p>Yes. The page itself says you can use the standard quote form, which covers the same ground in one page, or call 503-358-0443. Email to info@thesoappackaging.com also works. Pick whichever suits how you like to give details. None of these routes changes how the job is quoted, so use the one you prefer.</p>"
+  },
+  {
+    "q": "Do I need artwork finished before I start?",
+    "a": "<p>No. Artwork is optional, and a rough sketch is enough to begin. You can send finished files later. They are checked against the dieline before print, so the order form is a fine place to start even if the design is still moving.</p>"
+  }
+]

@@ -32,7 +32,7 @@ const featuredNotes: Record<string, string> = {
   'soap-boxes-with-window': 'Die-cut opening, filmed or open',
   'custom-soap-wrappers': 'Fold-around sheet for handmade bars',
   'luxury-soap-packaging': 'Rigid and finished stock for premium ranges',
-  'custom-kraft-soap-boxes': 'Uncoated brown board, visible fibre',
+  'custom-kraft-soap-boxes': 'Uncoated brown board, visible fiber',
   'eco-friendly-soap-packaging': 'Recycled and unlaminated constructions',
   'soap-display-boxes': 'Counter units that ship flat',
   'handmade-soap-boxes': 'Sized for bars that vary batch to batch',
@@ -79,7 +79,7 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Soap and bath packaging, made to order</p>
+        <p class="kicker">Soap and bath packaging, made to order</p>
         <h1>Custom Soap Packaging Built Around Your Bar</h1>
         <p class="lede">
           Boxes, sleeves, wrappers and labels printed to the exact dimensions of your soap — on
@@ -125,7 +125,6 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <!-- ── Packaging types ────────────────────────────────────────────────── -->
   <section class="section container">
     <div class="section-head">
-      <p class="eyebrow eyebrow-sage">What we make</p>
       <h2>Nine ways to package a bar of soap</h2>
       <p class="lede">
         Each one solves a different problem — cost per unit, shelf visibility, protection in the
@@ -159,7 +158,6 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <section class="section band">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Most requested</p>
         <h2>Packaging soap brands ask for most</h2>
       </div>
 
@@ -186,7 +184,6 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <!-- ── Materials ──────────────────────────────────────────────────────── -->
   <section class="section container">
     <div class="section-head">
-      <p class="eyebrow eyebrow-sage">Board</p>
       <h2>Pick the stock before you pick the artwork</h2>
       <p class="lede">
         Board decides how your ink looks, how the box holds its shape and what you can honestly
@@ -215,7 +212,6 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <section class="section band-sage">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow eyebrow-sage">Construction</p>
         <h2>Box styles and what each one is good at</h2>
       </div>
 
@@ -224,7 +220,7 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
           homepage.boxStyles.map((s) => (
             <article class="style-card">
               <h3>{s.name}</h3>
-              <p>{s.body}</p>
+              <p>{s.body} Still torn between a band and a box? Our comparison of <a href="/soap-sleeves-vs-full-soap-boxes/">sleeves against full soap boxes</a> settles it.</p>
               <p class="style-best"><span>Best for</span> {s.best}</p>
             </article>
           ))
@@ -237,21 +233,20 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <section class="section container">
     <div class="conf-promo">
       <div>
-        <p class="eyebrow">Build a spec</p>
-        <h2 class="mt-0">Put your packaging together, then send it as a quote</h2>
+        <h2 class="mt-0">Design your custom soap packaging, then send it as a quote</h2>
         <p>
           Work through packaging type, bar shape, dimensions, board, printing and finishing.
-          Nothing is priced on screen — a soap carton has too many variables for a slot-machine
+          Nothing is priced on screen — a soap carton has too many variables for an on-screen
           calculator to be honest about. What you get is a complete specification landing with a
-          real estimator instead of a one-line enquiry.
+          real estimator instead of a one-line inquiry, in a step-by-step order form.
         </p>
         <p>
-          <a class="btn btn-primary" href="/packaging-configurator/" data-track="quote-cta">
-            Open the configurator
+          <a class="btn btn-primary" href="/design-your-soap-packaging/" data-track="quote-cta">
+            Design your custom packaging
           </a>
         </p>
       </div>
-      <BoxPreview3D label="YOUR BRAND" />
+      <BoxPreview3D label="MORNING MINT" />
     </div>
   </section>
 
@@ -259,14 +254,13 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <section class="section band">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Process</p>
         <h2>How a soap packaging order runs</h2>
       </div>
       <ol class="process">
         {
           homepage.process.map((s, i) => (
             <li>
-              <span class="process-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="process-num" aria-hidden="true">{i + 1}.</span>
               <div>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
@@ -275,13 +269,15 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
           ))
         }
       </ol>
+      <p class="process-note">
+        Most damage happens after step five. Our guide to <a href="/shipping-handmade-soap-without-packaging-damage/">shipping handmade soap without damage</a> covers the transit side.
+      </p>
     </div>
   </section>
 
   <!-- ── Industries ─────────────────────────────────────────────────────── -->
   <section class="section container">
     <div class="section-head">
-      <p class="eyebrow eyebrow-sage">Who we pack for</p>
       <h2>Different soap businesses need different packaging</h2>
     </div>
     <div class="grid grid-3">
@@ -300,11 +296,10 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <section class="section band-sage">
     <div class="container sus-grid">
       <div>
-        <p class="eyebrow eyebrow-sage">Materials and claims</p>
         <h2 class="mt-0">What we will and will not print on your box</h2>
         <p>
           Paperboard soap packaging is genuinely one of the easier things to keep out of landfill.
-          An uncoated kraft or SBS carton with no film lamination goes in kerbside paper recycling
+          An uncoated kraft or SBS carton with no film lamination goes in curbside paper recycling
           in most of the United States, and choosing a sleeve over a full carton removes about two
           thirds of the board from the job.
         </p>
@@ -322,7 +317,7 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
         </p>
       </div>
       <ul class="sus-list">
-        <li><Icon name="check" size="16" /> Uncoated board recycles kerbside in most of the US</li>
+        <li><Icon name="check" size="16" /> Uncoated board recycles curbside in most of the US</li>
         <li><Icon name="check" size="16" /> Film lamination is optional, not a default</li>
         <li><Icon name="check" size="16" /> Sleeves use roughly a third of the board of a carton</li>
         <li><Icon name="check" size="16" /> Recycled stock available on most box styles</li>
@@ -334,14 +329,13 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <!-- ── Expertise ──────────────────────────────────────────────────────── -->
   <section class="section container">
     <div class="section-head">
-      <p class="eyebrow">Why soap is its own problem</p>
       <h2>Soap packaging is not just a small box</h2>
     </div>
     <div class="grid grid-2 prose-wide">
       <div class="stack">
         <p>
           Soap moves after it is made. A cold-process bar loses water for weeks and can shrink a
-          millimetre or two in every direction while it cures, so a box cut to a fresh bar ends up
+          millimeter or two in every direction while it cures, so a box cut to a fresh bar ends up
           loose on the shelf. Hand-cut bars vary across a single batch. Both are the reason we ask
           for the size of a cured bar and build tolerance into the dieline rather than cutting to
           a nominal figure.
@@ -357,7 +351,7 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
       <div class="stack">
         <p>
           Then there is the label itself. Soap sold as cosmetic in the United States carries
-          labelling obligations that a generic packaging supplier will not raise with you —
+          labeling obligations that a generic packaging supplier will not raise with you —
           ingredient declaration, net weight placement, and the distinction between a cleansing
           bar and a product making skincare claims. We leave room for it in the dieline and tell
           you where it usually goes.
@@ -367,7 +361,7 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
           your product and packaging that merely arrives.
           <a href="/packaging-requirements-for-handmade-soap-brands/">
             What handmade soap brands need on pack
-          </a> covers the labelling side in full.
+          </a> covers the labeling side in full.
         </p>
       </div>
     </div>
@@ -377,7 +371,6 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   <section class="section band">
     <div class="container-narrow">
       <div class="section-head">
-        <p class="eyebrow">Questions buyers ask</p>
         <h2>Soap packaging questions</h2>
       </div>
       <FAQAccordion faqs={homepage.faqs} />
@@ -626,7 +619,7 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   .process-num {
     flex-shrink: 0;
     font-family: var(--font-display);
-    font-size: var(--step-2);
+    font-size: var(--step-1);
     font-weight: 600;
     /* --kraft is a surface tone and only reaches 1.5:1 here. This is the same
        family darkened to 3.7:1, which clears AA for large text. */
@@ -637,6 +630,7 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
     font-size: var(--step-1);
     margin-bottom: var(--sp-2);
   }
+  .process-note { margin-top: var(--sp-5); color: var(--ink-2); font-size: var(--step--1); }
   .process p {
     font-size: var(--step--1);
     color: var(--ink-2);

@@ -8,6 +8,7 @@ import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
 import { categories, productBySlug, type Category, type Product } from '@utils/data';
 import site from '@data/site.json';
+import { mergeFaqs } from '@utils/faqs';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
@@ -22,6 +23,7 @@ const items = category.products
   .filter((p): p is Product => Boolean(p));
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: category.name }];
+const faqs = mergeFaqs(category.faqs, `product-category__${category.slug}`);
 
 const collectionSchema = {
   '@context': 'https://schema.org',
@@ -43,12 +45,12 @@ const collectionSchema = {
   },
 };
 
-const faqSchema = category.faqs.length
+const faqSchema = faqs.length
   ? {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       '@id': `${abs}#faq`,
-      mainEntity: category.faqs.map((f) => ({
+      mainEntity: faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: {
@@ -78,7 +80,7 @@ const faqSchema = category.faqs.length
           <div class="prose cat-intro" set:html={category.intro} />
           <p class="cat-actions">
             <a class="btn btn-teal" href="#quote-form" data-track="quote-cta">Get a quote</a>
-            <a class="btn btn-secondary" href="/packaging-configurator/">Build a specification</a>
+            <a class="btn btn-secondary" href="/design-your-soap-packaging/">Design your custom {category.name.toLowerCase()}</a>
           </p>
         </div>
         <ul class="cat-facts">
@@ -101,7 +103,6 @@ const faqSchema = category.faqs.length
   <section class="section band">
     <div class="container">
       <div class="section-head center">
-        <p class="eyebrow">How to choose</p>
         <h2 class="mt-0">Picking between them</h2>
       </div>
       <div class="cat-guide">
@@ -122,10 +123,9 @@ const faqSchema = category.faqs.length
     category.faqs.length > 0 && (
       <section class="section container-narrow">
         <div class="section-head center">
-          <p class="eyebrow">Buyer questions</p>
           <h2 class="mt-0">Questions about {category.name.toLowerCase()}</h2>
         </div>
-        <FAQAccordion faqs={category.faqs} />
+        <FAQAccordion faqs={faqs} />
       </section>
     )
   }
@@ -135,7 +135,7 @@ const faqSchema = category.faqs.length
 </BaseLayout>
 
 <style>
-  /* Two columns rather than one narrow centred stack: the lead paragraph and
+  /* Two columns rather than one narrow centered stack: the lead paragraph and
      the CTAs sit together, the supporting paragraph and the fact tiles beside
      them, so nothing wraps into a thin ribbon of text. */
   .cat-hero {

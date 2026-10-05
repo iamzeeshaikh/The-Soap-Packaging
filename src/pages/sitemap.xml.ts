@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
     { url: '/', priority: '1.0', changefreq: 'weekly' },
     { url: '/shop/', priority: '0.9', changefreq: 'weekly' },
     { url: '/get-quote/', priority: '0.9', changefreq: 'monthly' },
-    { url: '/packaging-configurator/', priority: '0.8', changefreq: 'monthly' },
+    { url: '/design-your-soap-packaging/', priority: '0.8', changefreq: 'monthly' },
     { url: '/materials-and-finishes/', priority: '0.8', changefreq: 'monthly' },
     { url: '/our-blog/', priority: '0.7', changefreq: 'weekly' },
     { url: '/about-us/', priority: '0.6', changefreq: 'monthly' },

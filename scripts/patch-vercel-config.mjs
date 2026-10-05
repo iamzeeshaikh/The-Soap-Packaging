@@ -64,8 +64,8 @@ const csp = [
   "object-src 'none'",
   "frame-ancestors 'self'",
   "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' https://*.zopim.com https://*.zdassets.com https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms",
-  "connect-src 'self' https://*.zopim.com https://*.zdassets.com https://*.zendesk.com wss://*.zopim.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://*.microsoft.com",
+  "script-src 'self' 'unsafe-inline' https://*.zopim.com https://*.zdassets.com https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://static.cloudflareinsights.com",
+  "connect-src 'self' https://*.zopim.com https://*.zdassets.com https://*.zendesk.com wss://*.zopim.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://*.microsoft.com https://cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://*.zopim.com https://*.zdassets.com",
   "img-src 'self' data: https://*.zopim.com https://*.zdassets.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.clarity.ms https://*.bing.com",
   "font-src 'self' data: https://*.zopim.com https://*.zdassets.com",
@@ -130,24 +130,39 @@ for (const route of routesOnDisk) {
 redirects.push({ src: '^/amp/?$', headers: { Location: '/' }, status: 301 });
 
 // ?amp / ?amp=1 variants of any page collapse onto the clean URL.
-redirects.push({
+// A plain Location header keeps the request's query string, so '/x/?amp=1'
+// used to 301 to '/x/?amp=1' in a loop (and robots.txt hid the loop from
+// Google). The query-stripping endpoint answers 301 to the bare path.
+const stripQuery = (key) => ({
   src: '^/(.*)$',
-  has: [{ type: 'query', key: 'amp' }],
-  headers: { Location: '/$1' },
-  status: 301,
+  has: [{ type: 'query', key }],
+  dest: '/api/clean-url?p=/$1',
 });
+redirects.push(stripQuery('amp'));
 
 // WooCommerce and WordPress query parameters that generated duplicate URLs.
 // Search Console still lists /shop/?shop_view=list&per_page=-1&add-to-cart=4633
 // and several /product/<slug>/?gQT=1 variants.
-for (const key of ['add-to-cart', 'shop_view', 'per_page', 'orderby', 'gQT', 'replytocom', 'attachment_id', 'p', 'cat', 'tag']) {
-  redirects.push({
-    src: '^/(.*)$',
-    has: [{ type: 'query', key }],
-    headers: { Location: '/$1' },
-    status: 301,
-  });
+for (const key of ['add-to-cart', 'shop_view', 'per_page', 'orderby', 'gQT', 'replytocom', 'attachment_id', 'cat', 'tag']) {
+  redirects.push(stripQuery(key));
 }
+// WordPress ?p=<id> permalinks. The endpoint itself takes ?p=<path>, so the
+// numeric form is matched by value and sent home rather than stripped.
+redirects.push({
+  src: '^/$',
+  has: [{ type: 'query', key: 'p', value: '\\d+' }],
+  headers: { Location: '/' },
+  status: 301,
+});
+
+// Yoast's sitemap files, still requested by Search Console and old crawlers.
+for (const sm of ['sitemap_index', 'page-sitemap', 'post-sitemap', 'product-sitemap', 'product_cat-sitemap', 'category-sitemap', 'wp-sitemap']) {
+  redirects.push({ src: '^/' + sm + '\\.xml$', headers: { Location: '/sitemap.xml' }, status: 301 });
+}
+redirects.push({ src: '^/wp-sitemap-[a-z0-9-]+\\.xml$', headers: { Location: '/sitemap.xml' }, status: 301 });
+
+// The step-by-step order form lost its developer-jargon name.
+redirects.push({ src: '^/packaging-configurator/?$', headers: { Location: '/design-your-soap-packaging/' }, status: 301 });
 
 // Paginated WordPress archives (/shop/page/2/, /our-blog/page/3/, ...).
 redirects.push(
@@ -235,6 +250,7 @@ const isOurs = (r) =>
   r.src === '^/wp-content/uploads/(.*)$' ||
   r.status === 410 ||
   r.status === 301 ||
+  (typeof r.dest === 'string' && r.dest.startsWith('/api/clean-url')) ||
   (r.has && r.has[0]?.value === 'www.thesoappackaging.com');
 
 cfg.routes = cfg.routes.filter((r) => !isOurs(r));

@@ -5,6 +5,7 @@ import FAQAccordion from '@components/FAQAccordion.astro';
 import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
 import site from '@data/site.json';
+import { mergeFaqs } from '@utils/faqs';
 
 const url = '/materials-and-finishes/';
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Materials and finishes' }];
@@ -13,9 +14,9 @@ const boards = [
   {
     name: 'Kraft board',
     thickness: '12–24 pt',
-    surface: 'Uncoated, brown, visible fibre',
-    printing: 'Ink absorbs; colours print darker and softer. White ink needed for pale elements.',
-    recycling: 'Kerbside paper recycling when left unlaminated',
+    surface: 'Uncoated, brown, visible fiber',
+    printing: 'Ink absorbs; colors print darker and softer. White ink needed for pale elements.',
+    recycling: 'Curbside paper recycling when left unlaminated',
     use: 'Cold-process, botanical and unbleached ranges',
   },
   {
@@ -23,15 +24,15 @@ const boards = [
     thickness: '14–24 pt',
     surface: 'Clay-coated one side, bright white',
     printing: 'Holds fine type, photography and accurate Pantone matches',
-    recycling: 'Kerbside when unlaminated; film lamination usually disqualifies it',
-    use: 'Photographic artwork and exact brand colours',
+    recycling: 'Curbside when unlaminated; film lamination usually disqualifies it',
+    use: 'Photographic artwork and exact brand colors',
   },
   {
     name: 'Recycled cardstock',
     thickness: '14–22 pt',
-    surface: 'Grey-flecked from recovered fibre',
-    printing: 'Behaves like kraft; slight batch-to-batch colour variation',
-    recycling: 'Kerbside when unlaminated',
+    surface: 'Gray-flecked from recovered fiber',
+    printing: 'Behaves like kraft; slight batch-to-batch color variation',
+    recycling: 'Curbside when unlaminated',
     use: 'Brands leading on recycled content',
   },
   {
@@ -43,26 +44,26 @@ const boards = [
     use: 'Heavy bars, multi-bar packs, direct-to-customer shipping',
   },
   {
-    name: 'Rigid greyboard',
+    name: 'Rigid grayboard',
     thickness: '2–3 mm',
     surface: 'Wrapped in printed paper',
     printing: 'Printed on the wrap, so almost any finish is possible',
-    recycling: 'Depends on the wrap; not usually kerbside',
+    recycling: 'Depends on the wrap; not usually curbside',
     use: 'Gift sets and premium single-bar presentation',
   },
 ];
 
 const finishes = [
-  ['Matte lamination', 'A soft, non-reflective film. Hides fingerprints, mutes colour slightly, adds scuff resistance.', 'Adds a plastic film — the box is no longer plain paper for recycling purposes.'],
-  ['Gloss lamination', 'A reflective film. Deepens colour and makes photography look richer.', 'Same recycling caveat as matte. Shows fingerprints on dark artwork.'],
+  ['Matte lamination', 'A soft, non-reflective film. Hides fingerprints, mutes color slightly, adds scuff resistance.', 'Adds a plastic film — the box is no longer plain paper for recycling purposes.'],
+  ['Gloss lamination', 'A reflective film. Deepens color and makes photography look richer.', 'Same recycling caveat as matte. Shows fingerprints on dark artwork.'],
   ['Soft-touch lamination', 'A velvet-feeling film. The most tactile option and the most expensive.', 'Marks easily with oils, which matters for a product handled with wet hands.'],
-  ['Uncoated', 'No film at all. The board is left as it is.', 'The only option that keeps a paperboard carton straightforwardly kerbside recyclable.'],
+  ['Uncoated', 'No film at all. The board is left as it is.', 'The only option that keeps a paperboard carton straightforwardly curbside recyclable.'],
   ['Spot UV', 'Gloss varnish applied to selected areas only, usually over matte lamination.', 'Needs a separate artwork layer marking exactly where it goes.'],
   ['Foil stamping', 'Metallic foil pressed into the board with a heated die.', 'A one-off die cost. Works best on simple shapes and type, not fine detail.'],
   ['Embossing and debossing', 'The board is pressed into relief — raised or recessed.', 'Also needs its own die. Visible from the reverse of the panel.'],
 ];
 
-const faqs = [
+const baseFaqs = [
   {
     q: 'What board thickness is right for a soap box?',
     a: '<p>For a single bar, 14–18 pt suits most jobs. Below 14 pt a full-size carton starts to feel flimsy; above 24 pt you are paying for stiffness the product does not need. Where weight or transit is the issue, moving to E-flute corrugated does more than adding points of board.</p>',
@@ -85,6 +86,7 @@ const faqs = [
   },
 ];
 
+const faqs = mergeFaqs(baseFaqs, 'materials-and-finishes');
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -106,7 +108,6 @@ const faqSchema = {
   <Breadcrumbs crumbs={crumbs} />
 
   <header class="container page-head">
-    <p class="eyebrow">Reference</p>
     <h1>Materials and Finishes</h1>
     <p class="lede">
       Board and finish decide how your artwork prints, how the pack feels in the hand and what you

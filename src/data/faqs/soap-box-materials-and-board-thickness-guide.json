@@ -1,0 +1,42 @@
+[
+  {
+    "q": "What is the difference between points and gsm on board?",
+    "a": "<p>Points measure caliper, the physical thickness, where one point is a thousandth of an inch. GSM measures weight per square meter, not thickness. For soap packaging, caliper is the more useful number because stiffness is what you are buying. Rough conversions put 14 pt near 250 gsm and 16 pt near 300 gsm, but treat them as approximate.</p>"
+  },
+  {
+    "q": "Why do pale colors look muddy when printed on kraft?",
+    "a": "<p>Kraft is unbleached and uncoated, so ink soaks into the fiber instead of sitting on top. Every color prints darker and softer than it looks on screen, and pale colors pick up the brown underneath. Yellow turns mustard and pale blue turns gray. If your artwork has light elements, ask about a white underbase printed first.</p>"
+  },
+  {
+    "q": "Where does a recycled percentage claim have to come from?",
+    "a": "<p>It has to come from the mill certificate for the specific stock your run was printed on, not from the material type in general. Recovered fiber content varies between mills and batches. Recycled cardstock also looks grayer and flecked, and prints much like kraft, with a little more variation from one batch to the next.</p>"
+  },
+  {
+    "q": "When is E-flute corrugated worth choosing over solid board?",
+    "a": "<p>Pick it for heavy bars, multi-bar packs and anything posted directly to a customer. It is a different property, not a thicker version of solid board: the fluted wall is about 1.5 mm thick and resists crushing in a way no solid board does at any point weight. Litho-laminated corrugated prints as well as solid board, while direct-printed corrugated costs less but prints less sharply.</p>"
+  },
+  {
+    "q": "Why do window boxes usually move up a couple of points?",
+    "a": "<p>Cutting a window removes material from the front panel, and with it a good share of the stiffness. That is why a window box often goes to 18 pt where a plain carton would use 16 pt. The film patch over the opening also adds some rigidity across the gap, so a filmed window can reduce how much extra board you need.</p>"
+  },
+  {
+    "q": "Why does a flat 3 x 3 x 1 inch carton feel flimsy?",
+    "a": "<p>Proportion matters as much as thickness. A wide, shallow box has a large unsupported panel across the middle, so it flexes more than a taller, narrower box of the same volume and board. A 3 x 3 x 1 inch carton at 14 pt feels weak, while a taller box at the same weight feels fine. Go up a couple of points instead.</p>"
+  },
+  {
+    "q": "Will fragrance oil stain an uncoated soap box?",
+    "a": "<p>It can. Essential and fragrance oils migrate into uncoated board over months and may leave a darkened patch where the bar sat. Most brands never notice because their stock turns over quickly. If yours sits on a shelf for a long time, the fix is an inner wrap or a coated inner face, not heavier board.</p>"
+  },
+  {
+    "q": "Will thicker board keep my bath bombs from absorbing moisture?",
+    "a": "<p>No. Paperboard is not a moisture barrier at any thickness, so a heavier carton will not stop humidity reaching a bath bomb or stop a bar from drying out. Where real moisture protection matters, seal the product first and treat the printed box as the outer layer. We would rather tell you that than sell you board that does not solve it.</p>"
+  },
+  {
+    "q": "What does lamination cost me beyond the price?",
+    "a": "<p>Lamination bonds a thin plastic film to the printed face. It resists scuffing and makes color look richer, but it turns a paper carton into a composite that most municipal recycling streams cannot separate. An uncoated carton goes in curbside paper recycling in most of the United States. Once film is on, that claim no longer holds, so choose it deliberately.</p>"
+  },
+  {
+    "q": "What is a sensible starting specification for one bar?",
+    "a": "<p>16 pt kraft, uncoated, reverse tuck end, printed in one or two colors. It is inexpensive, it recycles curbside, and it suits most handmade ranges. Use it as a baseline to react against. Every change from there, whether heavier board, white stock, lamination or a window, then becomes a decision with a reason behind it. See the <a href=\"/materials-and-finishes/\">full comparison of stocks and finishes</a>.</p>"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "q": "What is a dieline and why design on it?",
+    "a": "<p>A dieline is the flat template showing the cut outline, creases, glue tab and the safe area. We supply it with the quote. Importing it as a locked layer and building under it stops logos landing on a fold. Keep it as a separate named layer in the file you send back.</p>"
+  },
+  {
+    "q": "Which file formats are best for soap box artwork?",
+    "a": "<p>Vector files: AI, EPS or a PDF exported with vectors intact. Type stays sharp at any size and the file is usually smaller. Outline or embed your fonts, because a missing font substitutes silently on another machine and you only notice when the proof comes back.</p>"
+  },
+  {
+    "q": "Why does my website logo look soft in print?",
+    "a": "<p>A logo lifted from a website is usually around 72 dpi and looks soft at print size, however it is scaled. Raster images need 300 dpi at final printed size. Ask your designer for the vector original instead of upscaling.</p>"
+  },
+  {
+    "q": "How much bleed and safe area should I leave?",
+    "a": "<p>Bleed is artwork extending about 3 mm past the trim line for anything running to the edge, which avoids a thin white sliver after cutting. Safe area is about 3 mm inside the trim, where nothing important should sit. Also keep important elements clear of creases.</p>"
+  },
+  {
+    "q": "Why do my bright RGB colors look duller in print?",
+    "a": "<p>Screens are RGB and can show colors no printing process reproduces, so a vivid orange or bright green converts to something duller. Build files in CMYK so you see the change in your file, not on a proof. Use a Pantone reference when a color must match an existing product.</p>"
+  },
+  {
+    "q": "How should I set up black in soap box artwork?",
+    "a": "<p>A large area set in 100% K alone prints as a slightly washed dark gray, so use a rich black build for large solids. Use plain 100% K for small text so it stays sharp. Mixing the two approaches keeps big areas rich and fine type crisp, which is the point.</p>"
+  },
+  {
+    "q": "Do light elements need a white underbase on kraft?",
+    "a": "<p>Yes. Process inks are translucent, so anything pale takes on the brown beneath. A white underbase is an extra pass and a real cost. Without it, the design comes back muddy. On white SBS, what you specify is broadly what you get.</p>"
+  },
+  {
+    "q": "How small can type and lines be on uncoated board?",
+    "a": "<p>Uncoated stocks spread ink more than coated ones, so avoid type below about 6 pt and rules thinner than 0.25 pt. Fine detail that looks crisp on screen can fill in on uncoated kraft or white board, so check small elements at actual size before you send files.</p>"
+  },
+  {
+    "q": "What do you check in my files, and what is up to me?",
+    "a": "<p>We check resolution at final size, color space, bleed, elements too close to a trim or crease, and colors that will not hold on the chosen board. We cannot check content, such as a current ingredient list, net weight, barcode number or typos. Proof approval makes that your responsibility.</p>"
+  },
+  {
+    "q": "Why have someone else proofread the box artwork?",
+    "a": "<p>A person who wrote the copy reads what they meant to write. Someone who has not seen the artwork will catch a wrong weight, an old ingredient or a misspelled word. Do it before you approve the proof, since the approved proof is what goes to press.</p>"
+  }
+]

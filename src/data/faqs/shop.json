@@ -1,0 +1,42 @@
+[
+ {
+  "q": "How are the products on the shop page grouped?",
+  "a": "<p>Into five groups: bath bomb packaging, custom soap boxes, soap labels and stickers, packaging by industry, and soap sleeves and wrappers. Each group has its own page explaining how to choose between the products inside it. Some products, like handmade soap boxes, appear in more than one group.</p>"
+ },
+ {
+  "q": "Is there a price shown for each product on the shop page?",
+  "a": "<p>No. Nothing is priced on screen, because a soap carton has too many variables for an honest fixed figure. Price starts from $0.30 per piece for large volume orders, and the final price depends on size, material, printing and quantity. You get a quote against your own bar.</p>"
+ },
+ {
+  "q": "Which group should I open first if I sell bar soap?",
+  "a": "<p>Custom soap boxes is the main one, covering everything from the plain folding carton to window, kraft, white and rigid options. If you would rather leave the bar uncovered, look at sleeves and wrappers. Labels and stickers suit makers who add a scent label per batch.</p>"
+ },
+ {
+  "q": "My soap fits none of the product groups. What should I do?",
+  "a": "<p>Send the details through the quote form: the shape, measured dimensions, quantity and how it is sold. Every job is made to order against the dimensions you supply, so a shape that is not on the page is still quotable. Mention anything unusual, such as a sphere or a set of mixed sizes.</p>"
+ },
+ {
+  "q": "What is the difference between the 'most asked for' products and the full list?",
+  "a": "<p>The short list highlights the sleeve, window box, wrapper, luxury, kraft, eco-friendly, display and handmade formats that buyers ask for most. The full list holds all 23 products. Nothing is exclusive to the short list, so open whichever page matches your bar.</p>"
+ },
+ {
+  "q": "How do I choose between a box, sleeve or wrapper?",
+  "a": "<p>Ask what the bar needs. A box protects and gives five panels, a sleeve is a printed band that shows both faces, and a wrapper is a folded sheet that copes with varied bars. A sleeve uses about a third of the board of a carton.</p>"
+ },
+ {
+  "q": "Where do bath bomb products sit on the shop page?",
+  "a": "<p>In their own group, covering single bath bomb cartons, gift boxes with three to twelve cavities, and subscription boxes built for couriers. Bath bombs have different fit and moisture issues from soap, so they are kept apart from the bar soap boxes.</p>"
+ },
+ {
+  "q": "Can I order a product from several groups together?",
+  "a": "<p>Yes, send them as one specification. A box, sleeve and label printed together on the same stock and press run match each other far more closely than items ordered separately. List every item in one quote request, and we price the set with your quantities for each.</p>"
+ },
+ {
+  "q": "Which products suit private-label or hotel orders?",
+  "a": "<p>Private soap labels are specified to repeat exactly for contract production. Bathroom soap boxes are compact packaging for small guest bars at hospitality volumes, and hotels often use a wrapper or sleeve instead. Both sit in the packaging by industry group alongside gift, display and subscription formats.</p>"
+ },
+ {
+  "q": "Can I ask for board and finish before I pick a product?",
+  "a": "<p>Yes, and it helps to settle the stock first. Kraft, white SBS, recycled, E-flute and rigid grayboard each print differently, and they behave differently around fragrance and recycling. Our <a href=\"/materials-and-finishes/\">guide to boards, coatings and finishes</a> compares them side by side.</p>"
+ }
+]

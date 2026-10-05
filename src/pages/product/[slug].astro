@@ -183,15 +183,15 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
   </div>
 
   <div class="container">
-    <div class="tabs-nav" role="tablist" aria-label="Product information">
-      <button role="tab" id="tab-description" aria-controls="panel-description" aria-selected="true">Description</button>
-      <button role="tab" id="tab-specifications" aria-controls="panel-specifications" aria-selected="false">Specifications</button>
-      {product.faqs.length > 0 && (
-        <button role="tab" id="tab-faqs" aria-controls="panel-faqs" aria-selected="false">FAQs</button>
-      )}
-    </div>
+    {/* Description, specification sheet and questions all sit on the page at once,
+        so nothing a buyer or a crawler needs is hidden behind a tab. */}
+    <nav class="tabs-nav" aria-label="Product information">
+      <a href="#panel-description">Description</a>
+      <a href="#panel-specifications">Specifications</a>
+      {product.faqs.length > 0 && <a href="#panel-faqs">FAQs</a>}
+    </nav>
 
-    <div class="tab-panel prose" id="panel-description" role="tabpanel" aria-labelledby="tab-description">
+    <section class="tab-panel prose" id="panel-description" aria-label={`${product.name} description`}>
       <Fragment set:html={product.intro} />
       {
         product.sections.map((s) => (
@@ -201,9 +201,10 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
           </section>
         ))
       }
-    </div>
+    </section>
 
-    <div class="tab-panel" id="panel-specifications" role="tabpanel" aria-labelledby="tab-specifications" hidden>
+    <section class="tab-panel" id="panel-specifications">
+      <h2 class="panel-title">{product.name} specifications</h2>
       <p class="spec-intro">
         What we can produce for {product.name.toLowerCase()}. Anything not listed is usually
         still possible — ask when you request a quote.
@@ -222,29 +223,29 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
         Not seeing what you need? Most things outside this list are still possible &mdash; ask when
         you send your sizes.
       </p>
-    </div>
+    </section>
 
     {
       product.faqs.length > 0 && (
-        <div class="tab-panel" id="panel-faqs" role="tabpanel" aria-labelledby="tab-faqs" hidden>
+        <section class="tab-panel" id="panel-faqs">
+          <h2 class="panel-title">Questions about {product.name.toLowerCase()}</h2>
           <p class="spec-intro">
             {product.faqs.length} questions buyers ask about {product.name.toLowerCase()}. If yours
             is not here, put it in the quote form and we will answer it directly.
           </p>
           <FAQAccordion faqs={product.faqs} openFirst />
-        </div>
+        </section>
       )
     }
   </div>
 
   <section class="section container" id="customise">
     <div class="section-head center">
-      <p class="eyebrow">Design your box</p>
-      <h2>Customise your {product.name.toLowerCase()}</h2>
+      <h2>Design your custom {product.name.toLowerCase()}</h2>
       <p class="lede" style="margin-inline:auto">
-        Work through size, board, printing and finishing and send the whole specification in one
-        go. Nothing is priced on screen — a carton has too many variables for that to be honest —
-        but the estimator gets everything they need first time.
+        Work through size, board, printing and finishing in this step-by-step order form and send
+        the whole specification in one go. Nothing is priced on screen, because a carton has too
+        many variables for that to be honest, but the estimator gets everything they need first time.
       </p>
     </div>
     <PackagingConfigurator sourcePage={url} productName={product.name} asideHeading="h3" />
@@ -286,33 +287,4 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
   <FullQuoteForm sourcePage={url} productName={product.name} heading="Ready To Get Packaging? Get Your Free Quote" />
   <FormScript />
 
-  <script>
-    document.querySelectorAll<HTMLElement>('.tabs-nav').forEach((nav) => {
-      const tabs = [...nav.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-      const show = (tab: HTMLButtonElement) => {
-        tabs.forEach((t) => {
-          const panel = document.getElementById(t.getAttribute('aria-controls') || '');
-          const active = t === tab;
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-          t.tabIndex = active ? 0 : -1;
-          if (panel) panel.hidden = !active;
-        });
-      };
-      tabs.forEach((tab) => tab.addEventListener('click', () => show(tab)));
-      // Arrow keys move between tabs, as expected of a tablist.
-      nav.addEventListener('keydown', (e) => {
-        const key = (e as KeyboardEvent).key;
-        const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-        let next = i;
-        if (key === 'ArrowRight') next = (i + 1) % tabs.length;
-        else if (key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-        else if (key === 'Home') next = 0;
-        else if (key === 'End') next = tabs.length - 1;
-        else return;
-        e.preventDefault();
-        show(tabs[next]);
-        tabs[next].focus();
-      });
-    });
-  </script>
 </BaseLayout>

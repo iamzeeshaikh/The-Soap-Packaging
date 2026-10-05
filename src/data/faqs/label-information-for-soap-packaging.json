@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Does my claim change whether I need a full ingredient list?",
+    "a": "<p>It can. In the United States, a soap made from saponified fats and oils and sold purely for cleansing is regulated differently from a cosmetic. Claims like moisturizing or soothing generally move it into cosmetic labeling. The trigger is what you say, not what is in it. This is not legal advice.</p>"
+  },
+  {
+    "q": "Which fields should I plan space for on a soap label?",
+    "a": "<p>An identity statement, net quantity of contents, name and place of business, an ingredient declaration where required, and warnings where applicable. Treat them as layout constraints and place them before the design is finished, not as something fitted in afterward.</p>"
+  },
+  {
+    "q": "Where does net weight go on the front panel?",
+    "a": "<p>Conventionally in the lower third of the principal display panel, shown in both US customary and metric units. A weight placed at the top of a panel reads as decoration rather than information. Weigh cured bars first, since a bar cut at 120 g will weigh less when sold.</p>"
+  },
+  {
+    "q": "Is a city, state and website enough for the business address?",
+    "a": "<p>Generally not on its own. A full street address or an appropriately registered equivalent is what is expected. Put the business name and address in the information panel, usually the back or a side, together with the ingredients and any warnings.</p>"
+  },
+  {
+    "q": "How do I list ingredients on a saponified oil soap?",
+    "a": "<p>There are two approaches in the market. You can list the starting oils with a note that they are saponified, or use the resulting INCI names. Pick one, apply it consistently across your range, and be ready to explain your choice.</p>"
+  },
+  {
+    "q": "Which label format has room for all the required text?",
+    "a": "<p>A wrap-around label carries all fields comfortably, with the brand on the front and ingredients on the back run. A tuck-end carton also has room to spare. A front label alone holds identity and brand, and a sleeve usually needs a separate rear ingredient label.</p>"
+  },
+  {
+    "q": "How do I label a range of scents without reprinting everything?",
+    "a": "<p>Isolate the ingredient list, since it is the field that differs by scent. Print a carton or sleeve with the brand, identity statement and business details, plus a small per-scent label with ingredients and net weight. A reformulation then means reprinting one cheap label.</p>"
+  },
+  {
+    "q": "Should batch codes be printed on the label?",
+    "a": "<p>Leave a blank batch code field and apply the code yourself, by stamp or sticker. Printing batch numbers ties a run of packaging to a run of soap, so you would be reprinting or wasting stock whenever batches change. A blank field also lets you reuse leftover packaging across batches.</p>"
+  },
+  {
+    "q": "Can one label work for the US and for export?",
+    "a": "<p>Not always. Other markets differ on ingredient naming, on whether a responsible person inside the territory must be named, on allergen declaration and on symbols like period-after-opening. Either design one label for the strictest market or print market-specific versions, which are cheap on a digital press.</p>"
+  },
+  {
+    "q": "What should I check on the proof before approving a label?",
+    "a": "<p>Every required field is present at a legible size, ingredients match the current formulation, net weight matches cured bars, the address is complete, and nothing important sits within 3 mm of a trim or crease. Someone who did not write the copy should read it too.</p>"
+  }
+]

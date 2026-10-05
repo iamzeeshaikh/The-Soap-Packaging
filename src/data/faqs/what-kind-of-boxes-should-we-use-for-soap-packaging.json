@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Straight tuck or reverse tuck for a retail shelf?",
+    "a": "<p>Reverse tuck is the default for retail. The flaps fold from opposite sides, so it sits squarer, resists popping open and looks more deliberate from the front. A straight tuck uses slightly less board and closes fastest by hand, but it springs open more readily under its own tension. The price difference between them is small.</p>"
+  },
+  {
+    "q": "When is an auto-lock bottom worth the higher unit cost?",
+    "a": "<p>For heavier bars, multi-bar packs and anyone hand-packing at volume. The base locks into shape as the box is opened out, so it takes weight without taping, and you simply drop the product in. It is slower to manufacture and costs more per unit, but the time saved filling can outweigh that.</p>"
+  },
+  {
+    "q": "Open window or filmed window on a soap box?",
+    "a": "<p>An open window costs less, adds no plastic and lets the fragrance through. A filmed window protects the bar and looks more finished, at the cost of a plastic element and the smell. Either way, cutting the hole removes stiffness, so window boxes usually move up a couple of points of board.</p>"
+  },
+  {
+    "q": "What soap characteristics point toward a wrapper or sleeve?",
+    "a": "<p>Hand-cut, variable bars are the main one, since rigid formats will not fit a whole batch. Heavily fragranced soap also suits a sleeve or open window because customers can smell it before buying. Round or oval bars suit a wrapper or fitted insert, because a rectangular box lets them rotate and abrade.</p>"
+  },
+  {
+    "q": "Which box suits a heavy bar?",
+    "a": "<p>For a bar over about 140 g, consider an auto-lock bottom, since the base takes weight without taping. If it will also be posted, corrugated is the better answer than extra points of solid board. Above 24 pt on a single bar you are paying for stiffness that soap does not need.</p>"
+  },
+  {
+    "q": "What packaging do I need for farmers markets?",
+    "a": "<p>Less than you might think. The customer can see, smell and handle the soap and you are there to explain it, so a sleeve or wrapper with a good label is sufficient. Cartons at this stage are money that would work harder elsewhere. Add a carton when wholesale accounts start asking.</p>"
+  },
+  {
+    "q": "What do wholesale buyers expect from a soap box?",
+    "a": "<p>A carton, almost certainly a reverse tuck, with a barcode on a flat panel. Buyers expect stackable packs that face forward, and a shop working to a planogram cannot accommodate loose sleeved bars. Chains also set shelf depths and barcode requirements that are not negotiable, so ask the buyer before you design anything.</p>"
+  },
+  {
+    "q": "Is a corrugated mailer a nicer kind of carton?",
+    "a": "<p>No, it is a different property. E-flute construction has a fluted inner wall that absorbs impact where solid board transmits it, which is what shipping to customers actually requires. A carton photographs better than a bare bar online, but a corrugated outer is what gets it there intact, whatever the retail pack is.</p>"
+  },
+  {
+    "q": "What five questions pick the right box for me?",
+    "a": "<ul><li>Do your bars vary by more than 3 mm across a batch?</li><li>Does the soap sell on how it looks or smells?</li><li>Will it be posted to customers individually?</li><li>Does your required label copy fit on a band?</li><li>Is the packaging part of the gift?</li></ul><p>Most brands reach a clear answer by question three.</p>"
+  },
+  {
+    "q": "How do I design artwork so I can change box structure later?",
+    "a": "<p>Build the layout as a hierarchy, not a fixed image: brand, identity, variant, information block. That maps onto a sleeve, carton or wrapper with the same elements in different positions. Keep variable content such as ingredients and scent names on a label, so changing structure means reprinting one item rather than starting again.</p>"
+  }
+]

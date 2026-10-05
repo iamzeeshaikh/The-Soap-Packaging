@@ -54,7 +54,7 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
           >
             <span class="visually-hidden">{`Image ${i + 1} of ${all.length}: ${img.alt}`}</span>
             {/* Above the fold and only a few KB each, so these are eager. */}
-            <img {...responsive(img.src, 88, '88px')} alt="" width="88" height="88" loading="eager" decoding="async" />
+            <img {...responsive(img.src, 88, '88px')} alt={img.alt} width="88" height="88" loading="eager" decoding="async" />
           </button>
         ))}
       </div>

@@ -1,190 +1,190 @@
 {
-  "slug": "white-soap-labels",
-  "name": "White Soap Labels",
-  "category": "custom-soap-labels-sticker",
-  "categoryName": "Soap Labels and Stickers",
-  "metaTitle": "White Soap Labels for Accurate Colour Printing",
-  "metaDescription": "White-stock soap labels that hold exact brand colour and fine detail. Paper or vinyl, matte or gloss. Send artwork for a quote.",
-  "h1": "White Soap Labels",
-  "primaryQuery": "white soap labels",
-  "summary": "Opaque white stock, the base for accurate colour and fine detail.",
-  "intro": "<p>White soap labels are the neutral ground. Ink printed on opaque white stock reads as the colour it was specified as, without the substrate underneath shifting it, which is why anything with photography, a gradient or a precise brand colour ends up on a white soap label.</p><p>It is the least interesting-looking option and the most predictable one, and for a range that has to match across several items that predictability is the whole point.</p>",
-  "sections": [
-    {
-      "h": "Why white stock prints accurately",
-      "body": "<p>Process inks are translucent. On kraft or a clear label they combine with whatever is behind them, so a pale yellow on brown board becomes mustard and the same yellow on a dark bar disappears. On opaque white there is nothing behind them to interfere.</p><p>That is what makes white the reference stock. A Pantone printed on white will land within a tight tolerance of the swatch; the same Pantone on an uncoated brown board will not, and cannot.</p>"
-    },
-    {
-      "h": "Coated or uncoated white label stock",
-      "body": "<p>Coated white has a clay layer that holds the ink on the surface. Detail stays crisp, colour is at its most saturated, and small type prints cleanly. It is the choice for photographic artwork.</p><p>Uncoated white absorbs slightly, so colours sit a little softer and fine type spreads a fraction. It feels more natural in the hand, which suits brands that want accurate colour without a glossy commercial look. For most soap ranges this is the better-looking of the two.</p>"
-    },
-    {
-      "h": "White as an underbase elsewhere",
-      "body": "<p>The same principle explains white ink on other substrates. When you print pale artwork on <a href=\"/product/custom-kraft-soap-boxes/\">unbleached kraft board</a> or on a clear label, a solid white layer is laid down first so the colours have something opaque to sit on.</p><p>It costs an extra pass. If your artwork has a lot of pale area, compare that cost against simply printing on white stock in the first place &mdash; often the white label is cheaper than the underbase.</p>"
-    },
-    {
-      "h": "Keeping white looking white",
-      "body": "<p>White labels show marks that a kraft label hides. Handling with slightly oily hands, scuffing in transit and any transfer from the soap itself will all be visible.</p><p>A matte laminate rather than a varnish is the practical answer where labels are handled a lot before sale. On vinyl stock it is less of an issue, since the surface itself resists oils.</p>"
-    },
-    {
-      "h": "Roll or sheet supply",
-      "body": "<p>The same label can be finished on a roll or on a sheet, and the choice is about how you apply it rather than how it prints. Sheets are cheaper to produce and fine when someone is peeling labels by hand at a bench &mdash; you can see the whole run, pick out a design, and there is no unwinding to manage. Rolls cost more to finish but they are the only option if you ever want a hand applicator or a machine, and they are faster even by hand once you are past a few hundred bars.</p><p>If you order a roll, the direction the label comes off matters. Tell us which way up the label should unwind and what core size your applicator takes; a roll wound the wrong way has to be rewound before it can be used. Sheets have no such constraint, which is one reason most small <a href=\"/product/homemade-soap-labels/\">handmade soap label runs</a> are supplied that way.</p>"
-    },
-    {
-      "h": "Shapes, and what the cutter can actually do",
-      "body": "<p>A label does not have to be a rectangle, and on white stock the shape is doing more work than usual because there is no colour to carry the design on its own.</p><h3>What is straightforward</h3><p>Rectangles with rounded corners, circles, ovals, and simple die-cut silhouettes are all routine. A rounded corner is worth specifying rather than leaving square: square corners lift first, catch on things, and are the reason a label starts to peel at one edge.</p><p>What is less straightforward is a shape with a tight internal angle or a very fine point. Cutting blades have a minimum radius, and a design with a sharp spike will come back with the spike slightly rounded off. If the shape is the design, ask what radius the cutter holds before you commit to it.</p><p>Kiss-cutting is the other decision. A kiss-cut label is cut through the face material but not the backing, so it stays on a sheet or a roll and peels off cleanly. A through-cut label is cut through everything, which is what you want for a sticker meant to be handled individually and not what you want for anything applied at speed.</p>"
-    },
-    {
-      "h": "White labels on a dark or coloured bar",
-      "body": "<p>Label paper is thin, and what is behind it affects what you see. A white label on a white bar looks white. The same label on a deep indigo or charcoal bar can pick up a grey cast from underneath, which is not a printing fault &mdash; it is the substrate showing through.</p><p>Two things fix it. The first is stock choice: a heavier or more opaque face material blocks more of what is beneath it, and this is worth specifying explicitly if the bars are dark. The second is a white ink layer printed on the back of a clear or lightweight stock, which is the standard approach for labels going onto dark or transparent surfaces.</p><p>It is worth testing rather than assuming, because it depends on your bars. Ask for a sample label and put it on your darkest bar and your lightest one side by side. If the two look like different whites, you have your answer before the run rather than after it.</p>"
-    },
-    {
-      "h": "Proofing when the colour is white",
-      "body": "<p>White is the easiest colour to print and the hardest to check, because there is nothing obviously wrong with a white label until you put it next to another one.</p><p>The things that actually vary are the shade of the stock itself &mdash; papers run from a warm cream-white to a cold blue-white, and the difference is very visible in a row on a shelf &mdash; and the finish, which changes how the white reads under shop lighting.</p><p>So the proof to ask for is a physical sample of the stock, not a colour proof of the artwork. Hold it against whatever else in your range is white: the carton, an existing label, the bottle. If they disagree, decide now which one is the reference and specify the others to match it. This is also the moment to check that small type on white has enough weight to survive &mdash; hairline serifs and very light weights can disappear on an uncoated stock in a way they do not on screen. Our <a href=\"/how-to-prepare-artwork-for-custom-soap-boxes/\">guide to preparing packaging artwork</a> covers the file side of it.</p>"
-    }
-  ],
-  "specs": [
-    {
-      "label": "Stock",
-      "value": "Coated white paper, uncoated white paper, white vinyl"
-    },
-    {
-      "label": "Opacity",
-      "value": "Fully opaque — no substrate show-through"
-    },
-    {
-      "label": "Colour accuracy",
-      "value": "Closest match to a specified Pantone reference"
-    },
-    {
-      "label": "Printing",
-      "value": "Full-colour CMYK, PMS spot, or combination"
-    },
-    {
-      "label": "Detail",
-      "value": "Coated stock holds fine type and photographic detail"
-    },
-    {
-      "label": "Finish",
-      "value": "Matte or gloss varnish, matte or gloss lamination"
-    },
-    {
-      "label": "Shapes",
-      "value": "Rectangle, rounded rectangle, circle, oval, custom die"
-    },
-    {
-      "label": "Water resistance",
-      "value": "Vinyl only — paper stocks are not waterproof"
-    },
-    {
-      "label": "Supply",
-      "value": "Rolls or sheets"
-    },
-    {
-      "label": "Safe margin",
-      "value": "3 mm from the trim edge"
-    },
-    {
-      "label": "Proofing",
-      "value": "Digital proof at final size before print"
-    },
-    {
-      "label": "Artwork",
-      "value": "Vector preferred; 300 dpi at final size for images"
-    },
-    {
-      "label": "Colour standard",
-      "value": "PMS spot reference retained for reorders"
-    },
-    {
-      "label": "Minimum type size",
-      "value": "6 pt, larger on uncoated stock"
-    }
-  ],
-  "faqs": [
-    {
-      "q": "Is white stock better than clear for a coloured bar?",
-      "a": "<p>For accurate colour, yes. A clear label lets the bar show through pale artwork unless a white underbase is printed first, at which point you have paid for white anyway.</p>"
-    },
-    {
-      "q": "Coated or uncoated for handmade soap?",
-      "a": "<p>Uncoated usually looks more appropriate and still prints accurately. Choose coated when the artwork is photographic or has very fine detail.</p>"
-    },
-    {
-      "q": "Will the white yellow over time?",
-      "a": "<p>Paper stocks can shift very slightly with prolonged light exposure, over a longer period than most soap stock sits for. Vinyl is more stable. Neither is a practical problem within normal turnover.</p>"
-    },
-    {
-      "q": "Can I get a matte white that still holds detail?",
-      "a": "<p>Yes &mdash; coated white with a matte laminate gives you the ink holdout of a coated stock with a non-reflective surface. It costs more than a varnish and handles better.</p>"
-    },
-    {
-      "q": "Do you print white ink on white stock?",
-      "a": "<p>There is no need &mdash; the stock is already white. White ink is for printing onto kraft, clear or dark substrates.</p>"
-    },
-    {
-      "q": "Coated or uncoated white for a natural brand?",
-      "a": "<p>Uncoated. It prints accurately and still feels papery rather than commercial, which suits a handmade range better than a gloss surface.</p>"
-    },
-    {
-      "q": "Will white vinyl look plastic on a handmade bar?",
-      "a": "<p>A little, yes. Vinyl reads as more industrial than paper. It is the right choice where the label must survive use, and the wrong one for a boxed gift bar that is unwrapped before first use.</p>"
-    },
-    {
-      "q": "Can I print a white border and have it match the stock?",
-      "a": "<p>Leave it unprinted instead. An unprinted area is the stock itself, so it matches perfectly; printed white over white almost never does.</p>"
-    },
-    {
-      "q": "Does white stock cost more than kraft?",
-      "a": "<p>Broadly comparable. The larger difference is what each avoids &mdash; pale artwork on kraft needs a white underbase, which is an extra press pass that white stock does not need.</p>"
-    },
-    {
-      "q": "How do I stop white labels looking scuffed?",
-      "a": "<p>A matte laminate rather than a varnish, where labels are handled a lot before sale. On vinyl it is less of an issue because the surface resists oils.</p>"
-    },
-    {
-      "q": "Can you print white ink on a clear label instead?",
-      "a": "<p>Yes, and that is the alternative when you want the bar visible around the artwork. It costs an extra pass, so compare it against simply printing on white stock.</p>"
-    }
-  ],
-  "image": {
-    "src": "/images/uploads/2023/10/white-soap-box-with-window.webp",
-    "alt": "A white slide-open box with a white bar — White Soap Labels",
-    "title": "White Soap Labels — a white slide-open box with a white bar"
+ "slug": "white-soap-labels",
+ "name": "White Soap Labels",
+ "category": "custom-soap-labels-sticker",
+ "categoryName": "Soap Labels and Stickers",
+ "metaTitle": "White Soap Labels for Accurate Color Printing",
+ "metaDescription": "White-stock soap labels that hold exact brand color and fine detail. Paper or vinyl, matte or gloss. Send artwork for a quote.",
+ "h1": "White Soap Labels",
+ "primaryQuery": "white soap labels",
+ "summary": "Opaque white stock, the base for accurate color and fine detail.",
+ "intro": "<p>White soap labels are the neutral ground. Ink printed on opaque white stock reads as the color it was specified as, without the substrate underneath shifting it, which is why anything with photography, a gradient or a precise brand color ends up on a white soap label.</p><p>It is the least interesting-looking option and the most predictable one, and for a range that has to match across several items that predictability is the whole point.</p>",
+ "sections": [
+  {
+   "h": "Why white stock prints accurately",
+   "body": "<p>Process inks are translucent. On kraft or a clear label they combine with whatever is behind them, so a pale yellow on brown board becomes mustard and the same yellow on a dark bar disappears. On opaque white there is nothing behind them to interfere.</p><p>That is what makes white the reference stock. A Pantone printed on white will land within a tight tolerance of the swatch; the same Pantone on an uncoated brown board will not, and cannot.</p>"
   },
-  "gallery": [
-    {
-      "src": "/images/uploads/2023/10/white-soap-boxes.webp",
-      "alt": "Plain white and kraft cartons — White Soap Labels",
-      "title": "White Soap Labels — plain white and kraft cartons"
-    },
-    {
-      "src": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp",
-      "alt": "A black carton and a white carton side by side — White Soap Labels",
-      "title": "White Soap Labels — a black carton and a white carton side by side"
-    },
-    {
-      "src": "/images/uploads/2023/10/custom-white-soap-boxes.webp",
-      "alt": "A white carton with a die-cut window — White Soap Labels",
-      "title": "White Soap Labels — a white carton with a die-cut window"
-    },
-    {
-      "src": "/images/uploads/2023/10/Handmade-Soap-boxes.webp",
-      "alt": "Three wrapped bars with printed labels — White Soap Labels",
-      "title": "White Soap Labels — three wrapped bars with printed labels"
-    },
-    {
-      "src": "/images/uploads/2023/10/wholesale-custom-Soap-Boxes.webp",
-      "alt": "Kraft tags and labels tied to bars with twine — White Soap Labels",
-      "title": "White Soap Labels — kraft tags and labels tied to bars with twine"
-    }
-  ],
-  "related": [
-    "soap-bar-labels",
-    "private-soap-labels",
-    "white-soap-boxes",
-    "hand-soap-sticker"
-  ],
-  "date": "2023-11-08 10:38:47",
-  "pitch": "<p>White soap labels are the reference stock. Ink printed on opaque white reads as the colour you specified, with nothing underneath shifting it &mdash; which is what makes a range match itself.</p><ul><li><strong>Closest achievable Pantone match</strong> of any substrate we print</li><li><strong>Coated or uncoated</strong>, so you get accuracy without a glossy finish</li><li><strong>Holds fine type and photography</strong> that kraft or a clear label would soften</li><li><strong>Vinyl option</strong> where the soap label has to survive a wet bathroom</li></ul><p>If your artwork has pale areas, white stock is usually cheaper than the underbase kraft would need.</p>"
+  {
+   "h": "Coated or uncoated white label stock",
+   "body": "<p>Coated white has a clay layer that holds the ink on the surface. Detail stays crisp, color is at its most saturated, and small type prints cleanly. It is the choice for photographic artwork.</p><p>Uncoated white absorbs slightly, so colors sit a little softer and fine type spreads a fraction. It feels more natural in the hand, which suits brands that want accurate color without a glossy commercial look. For most soap ranges this is the better-looking of the two.</p>"
+  },
+  {
+   "h": "White as an underbase elsewhere",
+   "body": "<p>The same principle explains white ink on other substrates. When you print pale artwork on <a href=\"/product/custom-kraft-soap-boxes/\">unbleached kraft board</a> or on a clear label, a solid white layer is laid down first so the colors have something opaque to sit on.</p><p>It costs an extra pass. If your artwork has a lot of pale area, compare that cost against simply printing on white stock in the first place &mdash; often the white label is cheaper than the underbase.</p>"
+  },
+  {
+   "h": "Keeping white looking white",
+   "body": "<p>White labels show marks that a kraft label hides. Handling with slightly oily hands, scuffing in transit and any transfer from the soap itself will all be visible.</p><p>A matte laminate rather than a varnish is the practical answer where labels are handled a lot before sale. On vinyl stock it is less of an issue, since the surface itself resists oils.</p>"
+  },
+  {
+   "h": "Roll or sheet supply",
+   "body": "<p>The same label can be finished on a roll or on a sheet, and the choice is about how you apply it rather than how it prints. Sheets are cheaper to produce and fine when someone is peeling labels by hand at a bench &mdash; you can see the whole run, pick out a design, and there is no unwinding to manage. Rolls cost more to finish but they are the only option if you ever want a hand applicator or a machine, and they are faster even by hand once you are past a few hundred bars.</p><p>If you order a roll, the direction the label comes off matters. Tell us which way up the label should unwind and what core size your applicator takes; a roll wound the wrong way has to be rewound before it can be used. Sheets have no such constraint, which is one reason most small <a href=\"/product/homemade-soap-labels/\">handmade soap label runs</a> are supplied that way.</p>"
+  },
+  {
+   "h": "Shapes, and what the cutter can actually do",
+   "body": "<p>A label does not have to be a rectangle, and on white stock the shape is doing more work than usual because there is no color to carry the design on its own.</p><h3>What is straightforward</h3><p>Rectangles with rounded corners, circles, ovals, and simple die-cut silhouettes are all routine. A rounded corner is worth specifying rather than leaving square: square corners lift first, catch on things, and are the reason a label starts to peel at one edge.</p><p>What is less straightforward is a shape with a tight internal angle or a very fine point. Cutting blades have a minimum radius, and a design with a sharp spike will come back with the spike slightly rounded off. If the shape is the design, ask what radius the cutter holds before you commit to it.</p><p>Kiss-cutting is the other decision. A kiss-cut label is cut through the face material but not the backing, so it stays on a sheet or a roll and peels off cleanly. A through-cut label is cut through everything, which is what you want for a sticker meant to be handled individually and not what you want for anything applied at speed.</p>"
+  },
+  {
+   "h": "White labels on a dark or colored bar",
+   "body": "<p>Label paper is thin, and what is behind it affects what you see. A white label on a white bar looks white. The same label on a deep indigo or charcoal bar can pick up a gray cast from underneath, which is not a printing fault &mdash; it is the substrate showing through.</p><p>Two things fix it. The first is stock choice: a heavier or more opaque face material blocks more of what is beneath it, and this is worth specifying explicitly if the bars are dark. The second is a white ink layer printed on the back of a clear or lightweight stock, which is the standard approach for labels going onto dark or transparent surfaces.</p><p>It is worth testing rather than assuming, because it depends on your bars. Ask for a sample label and put it on your darkest bar and your lightest one side by side. If the two look like different whites, you have your answer before the run rather than after it.</p>"
+  },
+  {
+   "h": "Proofing when the color is white",
+   "body": "<p>White is the easiest color to print and the hardest to check, because there is nothing obviously wrong with a white label until you put it next to another one.</p><p>The things that actually vary are the shade of the stock itself &mdash; papers run from a warm cream-white to a cold blue-white, and the difference is very visible in a row on a shelf &mdash; and the finish, which changes how the white reads under shop lighting.</p><p>So the proof to ask for is a physical sample of the stock, not a color proof of the artwork. Hold it against whatever else in your range is white: the carton, an existing label, the bottle. If they disagree, decide now which one is the reference and specify the others to match it. This is also the moment to check that small type on white has enough weight to survive &mdash; hairline serifs and very light weights can disappear on an uncoated stock in a way they do not on screen. Our <a href=\"/how-to-prepare-artwork-for-custom-soap-boxes/\">guide to preparing packaging artwork</a> covers the file side of it.</p>"
+  }
+ ],
+ "specs": [
+  {
+   "label": "Stock",
+   "value": "Coated white paper, uncoated white paper, white vinyl"
+  },
+  {
+   "label": "Opacity",
+   "value": "Fully opaque — no substrate show-through"
+  },
+  {
+   "label": "Color accuracy",
+   "value": "Closest match to a specified Pantone reference"
+  },
+  {
+   "label": "Printing",
+   "value": "Full-color CMYK, PMS spot, or combination"
+  },
+  {
+   "label": "Detail",
+   "value": "Coated stock holds fine type and photographic detail"
+  },
+  {
+   "label": "Finish",
+   "value": "Matte or gloss varnish, matte or gloss lamination"
+  },
+  {
+   "label": "Shapes",
+   "value": "Rectangle, rounded rectangle, circle, oval, custom die"
+  },
+  {
+   "label": "Water resistance",
+   "value": "Vinyl only — paper stocks are not waterproof"
+  },
+  {
+   "label": "Supply",
+   "value": "Rolls or sheets"
+  },
+  {
+   "label": "Safe margin",
+   "value": "3 mm from the trim edge"
+  },
+  {
+   "label": "Proofing",
+   "value": "Digital proof at final size before print"
+  },
+  {
+   "label": "Artwork",
+   "value": "Vector preferred; 300 dpi at final size for images"
+  },
+  {
+   "label": "Color standard",
+   "value": "PMS spot reference retained for reorders"
+  },
+  {
+   "label": "Minimum type size",
+   "value": "6 pt, larger on uncoated stock"
+  }
+ ],
+ "faqs": [
+  {
+   "q": "Is white stock better than clear for a colored bar?",
+   "a": "<p>For accurate color, yes. A clear label lets the bar show through pale artwork unless a white underbase is printed first, at which point you have paid for white anyway.</p>"
+  },
+  {
+   "q": "Coated or uncoated for handmade soap?",
+   "a": "<p>Uncoated usually looks more appropriate and still prints accurately. Choose coated when the artwork is photographic or has very fine detail.</p>"
+  },
+  {
+   "q": "Will the white yellow over time?",
+   "a": "<p>Paper stocks can shift very slightly with prolonged light exposure, over a longer period than most soap stock sits for. Vinyl is more stable. Neither is a practical problem within normal turnover.</p>"
+  },
+  {
+   "q": "Can I get a matte white that still holds detail?",
+   "a": "<p>Yes &mdash; coated white with a matte laminate gives you the ink holdout of a coated stock with a non-reflective surface. It costs more than a varnish and handles better.</p>"
+  },
+  {
+   "q": "Do you print white ink on white stock?",
+   "a": "<p>There is no need &mdash; the stock is already white. White ink is for printing onto kraft, clear or dark substrates.</p>"
+  },
+  {
+   "q": "Coated or uncoated white for a natural brand?",
+   "a": "<p>Uncoated. It prints accurately and still feels papery rather than commercial, which suits a handmade range better than a gloss surface.</p>"
+  },
+  {
+   "q": "Will white vinyl look plastic on a handmade bar?",
+   "a": "<p>A little, yes. Vinyl reads as more industrial than paper. It is the right choice where the label must survive use, and the wrong one for a boxed gift bar that is unwrapped before first use.</p>"
+  },
+  {
+   "q": "Can I print a white border and have it match the stock?",
+   "a": "<p>Leave it unprinted instead. An unprinted area is the stock itself, so it matches perfectly; printed white over white almost never does.</p>"
+  },
+  {
+   "q": "Does white stock cost more than kraft?",
+   "a": "<p>Broadly comparable. The larger difference is what each avoids &mdash; pale artwork on kraft needs a white underbase, which is an extra press pass that white stock does not need.</p>"
+  },
+  {
+   "q": "How do I stop white labels looking scuffed?",
+   "a": "<p>A matte laminate rather than a varnish, where labels are handled a lot before sale. On vinyl it is less of an issue because the surface resists oils.</p>"
+  },
+  {
+   "q": "Can you print white ink on a clear label instead?",
+   "a": "<p>Yes, and that is the alternative when you want the bar visible around the artwork. It costs an extra pass, so compare it against simply printing on white stock.</p>"
+  }
+ ],
+ "image": {
+  "src": "/images/uploads/2023/10/white-soap-box-with-window.webp",
+  "alt": "A white slide-open box with a white bar — White Soap Labels",
+  "title": "White Soap Labels — a white slide-open box with a white bar"
+ },
+ "gallery": [
+  {
+   "src": "/images/uploads/2023/10/white-soap-boxes.webp",
+   "alt": "Plain white and kraft cartons — White Soap Labels",
+   "title": "White Soap Labels — plain white and kraft cartons"
+  },
+  {
+   "src": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp",
+   "alt": "A black carton and a white carton side by side — White Soap Labels",
+   "title": "White Soap Labels — a black carton and a white carton side by side"
+  },
+  {
+   "src": "/images/uploads/2023/10/custom-white-soap-boxes.webp",
+   "alt": "A white carton with a die-cut window — White Soap Labels",
+   "title": "White Soap Labels — a white carton with a die-cut window"
+  },
+  {
+   "src": "/images/uploads/2023/10/Handmade-Soap-boxes.webp",
+   "alt": "Three wrapped bars with printed labels — White Soap Labels",
+   "title": "White Soap Labels — three wrapped bars with printed labels"
+  },
+  {
+   "src": "/images/uploads/2023/10/wholesale-custom-Soap-Boxes.webp",
+   "alt": "Kraft tags and labels tied to bars with twine — White Soap Labels",
+   "title": "White Soap Labels — kraft tags and labels tied to bars with twine"
+  }
+ ],
+ "related": [
+  "soap-bar-labels",
+  "private-soap-labels",
+  "white-soap-boxes",
+  "hand-soap-sticker"
+ ],
+ "date": "2023-11-08 10:38:47",
+ "pitch": "<p>White soap labels are the reference stock. Ink printed on opaque white reads as the color you specified, with nothing underneath shifting it &mdash; which is what makes a range match itself.</p><ul><li><strong>Closest achievable Pantone match</strong> of any substrate we print</li><li><strong>Coated or uncoated</strong>, so you get accuracy without a glossy finish</li><li><strong>Holds fine type and photography</strong> that kraft or a clear label would soften</li><li><strong>Vinyl option</strong> where the soap label has to survive a wet bathroom</li></ul><p>If your artwork has pale areas, white stock is usually cheaper than the underbase kraft would need.</p>"
 }

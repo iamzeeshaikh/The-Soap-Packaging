@@ -1,171 +1,221 @@
 {
-  "packagingTypes": [
-    {
-      "title": "Folding cartons",
-      "body": "Straight and reverse tuck-end boxes for a single bar. The workhorse of soap packaging.",
-      "url": "/product/soap-bar-boxes/",
-      "image": "/images/uploads/2023/10/custom-soap-bar-boxes.webp"
-    },
-    {
-      "title": "Soap sleeves",
-      "body": "A printed band that wraps the middle of the bar and leaves both faces on show.",
-      "url": "/product/soap-sleeve-packaging/",
-      "image": "/images/uploads/2023/10/cardboard-soap-sleeves.webp"
-    },
-    {
-      "title": "Kraft soap boxes",
-      "body": "Uncoated brown board with the fibre visible. The default for unbleached, natural ranges.",
-      "url": "/product/custom-kraft-soap-boxes/",
-      "image": "/images/uploads/2023/10/custom-kraft-soap-boxes.webp"
-    },
-    {
-      "title": "Window boxes",
-      "body": "A die-cut opening, filmed or open, so the bar and its colour are visible on shelf.",
-      "url": "/product/soap-boxes-with-window/",
-      "image": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp"
-    },
-    {
-      "title": "Rigid gift boxes",
-      "body": "Wrapped greyboard with a lift-off lid, for gift sets and higher-priced ranges.",
-      "url": "/product/soap-gift-boxes/",
-      "image": "/images/uploads/2023/10/custom-soap-gift-boxes.webp"
-    },
-    {
-      "title": "Display boxes",
-      "body": "Counter units that ship flat, fold up and hold a run of bars facing the customer.",
-      "url": "/product/soap-display-boxes/",
-      "image": "/images/uploads/2023/11/custom-soap-display-boxes.webp"
-    },
-    {
-      "title": "Wrappers",
-      "body": "Printed sheets that fold around the bar. The lightest way to brand a handmade soap.",
-      "url": "/product/custom-soap-wrappers/",
-      "image": "/images/uploads/2023/10/custom-soap-wrappers.webp"
-    },
-    {
-      "title": "Labels and stickers",
-      "body": "Front, wrap-around and ingredient labels cut to shape on paper or vinyl stock.",
-      "url": "/product-category/custom-soap-labels-sticker/",
-      "image": "/images/uploads/2023/11/custom-soap-bar-labels.webp"
-    },
-    {
-      "title": "Bath bomb packaging",
-      "body": "Single-bomb cartons, gift sets and subscription mailers built for a round, fragile product.",
-      "url": "/product-category/custom-bath-bomb-boxes/",
-      "image": "/images/uploads/2023/11/custom-bath-bomb-gift-boxes.webp"
-    }
-  ],
-
-  "materials": [
-    {
-      "name": "Kraft board",
-      "spec": "12–24 pt · unbleached",
-      "body": "Brown, uncoated and visibly fibrous. Ink sits into the surface, so colours print softer and darker than on white board. The usual choice for unscented, unbleached and cold-process ranges."
-    },
-    {
-      "name": "White SBS cardstock",
-      "spec": "14–24 pt · coated one side",
-      "body": "A bright white clay-coated face that holds fine detail and accurate colour. Use it when your artwork has photography, gradients or a specific brand colour to match."
-    },
-    {
-      "name": "Recycled cardstock",
-      "spec": "14–22 pt · post-consumer content",
-      "body": "A greyer, flecked sheet made with recovered fibre. Print behaves much like kraft. Ask for the current mill certificate if you intend to state a recycled percentage on pack."
-    },
-    {
-      "name": "E-flute corrugated",
-      "spec": "~1.5 mm wall",
-      "body": "A thin fluted wall that adds crush resistance without the bulk of shipping board. Worth it for heavier bars, multi-bar sets and anything posted directly to a customer."
-    },
-    {
-      "name": "Rigid greyboard",
-      "spec": "2–3 mm · wrapped",
-      "body": "Thick board wrapped in printed paper to make a lid-and-base box that does not fold flat. The structure behind gift sets and premium single-bar presentation."
-    }
-  ],
-
-  "boxStyles": [
-    {
-      "name": "Straight tuck end",
-      "body": "Both flaps tuck from the same side. Cheapest to make, quickest to hand-pack, and the front panel stays clean.",
-      "best": "Everyday single bars"
-    },
-    {
-      "name": "Reverse tuck end",
-      "body": "Flaps tuck from opposite sides, which makes the box sit squarer on shelf and resists popping open.",
-      "best": "Retail shelf display"
-    },
-    {
-      "name": "Sleeve",
-      "body": "An open band with no top or bottom. Uses roughly a third of the board of a full carton.",
-      "best": "Showing the bar itself"
-    },
-    {
-      "name": "Two-piece rigid",
-      "body": "A separate lid and base in wrapped greyboard. Holds shape, holds an insert, and does not fold flat.",
-      "best": "Gift sets and premium"
-    },
-    {
-      "name": "Auto-lock bottom",
-      "body": "The base locks as the box is opened, so it takes weight without taping. Slower to make, faster to fill.",
-      "best": "Heavier or multi-bar packs"
-    },
-    {
-      "name": "Counter display",
-      "body": "A tray with a printed header card that ships flat and folds up at the till point.",
-      "best": "Markets and wholesale"
-    }
-  ],
-
-  "industries": [
-    { "title": "Handmade and cold-process makers", "body": "Small-batch ranges where the bar varies a little in size and the packaging has to tolerate it.", "url": "/product/handmade-soap-boxes/" },
-    { "title": "Skincare and cosmetic brands", "body": "Ranges that need an ingredient panel, batch code and a consistent look across several SKUs.", "url": "/product/luxury-soap-packaging/" },
-    { "title": "Private-label manufacturers", "body": "Neutral or client-branded packaging produced to a spec sheet and repeated run to run.", "url": "/product/private-soap-labels/" },
-    { "title": "Hotels and hospitality", "body": "Small guest bars in high volume, usually wrapper or sleeve rather than a full carton.", "url": "/product/bathroom-soap-boxes/" },
-    { "title": "Retail and gift sellers", "body": "Shelf-ready presentation with a window or a rigid gift box for multi-bar sets.", "url": "/product/soap-gift-boxes/" },
-    { "title": "Subscription boxes", "body": "Mailer-strength packaging that survives the post and looks intentional when it is opened.", "url": "/product/bath-bomb-subscription-boxes/" }
-  ],
-
-  "process": [
-    { "title": "Send your sizes and artwork", "body": "Bar dimensions, the style you want, roughly how many, and any artwork you already have. A photo of the bar next to a ruler is enough to start." },
-    { "title": "We quote and send a dieline", "body": "You get a price against your run length and a flat template showing exactly where artwork sits, where it folds and where the glue tab lands." },
-    { "title": "Artwork is checked", "body": "We place your files on the dieline and flag low-resolution images, text too close to a crease, and colours that will not hold on the board you picked." },
-    { "title": "You approve a proof", "body": "A digital proof shows the printed layout on the flat sheet. Nothing goes on press until you sign it off." },
-    { "title": "Print, finish and ship", "body": "The job is printed, laminated or coated if specified, die-cut, glued and shipped flat unless you have asked for it assembled." }
-  ],
-
-  "faqs": [
-    {
-      "q": "What size box do I need for my soap bar?",
-      "a": "<p>Measure the bar at its widest point on each axis, then add roughly 1–2 mm on length and width and 1–3 mm on depth so the bar slides in without scuffing. Cold-process bars change size slightly as they cure, so measure a fully cured bar rather than a fresh one. Our <a href=\"/how-to-measure-a-soap-bar-for-custom-packaging/\">guide to measuring a soap bar</a> walks through it with the tolerances we work to.</p>"
-    },
-    {
-      "q": "How much does custom soap packaging cost?",
-      "a": "<p>Price starts from $0.30 per piece for large volume orders. Final pricing depends on size, material, printing, and quantity. The two things that move a quote most are run length and the number of print colours — the same box at 250 pieces and at 5,000 pieces is a very different unit price, because the setup is spread across the run.</p>"
-    },
-    {
-      "q": "Do I need a sleeve or a full box?",
-      "a": "<p>A sleeve uses about a third of the board and lets the customer see and smell the bar, which suits handmade and market ranges. A full carton hides the product but gives you five printable panels, protects the edges in transit, and stacks properly on a shelf. We compare the two in detail on <a href=\"/soap-sleeves-vs-full-soap-boxes/\">sleeves versus full soap boxes</a>.</p>"
-    },
-    {
-      "q": "What artwork do you need from me?",
-      "a": "<p>Vector artwork as AI, EPS or PDF is best, with fonts converted to outlines and any images at 300 dpi at final size. If you only have a JPG or a logo from a website we will tell you honestly whether it will hold up at print size before anything goes ahead.</p>"
-    },
-    {
-      "q": "Can I get a sample before ordering?",
-      "a": "<p>Ask when you request your quote. What is available depends on the style and material you have chosen, so it is answered per project rather than as a blanket policy.</p>"
-    },
-    {
-      "q": "Do you ship outside the United States?",
-      "a": "<p>Most of our work goes to buyers in the US, and we do quote for Canada, the UK and Europe. Shipping is quoted against the delivery address and the finished weight of the run, so include your ZIP or postcode when you ask.</p>"
-    },
-    {
-      "q": "Is kraft or white board better for soap?",
-      "a": "<p>It is a print decision more than a protection one. Kraft is brown and absorbent, so artwork prints softer and white ink is the only way to get a genuinely light element. White SBS holds photographic detail and exact brand colours. Both are the same board strength at the same thickness.</p>"
-    },
-    {
-      "q": "Will the packaging protect soap in the post?",
-      "a": "<p>A standard carton protects edges and corners during handling but is not a shipping box on its own. For direct-to-customer orders, either step up to E-flute corrugated or pack the cartons inside an outer mailer. We cover the failure points in <a href=\"/shipping-handmade-soap-without-packaging-damage/\">shipping handmade soap without damage</a>.</p>"
-    }
-  ]
+ "packagingTypes": [
+  {
+   "title": "Folding cartons",
+   "body": "Straight and reverse tuck-end boxes for a single bar. The workhorse of soap packaging.",
+   "url": "/product/soap-bar-boxes/",
+   "image": "/images/uploads/2023/10/custom-soap-bar-boxes.webp"
+  },
+  {
+   "title": "Soap sleeves",
+   "body": "A printed band that wraps the middle of the bar and leaves both faces on show.",
+   "url": "/product/soap-sleeve-packaging/",
+   "image": "/images/uploads/2023/10/cardboard-soap-sleeves.webp"
+  },
+  {
+   "title": "Kraft soap boxes",
+   "body": "Uncoated brown board with the fiber visible. The default for unbleached, natural ranges.",
+   "url": "/product/custom-kraft-soap-boxes/",
+   "image": "/images/uploads/2023/10/custom-kraft-soap-boxes.webp"
+  },
+  {
+   "title": "Window boxes",
+   "body": "A die-cut opening, filmed or open, so the bar and its color are visible on shelf.",
+   "url": "/product/soap-boxes-with-window/",
+   "image": "/images/uploads/2023/10/custom-soap-boxes-with-window.webp"
+  },
+  {
+   "title": "Rigid gift boxes",
+   "body": "Wrapped grayboard with a lift-off lid, for gift sets and higher-priced ranges.",
+   "url": "/product/soap-gift-boxes/",
+   "image": "/images/uploads/2023/10/custom-soap-gift-boxes.webp"
+  },
+  {
+   "title": "Display boxes",
+   "body": "Counter units that ship flat, fold up and hold a run of bars facing the customer.",
+   "url": "/product/soap-display-boxes/",
+   "image": "/images/uploads/2023/11/custom-soap-display-boxes.webp"
+  },
+  {
+   "title": "Wrappers",
+   "body": "Printed sheets that fold around the bar. The lightest way to brand a handmade soap.",
+   "url": "/product/custom-soap-wrappers/",
+   "image": "/images/uploads/2023/10/custom-soap-wrappers.webp"
+  },
+  {
+   "title": "Labels and stickers",
+   "body": "Front, wrap-around and ingredient labels cut to shape on paper or vinyl stock.",
+   "url": "/product-category/custom-soap-labels-sticker/",
+   "image": "/images/uploads/2023/11/custom-soap-bar-labels.webp"
+  },
+  {
+   "title": "Bath bomb packaging",
+   "body": "Single-bomb cartons, gift sets and subscription mailers built for a round, fragile product.",
+   "url": "/product-category/custom-bath-bomb-boxes/",
+   "image": "/images/uploads/2023/11/custom-bath-bomb-gift-boxes.webp"
+  }
+ ],
+ "materials": [
+  {
+   "name": "Kraft board",
+   "spec": "12–24 pt · unbleached",
+   "body": "Brown, uncoated and visibly fibrous. Ink sits into the surface, so colors print softer and darker than on white board. The usual choice for unscented, unbleached and cold-process ranges."
+  },
+  {
+   "name": "White SBS cardstock",
+   "spec": "14–24 pt · coated one side",
+   "body": "A bright white clay-coated face that holds fine detail and accurate color. Use it when your artwork has photography, gradients or a specific brand color to match."
+  },
+  {
+   "name": "Recycled cardstock",
+   "spec": "14–22 pt · post-consumer content",
+   "body": "A grayer, flecked sheet made with recovered fiber. Print behaves much like kraft. Ask for the current mill certificate if you intend to state a recycled percentage on pack."
+  },
+  {
+   "name": "E-flute corrugated",
+   "spec": "~1.5 mm wall",
+   "body": "A thin fluted wall that adds crush resistance without the bulk of shipping board. Worth it for heavier bars, multi-bar sets and anything posted directly to a customer."
+  },
+  {
+   "name": "Rigid grayboard",
+   "spec": "2–3 mm · wrapped",
+   "body": "Thick board wrapped in printed paper to make a lid-and-base box that does not fold flat. The structure behind gift sets and premium single-bar presentation."
+  }
+ ],
+ "boxStyles": [
+  {
+   "name": "Straight tuck end",
+   "body": "Both flaps tuck from the same side. Cheapest to make, quickest to hand-pack, and the front panel stays clean.",
+   "best": "Everyday single bars"
+  },
+  {
+   "name": "Reverse tuck end",
+   "body": "Flaps tuck from opposite sides, which makes the box sit squarer on shelf and resists popping open.",
+   "best": "Retail shelf display"
+  },
+  {
+   "name": "Sleeve",
+   "body": "An open band with no top or bottom. Uses roughly a third of the board of a full carton.",
+   "best": "Showing the bar itself"
+  },
+  {
+   "name": "Two-piece rigid",
+   "body": "A separate lid and base in wrapped grayboard. Holds shape, holds an insert, and does not fold flat.",
+   "best": "Gift sets and premium"
+  },
+  {
+   "name": "Auto-lock bottom",
+   "body": "The base locks as the box is opened, so it takes weight without taping. Slower to make, faster to fill.",
+   "best": "Heavier or multi-bar packs"
+  },
+  {
+   "name": "Counter display",
+   "body": "A tray with a printed header card that ships flat and folds up at the till point.",
+   "best": "Markets and wholesale"
+  }
+ ],
+ "industries": [
+  {
+   "title": "Handmade and cold-process makers",
+   "body": "Small-batch ranges where the bar varies a little in size and the packaging has to tolerate it.",
+   "url": "/product/handmade-soap-boxes/"
+  },
+  {
+   "title": "Skincare and cosmetic brands",
+   "body": "Ranges that need an ingredient panel, batch code and a consistent look across several SKUs.",
+   "url": "/product/luxury-soap-packaging/"
+  },
+  {
+   "title": "Private-label manufacturers",
+   "body": "Neutral or client-branded packaging produced to a spec sheet and repeated run to run.",
+   "url": "/product/private-soap-labels/"
+  },
+  {
+   "title": "Hotels and hospitality",
+   "body": "Small guest bars in high volume, usually wrapper or sleeve rather than a full carton.",
+   "url": "/product/bathroom-soap-boxes/"
+  },
+  {
+   "title": "Retail and gift sellers",
+   "body": "Shelf-ready presentation with a window or a rigid gift box for multi-bar sets.",
+   "url": "/product/soap-gift-boxes/"
+  },
+  {
+   "title": "Subscription boxes",
+   "body": "Mailer-strength packaging that survives the post and looks intentional when it is opened.",
+   "url": "/product/bath-bomb-subscription-boxes/"
+  }
+ ],
+ "process": [
+  {
+   "title": "Send your sizes and artwork",
+   "body": "Bar dimensions, the style you want, roughly how many, and any artwork you already have. A photo of the bar next to a ruler is enough to start."
+  },
+  {
+   "title": "We quote and send a dieline",
+   "body": "You get a price against your run length and a flat template showing exactly where artwork sits, where it folds and where the glue tab lands."
+  },
+  {
+   "title": "Artwork is checked",
+   "body": "We place your files on the dieline and flag low-resolution images, text too close to a crease, and colors that will not hold on the board you picked."
+  },
+  {
+   "title": "You approve a proof",
+   "body": "A digital proof shows the printed layout on the flat sheet. Nothing goes on press until you sign it off."
+  },
+  {
+   "title": "Print, finish and ship",
+   "body": "The job is printed, laminated or coated if specified, die-cut, glued and shipped flat unless you have asked for it assembled."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "How do I work out what size box my soap bar needs?",
+   "a": "<p>Measure the bar at its widest point on each axis. We add roughly 1 to 2 mm on length and width and 1 to 3 mm on depth, so it slides in without scuffing the print. Measure a fully cured bar, because cold-process soap shrinks as it dries. Our <a href=\"/how-to-measure-a-soap-bar-for-custom-packaging/\">guide to measuring a soap bar</a> shows exactly where to place the ruler.</p>"
+  },
+  {
+   "q": "What does custom soap packaging cost?",
+   "a": "<p>Price starts from $0.30 per piece for large volume orders. Final pricing depends on size, material, printing and quantity. Run length moves the number most, since setup and die costs are spread across the order, and the number of print colors comes next. Send your bar size and quantity and you get a price against your own specification, not a catalog figure.</p>"
+  },
+  {
+   "q": "Should I choose a sleeve or a full box for my soap?",
+   "a": "<p>A sleeve is a printed band that leaves both faces of the bar showing, and it uses about a third of the board of a carton. A full box hides the bar but gives you five printable panels and protects the edges. Pick the sleeve for market and handmade ranges, the carton when you need room for ingredients and barcodes.</p>"
+  },
+  {
+   "q": "What kind of artwork file should I send?",
+   "a": "<p>Vector files as AI, EPS or PDF work best, with fonts converted to outlines and any images at 300 dpi at final size. A logo saved from a website is usually too small and prints soft. If that is all you have, we tell you before anything goes to print, and we check every file against the dieline.</p>"
+  },
+  {
+   "q": "Can I see a sample of the packaging before I place an order?",
+   "a": "<p>Ask when you request your quote. Whether a sample is possible depends on the style and material you picked, so it is answered per project instead of as a blanket policy. Either way, you approve a digital proof showing the printed layout on the flat sheet before anything goes on press.</p>"
+  },
+  {
+   "q": "Do you ship soap packaging outside the United States?",
+   "a": "<p>Most orders go to US buyers, and we also quote for Canada, the UK and Europe. Shipping is priced against the delivery address and the finished weight of the run. Include your ZIP or postal code with your request so the quote covers delivery as well as the packaging itself.</p>"
+  },
+  {
+   "q": "Which is the better choice for soap, kraft or white board?",
+   "a": "<p>It is mostly a printing decision. Kraft is brown and absorbent, so colors print darker and softer and pale elements need white ink underneath. White SBS holds photographs, fine type and exact brand colors. At the same thickness, both are equally strong, so choose by how you want the artwork to look.</p>"
+  },
+  {
+   "q": "Will a printed box protect my soap when I mail it?",
+   "a": "<p>A standard folding carton guards edges and corners during handling, but it is not a shipping box. For orders sent straight to customers, step up to E-flute corrugated or pack the cartons inside an outer mailer. Paperboard also does not keep moisture out, so it will not rescue soap left in a wet place.</p>"
+  },
+  {
+   "q": "What information do you need to give me a quote?",
+   "a": "<p>The quote form takes your bar dimensions, roughly how many pieces you want, the style, and any artwork you already have. A photo of the bar next to a ruler is enough to start. Anything you are unsure about can stay blank, and we come back with options along with a dieline.</p>"
+  },
+  {
+   "q": "Can one order include boxes, sleeves and labels that match?",
+   "a": "<p>Yes. Items printed together on the same stock and press run match each other much more closely than the same pieces ordered months apart. A common setup is a neutral printed sleeve or box with small scent labels added per batch, so a whole range runs off one packaging order.</p>"
+  },
+  {
+   "q": "Which finishes are available on soap packaging?",
+   "a": "<p>You can choose matte, gloss or soft-touch lamination, or leave the board uncoated. Add-ons include foil, embossing, debossing, spot UV, windows, inserts and dividers. Each one adds a pass on press or a separate die, so it adds cost. Uncoated is the only option that keeps a carton plain paper for recycling.</p>"
+  },
+  {
+   "q": "Do you print packaging for soap bars that are not rectangular?",
+   "a": "<p>Yes. Wraps, bands and fitted cartons are made for round, oval and sphere-shaped soap, and wrappers tolerate bars that vary in size better than a close-fitting box. Send the measured size of your shape along with a description, and we advise on whether a wrapper, sleeve or carton fits best.</p>"
+  }
+ ]
 }

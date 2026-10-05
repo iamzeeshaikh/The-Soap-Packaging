@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Which details matter most on the quote form?",
+    "a": "<p>Bar dimensions and quantity move the price most. Style and artwork refine it. The more you fill in, the closer the first number will be. Anything you are unsure about can be left blank, and you will get options back instead of an error.</p>"
+  },
+  {
+    "q": "How do I measure my bar for the form?",
+    "a": "<p>Give the length, width and depth of a fully cured bar. A photo of the bar next to a ruler works well if you are unsure of a number. Measure after curing, since a fresh bar can still shrink and the packaging would then fit loosely.</p>"
+  },
+  {
+    "q": "What if I do not know my dimensions yet?",
+    "a": "<p>Leave the field blank and tell the team what the product is. A sketch or a photo is enough to begin. You will get back suggestions for a style that fits, and the exact dimensions can be settled once you have a cured bar in hand.</p>"
+  },
+  {
+    "q": "Do I have to give an exact quantity?",
+    "a": "<p>No. A range is fine. Quantity moves the unit price more than anything else on the spec, so a rough range still gives a useful first number. If you are weighing two volumes, mention both and the quote can show how the price shifts.</p>"
+  },
+  {
+    "q": "What artwork formats should I send?",
+    "a": "<p>Vector files are ideal. If you only have a rough sketch, send that, since it is enough to start a conversation. Your files are placed on the dieline supplied with the quote and checked at final size before a digital proof goes to you for approval.</p>"
+  },
+  {
+    "q": "What will the reply to my request contain?",
+    "a": "<p>You get a price and a flat dieline. The dieline shows where artwork sits, where the board folds and where the glue tab lands. Pricing starts from $0.30 per piece on large volume orders, and your own figure depends on size, material, printing and quantity.</p>"
+  },
+  {
+    "q": "Can I ask for several versions in one request?",
+    "a": "<p>Yes. The form says one specification can be quoted with several treatments, so send yours and ask for the set. That lets you compare finishes or printing options side by side, such as matte against soft-touch, without filing separate requests.</p>"
+  },
+  {
+    "q": "How do I change my spec after I have sent it?",
+    "a": "<p>Reply to the email you receive with the quote, so the change reaches the person handling it. If nothing has come back yet, write to info@thesoappackaging.com with the new size or quantity. Say clearly what changed so the price is rebuilt on the right numbers.</p>"
+  },
+  {
+    "q": "Can I talk it through instead of typing it all?",
+    "a": "<p>Yes. Some jobs are quicker to explain than to type. Phone 503-358-0443 or email info@thesoappackaging.com, and both reach the same team as the form. Have your bar size and a rough quantity ready, and you will not need to write anything long.</p>"
+  },
+  {
+    "q": "Is there a way to see proportions while I answer?",
+    "a": "<p>Yes. The <a href=\"/design-your-soap-packaging/\">step-by-step order form for custom soap packaging</a> covers the same ground one question at a time and shows the proportions as you go. It reaches the same team and is quoted the same way. You can still switch back to the standard form at any point if you would rather type everything on one page.</p>"
+  }
+]

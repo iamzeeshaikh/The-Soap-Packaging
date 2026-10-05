@@ -4,8 +4,12 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs, { breadcrumbSchema } from '@components/Breadcrumbs.astro';
 import { posts, readingTime } from '@utils/data';
 import site from '@data/site.json';
+import FAQSection from '@components/FAQSection.astro';
+import { faqsFor, faqSchema } from '@utils/faqs';
 
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Guides' }];
+const faqs = faqsFor('our-blog');
+const faqNode = faqSchema(`${site.url}/our-blog/`, faqs);
 const [lead, ...rest] = posts;
 
 const blogSchema = {
@@ -36,13 +40,12 @@ const fmt = (d: string) =>
 <BaseLayout
   title="Soap Packaging Guides and Buyer Resources"
   description="Practical guides to sizing, board, artwork and cost for custom soap packaging — written by the people who quote and prepare the work."
-  schema={[breadcrumbSchema(crumbs, site.url), blogSchema]}
+  schema={[breadcrumbSchema(crumbs, site.url), blogSchema, faqNode]}
   pageType="blog"
 >
   <Breadcrumbs crumbs={crumbs} />
 
   <header class="container page-head">
-    <p class="eyebrow">Resources</p>
     <h1>Soap Packaging Guides</h1>
     <p class="lede">
       How to measure a bar, which board to pick, what a quote actually depends on, and what you can
@@ -67,7 +70,6 @@ const fmt = (d: string) =>
             />
           )}
           <div>
-            <p class="eyebrow">Latest</p>
             <h2>{lead.title}</h2>
             <p class="muted">{lead.excerpt}</p>
             <p class="post-meta">
@@ -109,6 +111,7 @@ const fmt = (d: string) =>
       }
     </div>
   </section>
+  <FAQSection faqs={faqs} heading="Using the guide library" tone="band" />
 </BaseLayout>
 
 <style>

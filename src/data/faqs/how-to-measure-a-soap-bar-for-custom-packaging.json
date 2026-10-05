@@ -1,0 +1,42 @@
+[
+  {
+    "q": "Why should I wait for a cold-process bar to cure before measuring?",
+    "a": "<p>Cold-process soap keeps losing water for weeks after cutting. Over a four to six week cure a bar can lose a millimeter or more on every axis. Measure on day three and the boxes will match a bar that no longer exists, so the soap will rattle inside.</p>"
+  },
+  {
+    "q": "Where exactly do I put the ruler on a bar?",
+    "a": "<p>At the widest and thickest points, not a representative middle. Length and width go at the widest part of the face, which on a beveled bar is often a few millimeters in from the corner. Depth goes at the thickest point, especially on domed or textured tops.</p>"
+  },
+  {
+    "q": "Does a domed or textured top change the depth I measure?",
+    "a": "<p>Because the bar was thicker in the middle. A textured top, piped design or domed surface can be several millimeters deeper than its edge, and a box built to the edge measurement bulges across the front panel. Measure depth at the thickest point.</p>"
+  },
+  {
+    "q": "What measuring device is best for soap?",
+    "a": "<p>Digital calipers are ideal and cheap. A steel rule works if you watch for parallax. Avoid a soft tape measure, because it flexes over a curve and reads long, which leaves you with numbers that are too big and a box that fits loosely.</p>"
+  },
+  {
+    "q": "Which of my twelve measurements should I send?",
+    "a": "<p>Send the largest figure on each axis plus the spread between largest and smallest. Build to the largest, because a slightly loose fit on smaller bars is a much smaller problem than a box that will not close on the bigger ones.</p>"
+  },
+  {
+    "q": "How much clearance goes into the dieline?",
+    "a": "<p>We work to 1 to 2 mm on length and width, and 1 to 3 mm on depth. Use more on textured or domed bars and less on flat machine-cut ones. That allowance is added to the template, so its internal dimensions will be larger than your numbers. That is correct, not an error.</p>"
+  },
+  {
+    "q": "How do I measure a sleeve differently from a box?",
+    "a": "<p>A sleeve is sized by girth, which is twice the width plus twice the depth, taken around the axis the band sits on. Add three to five millimeters for the glue lap and board thickness. Band height is separate, usually a third to a half of the longest face.</p>"
+  },
+  {
+    "q": "What numbers do discs, ovals and spheres need?",
+    "a": "<p>For an oval, send the long axis, the short axis and the depth. For a disc or puck, measure the diameter at several points and send the largest, plus depth at the thickest point. For a sphere, measure across the mold seam, which is almost always the widest point.</p>"
+  },
+  {
+    "q": "What does the spread across my batch say about format?",
+    "a": "<p>Under 1 mm, anything works, including rigid boxes. From 1 to 3 mm, choose cartons built to the largest bar, sleeves or wrappers. Over 3 mm, a fold-around wrapper looks better across the whole batch, and a sleeve works only if the girth variation is small.</p>"
+  },
+  {
+    "q": "Why should I send a photo of a bar next to a ruler?",
+    "a": "<p>It catches unit confusion, a transposed length and width, and a depth taken at the edge of a domed bar. Those three mistakes are invisible in a list of numbers, so a photo is a cheap sanity check. Send the maximums, the spread and the photograph together with your request.</p>"
+  }
+]
