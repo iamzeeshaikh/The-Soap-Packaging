@@ -241,7 +241,7 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
 
   <section class="section container" id="customise">
     <div class="section-head center">
-      <h2>Design your custom {product.name.toLowerCase()}</h2>
+      <h2>Design your custom {product.name.replace(/^Custom /i, '').toLowerCase()}</h2>
       <p class="lede" style="margin-inline:auto">
         Work through size, board, printing and finishing in this step-by-step order form and send
         the whole specification in one go. Nothing is priced on screen, because a carton has too
