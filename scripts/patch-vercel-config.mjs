@@ -136,7 +136,7 @@ redirects.push({ src: '^/amp/?$', headers: { Location: '/' }, status: 301 });
 const stripQuery = (key) => ({
   src: '^/(.*)$',
   has: [{ type: 'query', key }],
-  dest: '/api/clean-url?p=/$1',
+  dest: '/api/clean-url/?p=/$1',
 });
 redirects.push(stripQuery('amp'));
 
