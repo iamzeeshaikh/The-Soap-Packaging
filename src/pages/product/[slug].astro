@@ -133,7 +133,11 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
   itemCategory={product.categoryName}
 >
   <Breadcrumbs crumbs={crumbs} />
-  <h1 class="product-title container-full">{product.h1}</h1>
+  <header class="product-head container">
+    <p class="kicker"><a href={`/product-category/${product.category}/`}>{product.categoryName}</a></p>
+    <h1 class="product-title">{product.h1}</h1>
+    {product.summary && <p class="product-summary">{product.summary}</p>}
+  </header>
 
   <div class="container-full product-top">
     <div>
@@ -274,7 +278,10 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
   {
     related.length > 0 && (
       <section class="section container related">
-        <h2>Related Products</h2>
+        <div class="section-head">
+          <h2>Related products</h2>
+          <p class="lede">Formats that sit next to this one on a quote, or replace it when the bar changes.</p>
+        </div>
         <div class="grid grid-4">
           {related.map((r) => (
             <ProductCard slug={r.slug} name={r.name} image={r.image} note={r.summary} />

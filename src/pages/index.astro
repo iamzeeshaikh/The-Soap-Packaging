@@ -8,7 +8,7 @@ import QuickQuoteForm from '@components/QuickQuoteForm.astro';
 import BoxPreview3D from '@components/BoxPreview3D.astro';
 import FormScript from '@components/FormScript.astro';
 import { responsive, preloadSrc } from '@utils/img';
-import { productBySlug } from '@utils/data';
+import { productBySlug, categoryBySlug } from '@utils/data';
 import homepage from '@data/homepage.json';
 import site from '@data/site.json';
 
@@ -66,6 +66,26 @@ const itemListSchema = {
 };
 
 const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
+
+// The five category hubs, each with a line about who it is for. The hub pages
+// own the head terms ("custom soap boxes", "soap labels", "bath bomb packaging"),
+// so this is where the homepage hands those queries on.
+const hubs = [
+  { slug: 'custom-soap-boxes', note: 'Tuck-end cartons, window boxes and rigid gift boxes for a single bar or a set. Thirteen styles, all cut to your bar.' },
+  { slug: 'soap-sleeves-and-wrappers', note: 'Printed bands and fold-around sheets that leave the bar on show and use a third of the board of a carton.' },
+  { slug: 'custom-soap-labels-sticker', note: 'Front labels, wrap-arounds and ingredient panels on paper or vinyl, die-cut to the shape you draw.' },
+  { slug: 'custom-bath-bomb-boxes', note: 'Single cartons, gift sets with fitted cavities and subscription mailers sized to the mold, not the bar.' },
+  { slug: 'soap-boxes-by-industry', note: 'Handmade, private label, hotel amenity, retail and gift: what each way of selling asks of the packaging.' },
+].map((h) => ({ ...h, category: categoryBySlug.get(h.slug)! })).filter((h) => h.category);
+
+const formats = [
+  { format: 'Folding carton', best: 'Retail shelves, wholesale accounts, gift sets', board: '14–24 pt kraft or SBS', cost: 'Low to medium' },
+  { format: 'Sleeve', best: 'Markets, direct sales, scent ranges that change', board: '12–16 pt', cost: 'Lowest' },
+  { format: 'Wrapper', best: 'Hand-cut bars that vary in size, round and oval bars', board: 'Paper, 70–120 gsm', cost: 'Lowest' },
+  { format: 'Window box', best: 'Shelves where the swirl or color sells the bar', board: '16–20 pt SBS or kraft', cost: 'Medium' },
+  { format: 'Rigid box', best: 'Premium single bars, multi-bar presentation sets', board: '2–3 mm wrapped grayboard', cost: 'Highest' },
+  { format: 'Label only', best: 'Bars wrapped in paper or film, bottles and jars', board: 'Paper or vinyl stock', cost: 'Lowest' },
+];
 ---
 
 <BaseLayout
@@ -121,6 +141,34 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
   </section>
 
   <TrustStrip />
+
+  <!-- ── What "custom" means here ────────────────────────────────────── -->
+  <section class="section container">
+    <div class="two-col">
+      <div>
+        <h2 class="mt-0">What custom soap packaging means on this site</h2>
+        <p>
+          Custom soap packaging is a box, sleeve, wrapper or label made to the measurements of your
+          bar and printed with your artwork, rather than a stock size you have to fit the soap into.
+          Every job here starts from three numbers, length, width and depth of a cured bar, and a
+          dieline is drawn around them before anything is priced.
+        </p>
+        <p>
+          That is the whole difference between a packaging supplier and a stock-box catalog. A
+          stock carton is cheaper per unit until you add the gap around the bar, the loose fit on
+          the shelf and the label you need to cover a printed panel that was never yours. If you
+          want <a href="/product-category/custom-soap-boxes/">custom soap boxes printed to your bar size</a>,
+          the quote covers the box, the print, the finish and the dieline together.
+        </p>
+      </div>
+      <ul class="plain-list">
+        <li><strong>Made to size.</strong> No stock sizes. We add the clearance the format needs and nothing more.</li>
+        <li><strong>Printed to order.</strong> One color on kraft or full color on coated white, in the quantity you sell.</li>
+        <li><strong>Quoted, not priced on screen.</strong> Size, board, print and quantity move the number too much for a calculator.</li>
+        <li><strong>Checked before press.</strong> Artwork is reviewed against the dieline and a proof is approved first.</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- ── Packaging types ────────────────────────────────────────────────── -->
   <section class="section container">
@@ -181,6 +229,38 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
     </div>
   </section>
 
+  <!-- ── Category hubs ───────────────────────────────────────────────── -->
+  <section class="section container">
+    <div class="section-head">
+      <h2>Soap packaging by category</h2>
+      <p class="lede">
+        Five groups, each with its own buying guide. Start from the one that matches how you sell,
+        then narrow down to a style.
+      </p>
+    </div>
+    <div class="grid grid-3 hub-grid">
+      {
+        hubs.map((h) => (
+          <a class="hub-card" href={`/product-category/${h.slug}/`}>
+            <img
+              {...responsive(h.category.image!, 400, '(max-width: 600px) 92vw, (max-width: 1024px) 45vw, 380px')}
+              alt={`${h.category.name} from The Soap Packaging`}
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="hub-body">
+              <h3>{h.category.name}</h3>
+              <p>{h.note}</p>
+              <span class="hub-count">{h.category.products.length} products</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
   <!-- ── Materials ──────────────────────────────────────────────────────── -->
   <section class="section container">
     <div class="section-head">
@@ -231,6 +311,35 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
         }
       </div>
     </div>
+  </section>
+
+  <!-- ── Format comparison ───────────────────────────────────────────── -->
+  <section class="section container">
+    <div class="section-head">
+      <h2>Which soap packaging format fits which soap</h2>
+      <p class="lede">
+        The format decides more of the cost than the artwork does. This is how the six we make
+        compare, before any printing is added.
+      </p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Format</th><th scope="col">Best for</th><th scope="col">Usual board</th><th scope="col">Relative cost</th></tr>
+        </thead>
+        <tbody>
+          {formats.map((f) => (
+            <tr><th scope="row">{f.format}</th><td>{f.best}</td><td>{f.board}</td><td>{f.cost}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Most brands end up running two of these: a sleeve or wrapper for markets and direct orders,
+      and a carton for the accounts that stack product on a shelf. The
+      <a href="/product-category/soap-sleeves-and-wrappers/">printed soap sleeves and wrappers</a> range
+      is where the lower-cost half of that pairing lives.
+    </p>
   </section>
 
   <!-- ── Configurator ───────────────────────────────────────────────────── -->
@@ -293,6 +402,57 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
           </a>
         ))
       }
+    </div>
+  </section>
+
+  <!-- ── Labels, bath bombs, wholesale ───────────────────────────────── -->
+  <section class="section container">
+    <div class="grid grid-3 note-grid">
+      <article class="note-card">
+        <h2>Labels and stickers when a box is too much</h2>
+        <p>
+          A bar sold wrapped in paper, a liquid soap in a bottle or a guest bar in a hotel bathroom
+          does not need a carton. It needs a label that carries the name, the net weight and the
+          ingredient list without peeling at the corners. We print those on paper for bars that
+          stay dry until they are unwrapped and on vinyl for anything that will be handled wet.
+        </p>
+        <p>
+          Shape is free: a die cuts whatever outline you draw, so a round label on a round bar
+          costs the same as a rectangle. The
+          <a href="/product-category/custom-soap-labels-sticker/">printed soap labels and stickers</a>
+          page lists the sizes and stocks we run most.
+        </p>
+      </article>
+      <article class="note-card">
+        <h2>Bath bomb packaging is its own problem</h2>
+        <p>
+          A bath bomb is round, fragile and loses scent to the air. A box made for a soap bar fails
+          it on all three counts: it rattles, it chips on the corners and it lets the fragrance out.
+          Bath bomb boxes are sized to the mold diameter, usually with a cavity or insert that holds
+          the bomb still, and the lid closes tight enough to keep the scent in until the customer
+          opens it.
+        </p>
+        <p>
+          For sets, each bomb gets its own cavity; for subscription mailers, the outer is
+          corrugated. Our <a href="/product-category/custom-bath-bomb-boxes/">bath bomb boxes and gift sets</a>
+          cover single units through twelve-piece sets.
+        </p>
+      </article>
+      <article class="note-card">
+        <h2>Wholesale soap packaging for repeat runs</h2>
+        <p>
+          Unit price falls with quantity because die-cutting and press setup are paid once per
+          order, not per piece. A run of 250 and a run of 5,000 of the same carton use the same
+          dieline and the same plates, so the second costs far less per box. That is why we quote
+          two or three quantities side by side rather than one.
+        </p>
+        <p>
+          Once a dieline is approved it is kept on file, and a repeat run is quoted from it without
+          re-cutting anything. Everything we make is grouped under
+          <a href="/shop/">soap packaging supplies by product type</a>, so a reorder is a matter of
+          naming the style and the new quantity.
+        </p>
+      </article>
     </div>
   </section>
 
@@ -368,6 +528,31 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
           </a> covers the labeling side in full.
         </p>
       </div>
+    </div>
+  </section>
+
+  <!-- ── Guides ──────────────────────────────────────────────────────── -->
+  <section class="section container">
+    <div class="two-col">
+      <div>
+        <h2 class="mt-0">Read this before you order the first run</h2>
+        <p>
+          Most first orders go wrong in the same three places: the bar was measured fresh instead
+          of cured, the artwork was built without the dieline, and the label copy did not fit the
+          panel it was drawn for. None of those is expensive to fix before a quote and all of them
+          are expensive after a run.
+        </p>
+        <p>
+          The <a href="/our-blog/">soap packaging guides written by our estimators</a> cover each
+          one in order, from measuring a bar to what a quote actually depends on.
+        </p>
+      </div>
+      <ol class="plain-steps">
+        <li><strong>Measure a cured bar</strong> at its widest point on every axis, a month after cutting for cold process.</li>
+        <li><strong>Pick the format first,</strong> then the board. The format sets the cost; the board sets the look.</li>
+        <li><strong>Place the required label fields</strong> at print size before designing anything else.</li>
+        <li><strong>Send a quote request</strong> with the sizes, a quantity range and whatever artwork exists.</li>
+      </ol>
     </div>
   </section>
 
@@ -604,6 +789,35 @@ const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
     max-width: 62ch;
     color: var(--ink-2);
   }
+
+  /* Added copy blocks -------------------------------------------------- */
+  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--sp-6); align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  .plain-list, .plain-steps { margin: 0; padding: 0 0 0 1.2em; }
+  .plain-list li, .plain-steps li { margin: 0 0 12px; color: var(--ink-2); line-height: 1.6; font-size: var(--step--1); }
+  .plain-list li strong, .plain-steps li strong { color: var(--heading); }
+  .plain-list { list-style: disc; }
+  .hub-card {
+    display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); overflow: hidden; color: inherit; text-decoration: none;
+    transition: border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+  }
+  .hub-card:hover { border-color: var(--teal); box-shadow: var(--shadow); }
+  .hub-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-2); }
+  .hub-body { padding: 16px 18px 18px; }
+  .hub-card h3 { font-size: var(--step-1); margin: 0 0 6px; color: var(--heading); }
+  .hub-card p { font-size: var(--step--1); color: var(--ink-2); line-height: 1.6; margin: 0 0 10px; }
+  .hub-count { font-size: 0.8rem; font-weight: 600; color: var(--teal); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .compare { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  .compare th, .compare td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare thead th { background: var(--surface-2); color: var(--heading); font-family: var(--font-heading); font-size: 0.8rem; }
+  .compare tbody th { font-weight: 600; color: var(--heading); white-space: nowrap; }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+  .table-note { margin-top: var(--sp-4); color: var(--ink-2); font-size: var(--step--1); line-height: 1.6; }
+  .note-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 22px 22px 18px; }
+  .note-card h2 { font-size: var(--step-1); margin: 0 0 10px; }
+  .note-card p { font-size: var(--step--1); color: var(--ink-2); line-height: 1.65; margin: 0 0 10px; }
 
   /* Process ------------------------------------------------------------- */
   .process {

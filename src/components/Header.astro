@@ -2,6 +2,18 @@
 import Icon from './Icon.astro';
 import menus from '@data/menus.json';
 import site from '@data/site.json';
+import { productBySlug, postBySlug } from '@utils/data';
+import { responsive } from '@utils/img';
+
+// A small photo beside each dropdown entry: the product's own image, or the
+// guide's hero. Entries without one (static pages) render as plain text.
+const thumbFor = (url: string) => {
+  const p = url.match(/^\/product\/([^/]+)\/$/);
+  if (p) return productBySlug.get(p[1])?.image ?? null;
+  const g = url.match(/^\/([^/]+)\/$/);
+  if (g) return postBySlug.get(g[1])?.image ?? null;
+  return null;
+};
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentPath.startsWith(url));
@@ -9,7 +21,6 @@ const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentP
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header" id="site-header">
 <div class="topbar">
   <div class="container">
     <span class="topbar-note hide-mobile">Custom soap packaging for handmade, artisan and private-label brands</span>
@@ -17,7 +28,7 @@ const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentP
     <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>
   </div>
 </div>
-
+<header class="site-header" id="site-header">
   <div class="container header-bar">
     <a href="/" class="site-logo" aria-label="The Soap Packaging — home">
       {/* White-on-transparent, which is what the red header bar was designed
@@ -53,9 +64,26 @@ const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentP
             </a>
             {'children' in item && item.children?.length ? (
               <ul class="sub-menu">
-                {item.children.map((c) => (
-                  <li><a href={c.url}>{c.title}</a></li>
-                ))}
+                {item.children.map((c) => {
+                  const thumb = thumbFor(c.url);
+                  return (
+                    <li>
+                      <a href={c.url} class:list={[thumb && 'has-thumb']}>
+                        {thumb && (
+                          <img
+                            {...responsive(thumb.src, 88, '44px')}
+                            alt=""
+                            width="44"
+                            height="44"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                        <span>{c.title}</span>
+                      </a>
+                    </li>
+                  );
+                })}
                 {'allLabel' in item && item.allLabel ? (
                   <li class="sub-menu-all"><a href={item.url}>{item.allLabel}</a></li>
                 ) : null}
@@ -103,6 +131,11 @@ const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentP
   };
 
   toggle?.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+  // A shadow under the sticky bar once the page has scrolled past the top strip.
+  const header = document.getElementById('site-header');
+  const shade = () => header?.classList.toggle('is-stuck', window.scrollY > 40);
+  addEventListener('scroll', shade, { passive: true });
+  shade();
   closeBtn?.addEventListener('click', () => setOpen(false));
   backdrop?.addEventListener('click', () => setOpen(false));
 
