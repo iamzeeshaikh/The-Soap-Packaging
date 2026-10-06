@@ -1,0 +1,615 @@
+{
+ "_note": "Verbatim rating and review nodes from the WordPress site, taken from the migration crawl baseline (Packaging/The Soap Packaging/crawl/pages on the drive, 2026-08-05). Restored 2026-10-07 on the owner's instruction; never edit values. Products or categories added after the migration get no entry.",
+ "products": {
+  "3x3x1-soap-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-16T07:17:48+00:00",
+     "description": "The Soap Packaging offers 3x3x1 Soap Boxes at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote! Free Shipping!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__3x3x1-soap-boxes.html"
+  },
+  "bath-bomb-gift-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T08:05:57+00:00",
+     "description": "The Soap Packaging offers custom bath bomb gift boxes at wholesale prices. Custom styles, sizes, and colors are available. Quality Printing. Free Shipping.",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__bath-bomb-gift-boxes.html"
+  },
+  "bath-bomb-subscription-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T08:54:17+00:00",
+     "description": "The Soap Packaging offers custom bath bomb subscription boxes at wholesale prices. Custom styles, sizes, and colors are available. Quality Printing.",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__bath-bomb-subscription-boxes.html"
+  },
+  "bathroom-soap-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-16T07:15:33+00:00",
+     "description": "The Soap Packaging offers custom Bathroom Soap Boxes at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__bathroom-soap-boxes.html"
+  },
+  "christmas-soap-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-16T07:13:10+00:00",
+     "description": "The Soap Packaging offers custom christmas soap boxes at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__christmas-soap-boxes.html"
+  },
+  "custom-kraft-soap-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-21T09:41:51+00:00",
+     "description": "The Soap Packaging offers custom kraft soap boxes at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__custom-kraft-soap-boxes.html"
+  },
+  "custom-soap-wrappers": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-19T07:20:47+00:00",
+     "description": "Get up to 20% discount on custom soap wrappers at an affordable wholesale price. Free design & shipping! Quality Printing.",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__custom-soap-wrappers.html"
+  },
+  "eco-friendly-soap-packaging": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-17T17:44:59+00:00",
+     "description": "Get up to 20% off for your custom Eco-Friendly Soap Packaging. We offer custom Eco-Friendly Soap boxes at affordable wholesale prices. Free shipping!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__eco-friendly-soap-packaging.html"
+  },
+  "hand-soap-sticker": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T09:54:46+00:00",
+     "description": "Buy custom Hand Soap Stickers at The Soap Packaging. Place your order today for delightful packaging solutions. Wholesale Prices!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__hand-soap-sticker.html"
+  },
+  "handmade-soap-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-21T09:36:50+00:00",
+     "description": "The Soap Packaging offers custom Handmade Soap Boxes and packaging at wholesale prices. Free design & shipping! Get an instant quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__handmade-soap-boxes.html"
+  },
+  "homemade-soap-labels": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T10:04:33+00:00",
+     "description": "The Soap Packaging offers custom homemade soap labels at wholesale prices. Custom styles, sizes, and colors are available. Free design & shipping!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__homemade-soap-labels.html"
+  },
+  "luxury-soap-packaging": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-21T09:51:30+00:00",
+     "description": "The Soap Packaging offers custom Luxury Soap Packaging at wholesale prices. Explore premium packaging box solutions now. Free shipping!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__luxury-soap-packaging.html"
+  },
+  "private-soap-labels": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T10:10:33+00:00",
+     "description": "We design and manufacture private soap labels that grasp customers' attention and make them eager to explore your products. Get a free quote now!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__private-soap-labels.html"
+  },
+  "round-soap-packaging": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-16T07:09:42+00:00",
+     "description": "The Soap Packaging offers custom round soap packaging at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__round-soap-packaging.html"
+  },
+  "single-bath-bomb-packaging": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T08:11:05+00:00",
+     "description": "The Soap Packaging offers custom Single Bath Bomb Packaging at wholesale prices. Custom styles, sizes, and colors are available. Free design & shipping!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__single-bath-bomb-packaging.html"
+  },
+  "soap-bar-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-24T09:59:18+00:00",
+     "description": "The Soap Packaging offers custom Soap Bar Boxes at wholesale prices. Explore premium packaging solutions now. Free shipping!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__soap-bar-boxes.html"
+  },
+  "soap-bar-labels": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T10:29:49+00:00",
+     "description": "Get custom Soap bar Labels at wholesale prices from The Soap Packaging. Quality printing. Free design & shipping! Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__soap-bar-labels.html"
+  },
+  "soap-boxes-with-window": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-24T10:15:26+00:00",
+     "description": "The Soap Packaging offers custom Soap Boxes With Window at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__soap-boxes-with-window.html"
+  },
+  "soap-display-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-16T07:06:30+00:00",
+     "description": "The Soap Packaging offers custom soap display boxes at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__soap-display-boxes.html"
+  },
+  "soap-gift-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-24T10:37:10+00:00",
+     "description": "The Soap Packaging offers custom soap gift boxes & packaging at wholesale prices. Custom sizes & styles. Quality Printing. Get a quote!",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__soap-gift-boxes.html"
+  },
+  "soap-sleeve-packaging": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-24T10:35:02+00:00",
+     "description": "We offer custom soap sleeve packaging at wholesale prices. Explore premium packaging solutions now. Free shipping! Quote Now",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__soap-sleeve-packaging.html"
+  },
+  "white-soap-boxes": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-10-24T10:48:51+00:00",
+     "description": "The Soap Packaging offer best customization options for custom white soap boxes at wholesale prices. Explore packaging solutions now.",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__white-soap-boxes.html"
+  },
+  "white-soap-labels": {
+   "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": 1
+   },
+   "review": [
+    {
+     "@type": "Review",
+     "author": {
+      "@type": "Person",
+      "name": "admin"
+     },
+     "datePublished": "2023-11-08T10:38:47+00:00",
+     "description": "Looking to purchase custom White Soap Labels and stickers at wholesale prices, The Soap Packaging\" can provide numerous options to suit your needs.",
+     "reviewRating": {
+      "@type": "Rating",
+      "bestRating": "5",
+      "ratingValue": "5",
+      "worstRating": "1"
+     }
+    }
+   ],
+   "_source": "crawl/pages/product__white-soap-labels.html"
+  }
+ },
+ "categories": {
+  "custom-bath-bomb-boxes": {
+   "items": [
+    "Bath Bomb Subscription Boxes",
+    "Single Bath Bomb Packaging",
+    "Bath Bomb Gift Boxes"
+   ],
+   "_source": "crawl/pages/product-category__custom-bath-bomb-boxes.html"
+  },
+  "custom-soap-labels-sticker": {
+   "items": [
+    "White Soap Labels",
+    "Soap bar Labels",
+    "Private Soap Labels",
+    "Homemade Soap Labels",
+    "Hand Soap Sticker"
+   ],
+   "_source": "crawl/pages/product-category__custom-soap-labels-sticker.html"
+  },
+  "soap-boxes-by-industry": {
+   "items": [
+    "3x3x1 Soap Boxes",
+    "Bathroom Soap Boxes",
+    "Christmas Soap Boxes",
+    "Round Soap Packaging",
+    "Soap Display Boxes",
+    "White Soap Boxes",
+    "Soap Gift Boxes",
+    "Soap Sleeve Packaging",
+    "Soap Boxes With Window",
+    "Soap Bar Boxes"
+   ],
+   "_source": "crawl/pages/product-category__soap-boxes-by-industry.html"
+  }
+ }
+}

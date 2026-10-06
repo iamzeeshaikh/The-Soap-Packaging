@@ -8,6 +8,7 @@ import FullQuoteForm from '@components/FullQuoteForm.astro';
 import FormScript from '@components/FormScript.astro';
 import { categories, productBySlug, type Category, type Product } from '@utils/data';
 import site from '@data/site.json';
+import legacyRatings from '@data/legacy-ratings.json';
 import { mergeFaqs } from '@utils/faqs';
 
 export function getStaticPaths() {
@@ -36,12 +37,34 @@ const collectionSchema = {
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: items.length,
-    itemListElement: items.map((p, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: p.name,
-      url: `${site.url}/product/${p.slug}/`,
-    })),
+    itemListElement: items.map((p, i) => {
+      // The old category archives listed each product as a rated Product node.
+      // Restored for the three archives that carried ratings; see legacy-ratings.json.
+      const legacy = legacyRatings.categories[category.slug as keyof typeof legacyRatings.categories];
+      const rating = legacy?.items.includes(p.name)
+        ? legacyRatings.products[p.slug as keyof typeof legacyRatings.products]
+        : undefined;
+      const url = `${site.url}/product/${p.slug}/`;
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        name: p.name,
+        url,
+        ...(rating
+          ? {
+              item: {
+                '@type': 'Product',
+                '@id': `${url}#Product`,
+                name: p.name,
+                url,
+                ...(p.image ? { image: new URL(p.image.src, site.url).href } : {}),
+                aggregateRating: rating.aggregateRating,
+                review: rating.review,
+              },
+            }
+          : {}),
+      };
+    }),
   },
 };
 

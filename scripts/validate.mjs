@@ -127,7 +127,10 @@ for (const f of pages) {
       }
     }
     if (data['@type'] === 'Product') {
-      if (data.aggregateRating || data.review) errors.push(`${urlPath}: fabricated rating/review schema`);
+      // Ratings are allowed only where the WordPress site published them (legacy-ratings.json).
+      const legacySlug = urlPath.match(/^\/product\/([^/]+)\/$/)?.[1];
+      const legacy = JSON.parse(await fs.readFile(path.join(ROOT, 'src', 'data', 'legacy-ratings.json'), 'utf8'));
+      if ((data.aggregateRating || data.review) && !(legacySlug && legacy.products[legacySlug])) errors.push(`${urlPath}: rating/review schema with no legacy source`);
       // offers must mirror the Merchant Center feed price exactly (merchant-declared data)
       if (data.offers && !(data.offers.price === '0.40' && data.offers.priceCurrency === 'USD')) {
         errors.push(`${urlPath}: Offer price does not match the Merchant Center feed`);

@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';import sharp from 'sharp';import fs from 'fs';
+const S='/private/tmp/claude-501/-Users-sajjadahmad/d4d33f85-ac42-4f1e-b224-c1d052f0f710/scratchpad/shots3/';fs.mkdirSync(S,{recursive:true});
+const b=await chromium.launch({channel:'chrome'});
+const shoot=async(n,w,h,u,fn)=>{const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:w<500});const p=await ctx.newPage();await p.goto('http://localhost:4478'+u,{waitUntil:'networkidle'});await p.evaluate(async()=>{for(const i of document.querySelectorAll('img[loading=lazy]'))i.loading='eager';window.scrollTo(0,document.body.scrollHeight);await new Promise(r=>setTimeout(r,700));window.scrollTo(0,0);});if(fn)await fn(p);await p.waitForTimeout(400);await p.screenshot({path:S+n+'.png',fullPage:!fn});const m=await sharp(S+n+'.png').metadata();const tw=w<500?390:800;const sc=tw/m.width;const th=Math.round(m.height*sc);const buf=await sharp(S+n+'.png').resize(tw).png().toBuffer();let k=0;for(let y=0;y<th;y+=1500){await sharp(buf).extract({left:0,top:y,width:tw,height:Math.min(1500,th-y)}).jpeg({quality:70}).toFile(`${S}${n}-${k++}.jpg`);}console.log(n,k);await ctx.close();};
+await shoot('home-desk',1440,900,'/');
+await shoot('home-mob',390,844,'/');
+await shoot('product-desk',1440,900,'/product/custom-kraft-soap-boxes/');
+await shoot('product-mob',390,844,'/product/custom-kraft-soap-boxes/');
+await shoot('dropdown',1440,900,'/',async p=>{await p.hover('.main-nav > ul > li:first-child > a');await p.waitForTimeout(300);});
+await shoot('sticky',1440,900,'/product/custom-kraft-soap-boxes/',async p=>{await p.evaluate(()=>window.scrollTo(0,1400));await p.waitForTimeout(400);});
+await b.close();

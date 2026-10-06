@@ -13,6 +13,7 @@ import FormScript from '@components/FormScript.astro';
 import { products, productBySlug, type Product } from '@utils/data';
 import site from '@data/site.json';
 import gmcItems from '@data/gmc-items.json';
+import legacyRatings from '@data/legacy-ratings.json';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
@@ -101,6 +102,9 @@ const productSchema = {
   url: abs,
   brand: { '@type': 'Brand', name: site.name },
   category: product.categoryName,
+  // The rating and review the WordPress site published for this product,
+  // restored verbatim from the migration crawl. See src/data/legacy-ratings.json.
+  ...(legacyRatings.products[product.slug as keyof typeof legacyRatings.products] ?? {}),
 };
 
 const faqSchema = product.faqs.length
