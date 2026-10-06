@@ -133,10 +133,13 @@ redirects.push({ src: '^/amp/?$', headers: { Location: '/' }, status: 301 });
 // A plain Location header keeps the request's query string, so '/x/?amp=1'
 // used to 301 to '/x/?amp=1' in a loop (and robots.txt hid the loop from
 // Google). The query-stripping endpoint answers 301 to the bare path.
+// The Astro function cannot take these either: it only knows the original
+// (static) path. A one-file Node function, written further down, answers 301
+// to the bare path instead.
 const stripQuery = (key) => ({
   src: '^/(.*)$',
   has: [{ type: 'query', key }],
-  dest: '/api/clean-url/?p=/$1',
+  dest: '/clean-url',
 });
 redirects.push(stripQuery('amp'));
 
@@ -250,7 +253,7 @@ const isOurs = (r) =>
   r.src === '^/wp-content/uploads/(.*)$' ||
   r.status === 410 ||
   r.status === 301 ||
-  (typeof r.dest === 'string' && r.dest.startsWith('/api/clean-url')) ||
+  r.dest === '/clean-url' ||
   (r.has && r.has[0]?.value === 'www.thesoappackaging.com');
 
 cfg.routes = cfg.routes.filter((r) => !isOurs(r));
@@ -272,6 +275,30 @@ if (fsIndex === -1) throw new Error('patch-vercel-config: no filesystem handler 
 cfg.routes.splice(fsIndex + 1, 0, ...goneLate);
 
 await fs.writeFile(cfgPath, JSON.stringify(cfg, null, 1));
+
+// The query-stripping function. Plain Node, no framework: it reads the path
+// of the request it was rewritten from and sends a 301 to that path alone.
+const fnDir = path.join(outDir, 'functions', 'clean-url.func');
+await fs.mkdir(fnDir, { recursive: true });
+await fs.writeFile(
+  path.join(fnDir, '.vc-config.json'),
+  JSON.stringify({ runtime: 'nodejs22.x', handler: 'index.mjs', launcherType: 'Nodejs', shouldAddHelpers: false }, null, 2),
+);
+await fs.writeFile(
+  path.join(fnDir, 'index.mjs'),
+  [
+    "export default function handler(req, res) {",
+    "  const u = new URL(req.url, 'https://thesoappackaging.com');",
+    "  const ok = /^\\/(?!\\/)[A-Za-z0-9._~!$&'()*+,;=:@%/-]*$/.test(u.pathname) && !u.pathname.includes('..');",
+    "  res.statusCode = 301;",
+    "  res.setHeader('Location', 'https://thesoappackaging.com' + (ok ? u.pathname : '/'));",
+    "  res.setHeader('Cache-Control', 'public, max-age=86400');",
+    "  res.setHeader('X-Robots-Tag', 'noindex');",
+    "  res.end();",
+    "}",
+    "",
+  ].join('\n'),
+);
 
 // A machine-readable copy of the routing decisions, so REDIRECT-MAP.md and the
 // QA crawler are generated from the same source as the deployed config.
