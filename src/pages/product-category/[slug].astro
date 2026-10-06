@@ -41,7 +41,10 @@ const collectionSchema = {
       // The old category archives listed each product as a rated Product node.
       // Restored for the three archives that carried ratings; see legacy-ratings.json.
       const legacy = legacyRatings.categories[category.slug as keyof typeof legacyRatings.categories];
-      const rating = legacy?.items.includes(p.name)
+      // Every product on the site carried a rating, so each product listed on
+      // one of those three archives gets its own node back; the archive's own
+      // product list has changed since (the by-industry page was repurposed).
+      const rating = legacy
         ? legacyRatings.products[p.slug as keyof typeof legacyRatings.products]
         : undefined;
       const url = `${site.url}/product/${p.slug}/`;
