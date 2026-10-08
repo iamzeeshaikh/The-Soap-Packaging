@@ -104,7 +104,11 @@ const productSchema = {
   category: product.categoryName,
   // The rating and review the WordPress site published for this product,
   // restored verbatim from the migration crawl. See src/data/legacy-ratings.json.
-  ...(legacyRatings.products[product.slug as keyof typeof legacyRatings.products] ?? {}),
+  // Only the two schema fields: `_source` is bookkeeping and must not ship.
+  ...(() => {
+    const r = legacyRatings.products[product.slug as keyof typeof legacyRatings.products];
+    return r ? { aggregateRating: r.aggregateRating, review: r.review } : {};
+  })(),
 };
 
 const faqSchema = product.faqs.length
