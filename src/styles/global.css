@@ -617,8 +617,11 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
 .product-summary { margin: 10px 0 0; font-size: 1.05rem; color: var(--ink-2); max-width: 70ch; line-height: 1.6; }
 
 .product-top { display: grid; grid-template-columns: 5fr 4fr 2fr; gap: 30px; align-items: start; }
+/* Grid items default to min-width:auto, so one wide child (the thumb row, the form) widened the
+   single mobile column to ~570px and pushed the layout viewport past the screen. */
+.product-top > * { min-width: 0; }
 @media (max-width: 1023px) { .product-top { grid-template-columns: 1fr 1fr; } .product-benefits { grid-column: 1 / -1; } }
-@media (max-width: 767px) { .product-top { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .product-top { grid-template-columns: minmax(0, 1fr); } }
 
 .product-short { font-size: 1rem; line-height: 1.7; margin: 0 0 16px; }
 
@@ -685,7 +688,10 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
   border-radius: 8px; border-left: 3px solid var(--teal); color: var(--ink-2);
 }
 @media (max-width: 480px) {
-  .gallery-thumbs { flex-wrap: nowrap; overflow-x: auto; }
+  /* A horizontally scrolling strip widened the phone layout viewport (to ~550px on product
+     pages, pushing the WhatsApp float off screen). A wrapping grid keeps every thumb visible. */
+  .gallery-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+  .gallery-thumbs button { width: auto; height: auto; aspect-ratio: 1; }
 }
 
 .buy-facts { margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
