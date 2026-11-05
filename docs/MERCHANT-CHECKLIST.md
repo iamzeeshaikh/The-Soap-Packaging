@@ -80,11 +80,10 @@ These need Merchant Center access.
 3. **Re-verify the website** under Business information → Website if the
    verification method was a WordPress plugin. Meta-tag or DNS verification is
    unaffected by this work.
-4. **Check the two category items** (`leczwjzn`, `uvflppzz`). They point at
-   `/product-category/custom-bath-bomb-boxes/` and
-   `/product-category/custom-soap-labels-sticker/` rather than at products. Both
-   resolve and both pages were rewritten, but category-level items in a product
-   feed are unusual and may attract a "missing required attribute" flag.
+4. **The two category items** (`leczwjzn`, `uvflppzz`) were removed from the
+   feed on 2026-11-05. They pointed at category pages that show no price, which
+   caused 2 price mismatches, and every product in those categories is already
+   its own feed item.
 5. **Shipping settings.** The `Product` schema declares free shipping to 20
    countries. Confirm the Merchant Center shipping settings agree — a mismatch
    between feed shipping and schema shipping is a common disapproval cause.
