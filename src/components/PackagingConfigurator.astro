@@ -1,5 +1,6 @@
 ---
 import { responsive } from '@utils/img';
+import FormSeals from './FormSeals.astro';
 import BoxPreview3D from './BoxPreview3D.astro';
 import FileField from './FileField.astro';
 import Icon from './Icon.astro';
@@ -259,6 +260,7 @@ const addons = [
       <div class="conf-submit" data-conf-submit>
         <button type="submit" class="btn btn-primary">Send my specification</button>
         <p class="form-status" role="status" aria-live="polite"></p>
+        <FormSeals />
       </div>
     </form>
 

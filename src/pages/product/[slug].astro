@@ -10,6 +10,7 @@ import QuickQuoteForm from '@components/QuickQuoteForm.astro';
 import FullQuoteForm from '@components/FullQuoteForm.astro';
 import PackagingConfigurator from '@components/PackagingConfigurator.astro';
 import FormScript from '@components/FormScript.astro';
+import OrderBox from '@components/OrderBox.astro';
 import { products, productBySlug, type Product } from '@utils/data';
 import site from '@data/site.json';
 import gmcItems from '@data/gmc-items.json';
@@ -161,16 +162,7 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
           and the four things they are actually deciding between. */}
       <div class="product-short" set:html={product.pitch} />
 
-      <dl class="buy-facts">
-        <div>
-          <dt>Price guidance</dt>
-          <dd>From ${site.priceFrom} per piece on large volume orders. Final pricing depends on size, material, printing and quantity.</dd>
-        </div>
-        <div>
-          <dt>Minimum order</dt>
-          <dd>Quoted per style — tell us your run length and we will confirm what is workable.</dd>
-        </div>
-      </dl>
+      <OrderBox product={product.name} slug={product.slug} />
 
       <QuickQuoteForm
         sourcePage={url}

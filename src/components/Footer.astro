@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import PayBadge from './PayBadge.astro';
 import Logo from './Logo.astro';
 import menus from '@data/menus.json';
 import site from '@data/site.json';
@@ -60,6 +61,7 @@ const year = new Date().getFullYear();
 
   <div class="footer-bottom">
     <div class="container">
+      <PayBadge variant="footer" />
       <div class="footer-social">
         <a href={site.social.facebook} rel="noopener" target="_blank">
           <Icon name="facebook" size="14" /> <span>Facebook</span>

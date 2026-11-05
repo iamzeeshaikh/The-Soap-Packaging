@@ -1,5 +1,6 @@
 ---
 import { responsive } from '@utils/img';
+import FormSeals from './FormSeals.astro';
 import FileField from './FileField.astro';
 import site from '@data/site.json';
 
@@ -214,6 +215,7 @@ const units = ['Inches', 'Centimeters', 'Millimeters'];
 
       <button type="submit" class="btn btn-primary">Send my request</button>
       <p class="form-status" role="status" aria-live="polite"></p>
+      <FormSeals />
     </form>
     </div>
   </div>

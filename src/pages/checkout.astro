@@ -1,0 +1,188 @@
+---
+/** Checkout for the product-page order box. No card is taken here: the order
+ *  is emailed to the office and paid by PayPal invoice or bank transfer after
+ *  the free digital proof, or cash on delivery in the US and Canada. Lines
+ *  live in localStorage (public/scripts/checkout.js); /api/order/ re-prices
+ *  every line from src/lib/order.ts. Noindex and absent from the sitemap. */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import PayBadge from '@components/PayBadge.astro';
+import TrustSeals from '@components/TrustSeals.astro';
+import { products } from '@utils/data';
+import site from '@data/site.json';
+import {
+  UNIT_PRICE, UNIT_PRICE_TEXT, PACK_QTY, MAX_QTY, SHIP_COUNTRIES, COD_COUNTRIES, PAYMENT_METHODS, DELIVERY_LINE,
+} from '../lib/order';
+
+const catalog = Object.fromEntries(products.map((product) => [product.slug, product.name]));
+const cfg = { catalog, unit: UNIT_PRICE, pack: PACK_QTY, max: MAX_QTY, cod: COD_COUNTRIES, phone: site.phone, email: site.email };
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Checkout' }];
+---
+<BaseLayout
+  title="Checkout | The Soap Packaging"
+  description={`Order custom soap packaging from ${UNIT_PRICE_TEXT} per piece in runs of ${PACK_QTY}, delivered within the US and to Canada, the UK and Europe. Pay by invoice after you approve your free proof, or cash on delivery in the US and Canada.`}
+  noindex={true}
+  pageType="checkout"
+  stickyCta={false}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <div class="container">
+    <header class="checkout-head">
+      <p class="kicker">Checkout</p>
+      <h1>Your order</h1>
+      <p class="lede">
+        Every piece starts from {UNIT_PRICE_TEXT}, in runs of {PACK_QTY}, delivered within the United States and to
+        Canada, the United Kingdom and Europe. Nothing is printed or paid before you approve a free digital proof.
+      </p>
+    </header>
+
+    <form id="checkout-form" class="checkout" method="post" action="/api/order/" enctype="multipart/form-data" novalidate>
+      <div class="checkout-main">
+        <section class="ck-card">
+          <div class="ck-head">
+            <p class="eyebrow">01 — Your details</p>
+            <h2>Who is ordering</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="co-name">Full name</label>
+              <input type="text" id="co-name" name="name" autocomplete="name" required maxlength="120" />
+              <span class="field-error" hidden></span>
+            </div>
+            <div class="field">
+              <label for="co-company">Business name</label>
+              <input type="text" id="co-company" name="company" autocomplete="organization" maxlength="140" />
+            </div>
+            <div class="field">
+              <label for="co-email">Email</label>
+              <input type="email" id="co-email" name="email" autocomplete="email" required maxlength="160" />
+              <span class="field-error" hidden></span>
+            </div>
+            <div class="field">
+              <label for="co-phone">Phone</label>
+              <input type="tel" id="co-phone" name="phone" autocomplete="tel" required maxlength="40" />
+              <span class="field-error" hidden></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="ck-card">
+          <div class="ck-head">
+            <p class="eyebrow">02 — Delivery address</p>
+            <h2>Where the packaging ships</h2>
+            <p>{DELIVERY_LINE}</p>
+          </div>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="co-country">Country</label>
+              <select id="co-country" name="country" autocomplete="country" required>
+                {SHIP_COUNTRIES.map((country) => <option value={country.code}>{country.name}</option>)}
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="co-address1">Street address</label>
+              <input type="text" id="co-address1" name="address1" autocomplete="address-line1" required maxlength="200" />
+              <span class="field-error" hidden></span>
+            </div>
+            <div class="field field-full">
+              <label for="co-address2">Apartment, suite or unit</label>
+              <input type="text" id="co-address2" name="address2" autocomplete="address-line2" maxlength="200" />
+            </div>
+            <div class="field">
+              <label for="co-city">City</label>
+              <input type="text" id="co-city" name="city" autocomplete="address-level2" required maxlength="100" />
+              <span class="field-error" hidden></span>
+            </div>
+            <div class="field">
+              <label for="co-region">State, province or region</label>
+              <input type="text" id="co-region" name="region" autocomplete="address-level1" maxlength="60" />
+            </div>
+            <div class="field">
+              <label for="co-postal">ZIP or postal code</label>
+              <input type="text" id="co-postal" name="postal" autocomplete="postal-code" required maxlength="20" />
+              <span class="field-error" hidden></span>
+            </div>
+          </div>
+        </section>
+
+        <fieldset class="ck-card ck-fieldset">
+          <legend class="ck-head ck-legend">
+            <p class="eyebrow">03 — Payment</p>
+            <h2>How you will pay</h2>
+            <p>No card is taken on this site. Choose how we invoice you after the proof is approved.</p>
+          </legend>
+          <div class="pay-choice">
+            {PAYMENT_METHODS.map((method, index) => (
+              <label>
+                <input type="radio" name="payment" value={method.id} checked={index === 0} />
+                <span><strong>{method.name}</strong><small>{method.detail}</small></span>
+              </label>
+            ))}
+          </div>
+          <PayBadge />
+        </fieldset>
+
+        <section class="ck-card">
+          <div class="ck-head">
+            <p class="eyebrow">04 — Artwork and notes</p>
+            <h2>What goes on the packaging</h2>
+            <p>Optional now. You can also send artwork by email after ordering, and our team asks for anything missing before the proof.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="co-artwork">Artwork or logo</label>
+              <input type="file" id="co-artwork" name="artwork" accept=".pdf,.ai,.eps,.svg,.psd,.jpg,.jpeg,.png,.webp,.zip" />
+              <span class="field-hint" id="co-artwork-hint">PDF, AI, EPS, PSD, JPG, PNG or ZIP, up to 12 MB. Our guide to <a href="/how-to-prepare-artwork-for-custom-soap-boxes/">preparing artwork</a> covers bleed and safe areas.</span>
+            </div>
+            <div class="field field-full">
+              <label for="co-notes">Bar size, material, printing, finish or deadline</label>
+              <textarea id="co-notes" name="notes" rows="4" maxlength="3000" placeholder="Bar size or the soap it holds, kraft or SBS board, print colors, finish, the date you need delivery"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <p class="visually-hidden" aria-hidden="true">
+          <label for="co-company-website">Leave this field empty</label>
+          <input type="text" id="co-company-website" name="company_website" tabindex="-1" autocomplete="off" />
+        </p>
+        <input type="hidden" name="submitted_at" value="" />
+        <input type="hidden" name="source_url" value="" />
+        <input type="hidden" name="items" value="[]" />
+      </div>
+
+      <aside class="checkout-side">
+        <div class="ck-card">
+          <div class="ck-head">
+            <h2>Order summary</h2>
+            <p><span data-order-count>0 pieces</span> at {UNIT_PRICE_TEXT} per piece</p>
+          </div>
+          <table class="olines">
+            <tbody data-lines>
+              <tr><td colspan="2" class="olines-empty">Your order is empty. <a href="/shop/">Choose a product</a> to add it here.</td></tr>
+            </tbody>
+          </table>
+          <table class="osum">
+            <tbody>
+              <tr><td>Shipping</td><td class="r osum-note">Quoted with your proof</td></tr>
+              <tr><th scope="row">Total</th><td class="r" data-grand>$0.00</td></tr>
+            </tbody>
+          </table>
+          <p class="orderbox-hint">Prices in US dollars, before shipping. {DELIVERY_LINE}</p>
+          <p class="form-status" data-status role="status" aria-live="polite" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" data-place disabled>Place order</button>
+          <TrustSeals />
+          <PayBadge />
+          <p class="orderbox-note">
+            By placing the order you agree to our <a href="/terms-conditions/">terms and conditions</a>,
+            <a href="/shipping-information/">shipping information</a> and
+            <a href="/refund_returns/">refund and returns policy</a>.
+            Questions? Call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a> or email
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        </div>
+      </aside>
+    </form>
+  </div>
+  <script is:inline define:vars={{ cfg }}>window.TSP_CHECKOUT = cfg;</script>
+  <script src="/scripts/checkout.js" defer is:inline></script>
+</BaseLayout>

@@ -910,3 +910,110 @@ tbody th { font-family: var(--font-heading); font-weight: 600; width: 34%; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Order box, seals, payment marks and checkout */
+.orderbox {
+  position: relative; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--teal);
+  border-radius: 14px; padding: 20px; margin-bottom: 22px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.07);
+}
+.orderbox-eyebrow { margin: 0 0 4px; font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.orderbox-h { font-family: var(--font-heading); color: var(--teal); font-size: 1.32rem; line-height: 1.2; margin: 0 0 8px; }
+.orderbox-from { margin: 0 0 4px; }
+.orderbox-from strong { font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; color: var(--heading); }
+.orderbox-sub { margin: 0 0 14px; font-size: 0.88rem; line-height: 1.5; color: var(--ink-2); }
+.orderbox .field label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+.orderbox select { width: 100%; }
+.orderbox-hint { margin: 10px 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--ink-3); }
+.orderbox-steps { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 0.85rem; line-height: 1.5; color: var(--ink-2); }
+.orderbox-note { margin: 14px 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--ink-3); }
+.orderbox-note a { color: var(--teal-dark); }
+.seals {
+  list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border); border-radius: 8px; background: var(--kraft-tint); overflow: hidden;
+}
+.seal {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 0; padding: 10px 4px; text-align: center;
+  font-family: var(--font-heading); font-size: 0.64rem; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2);
+}
+.seal + .seal { border-left: 1px solid var(--border); }
+.seal svg { color: var(--teal); flex: none; }
+.seal span { display: block; min-width: 0; overflow-wrap: anywhere; }
+.seal b { display: block; font-weight: 800; color: var(--heading); }
+.paybadge {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--ink-2);
+}
+.paybadge-pp, .paybadge-cards { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.paybadge-pp b { color: var(--heading); }
+.paybadge-logos { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.paybadge-logos img { display: block; width: 40px; height: 25px; border-radius: 3px; }
+.formseals { margin-top: 12px; }
+.formseals .seals { margin-top: 0; }
+.formseals .seal { padding: 8px 4px; font-size: 0.6rem; letter-spacing: 0.04em; }
+.formseals .seal svg { width: 20px; height: 20px; }
+.formseals .paybadge { margin-top: 10px; padding-top: 10px; font-size: 0.78rem; gap: 6px 12px; }
+.formseals .paybadge-logos img { width: 36px; height: 23px; }
+.qq .formseals { margin-bottom: 4px; }
+.accepts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+.accepts-label { margin: 0; font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.accepts-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.accepts-logos li { margin: 0; }
+.accepts-logos img { display: block; width: 40px; height: 25px; border-radius: 3px; }
+.accepts-pp { display: inline-flex; align-items: center; gap: 5px; height: 25px; padding: 0 8px; background: #fff; border-radius: 3px; color: #003087; font-family: var(--font-heading); font-weight: 800; font-size: 0.78rem; }
+
+.checkout-head { padding: 34px 0 10px; }
+.checkout-head h1 { margin: 6px 0 10px; }
+.checkout-head .lede { max-width: 60ch; font-size: 1rem; line-height: 1.65; color: var(--ink-2); margin: 0; }
+.checkout { display: grid; gap: 22px; align-items: start; padding-bottom: 50px; }
+@media (min-width: 900px) {
+  .checkout { grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr); gap: 30px; }
+  .checkout-side { position: sticky; top: 96px; }
+}
+.checkout-main { display: grid; gap: 20px; min-width: 0; }
+.checkout-side { min-width: 0; }
+.ck-card { min-width: 0; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--teal); border-radius: 14px; padding: 22px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.06); }
+.ck-head { margin-bottom: 16px; padding-left: 14px; border-left: 3px solid; border-image: linear-gradient(var(--teal), var(--green)) 1; }
+.ck-head .eyebrow { margin: 0 0 4px; font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.ck-head h2 { color: var(--teal); font-size: 1.25rem; line-height: 1.2; margin: 0 0 5px; font-family: var(--font-heading); }
+.ck-head p:not(.eyebrow) { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--ink-2); }
+.ck-card .field label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+.ck-card .field-hint { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--ink-3); }
+.ck-card .field-hint a { color: var(--teal-dark); }
+.ck-fieldset { margin: 0; }
+.ck-legend { display: block; width: 100%; float: left; padding: 0; font-size: inherit; margin-bottom: 16px; }
+.ck-legend + * { clear: both; }
+.pay-choice { display: grid; gap: 8px; }
+.pay-choice label {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 13px 14px;
+  border: 1px solid var(--border-strong); border-radius: 8px; background: #fff; cursor: pointer; margin: 0;
+}
+.pay-choice label:has(input:checked) { border-color: var(--teal); background: var(--sage-tint); }
+.pay-choice label[data-off] { opacity: 0.5; cursor: not-allowed; }
+.pay-choice input { margin: 4px 0 0; width: 18px; height: 18px; min-height: 0; accent-color: var(--teal); }
+.pay-choice strong { display: block; font-family: var(--font-heading); font-size: 0.92rem; color: var(--heading); }
+.pay-choice small { display: block; color: var(--ink-2); font-size: 0.82rem; line-height: 1.45; margin-top: 2px; }
+.olines, .osum { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.olines td { padding: 12px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.olines a { font-weight: 700; color: var(--heading); }
+.olines .r, .osum .r { text-align: right; white-space: nowrap; padding-left: 12px; }
+.olines-unit { display: block; font-size: 0.78rem; color: var(--ink-3); }
+.olines-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 7px; }
+.olines-ctl select { width: auto; min-height: 40px; padding: 6px 2.2rem 6px 10px; font-size: 0.9rem; }
+.olines-rm { background: none; border: 0; padding: 0; min-height: 0; color: var(--err); font: inherit; font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
+.olines-empty { color: var(--ink-2); }
+.olines-empty a { color: var(--teal-dark); }
+.osum { margin-top: 6px; }
+.osum td, .osum th { padding: 9px 0; text-align: left; font-weight: 400; }
+.osum-note { white-space: normal; font-size: 0.82rem; color: var(--ink-2); }
+.osum tr:last-child th, .osum tr:last-child td { border-top: 2px solid var(--heading); font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; padding-top: 12px; }
+.checkout-side .seals { margin-top: 14px; }
+.checkout-side .btn { margin-top: 14px; }
+.checkout-side .orderbox-note { margin-top: 14px; }
+.order-ref-wrap { margin: 22px auto 0; max-width: 56ch; }
+.order-ref-label { display: block; font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 8px; }
+.order-ref { display: inline-block; font-family: var(--font-heading); font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 800; letter-spacing: 0.03em; padding: 10px 18px; border: 2px solid var(--teal); border-radius: 8px; background: #fff; color: var(--heading); max-width: 100%; overflow-wrap: anywhere; }
+/* The global table rule sets a 460px minimum for spec sheets; the order summary must fit a phone card. */
+.olines, .osum { min-width: 0; table-layout: auto; margin: 0; }
+.olines td, .osum td, .osum th { border-left: 0; border-right: 0; border-top: 0; background: none; padding-inline: 0; }
+.osum tr:first-child td { border-top: 0; }
+.ck-legend { padding-left: 14px; }

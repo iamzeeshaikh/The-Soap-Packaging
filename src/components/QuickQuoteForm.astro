@@ -2,6 +2,7 @@
 import FileField from './FileField.astro';
 import Icon from './Icon.astro';
 import site from '@data/site.json';
+import FormSeals from './FormSeals.astro';
 
 /**
  * The short form: five fields, above the fold. It is deliberately the only
@@ -103,6 +104,7 @@ const uid = id;
       Send My Request <Icon name="chevron-down" size="12" class="btn-arrow" />
     </button>
     <p class="form-status" role="status" aria-live="polite"></p>
+    <FormSeals />
 
     <ul class="form-chips">
       <li><Icon name="check" size="11" /> Dieline supplied</li>

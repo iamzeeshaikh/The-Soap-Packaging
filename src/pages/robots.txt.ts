@@ -11,8 +11,7 @@ export const GET: APIRoute = () => {
   const body = `User-agent: *
 Allow: /
 
-# Endpoints and pages with no search value
-Disallow: /api/
+# Pages with no search value
 Disallow: /thank-you/
 Disallow: /category/
 

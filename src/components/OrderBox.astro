@@ -1,0 +1,55 @@
+---
+/** Product-page order box. One starting price for every product: $0.30 per
+ *  piece (site.json priceFrom, the same figure as the Offer and the Merchant
+ *  feed), in runs of 100, delivered within the US and to Canada, the UK and
+ *  Europe. "Add to order" keeps the line in localStorage
+ *  (public/scripts/order.js) and opens /checkout/, where the delivery address
+ *  and payment method are taken; without JavaScript the form still lands on
+ *  /checkout/?add=<slug>&qty=<n>. No pack total is shown here; the real bill is
+ *  on /checkout/. */
+import { UNIT_PRICE, UNIT_PRICE_TEXT, PACK_QTY, MAX_QTY, QUANTITIES, PAYMENT_LINE } from '../lib/order';
+import PayBadge from './PayBadge.astro';
+import TrustSeals from './TrustSeals.astro';
+interface Props { product: string; slug: string; }
+const { product, slug } = Astro.props;
+const formId = `order-${slug}`;
+---
+<div class="orderbox" id="order">
+  <p class="orderbox-eyebrow">Order online</p>
+  <h2 class="orderbox-h" id={`${formId}-heading`}>Order {product.toLowerCase()}</h2>
+  <p class="orderbox-from"><strong>Starting from {UNIT_PRICE_TEXT} per piece</strong></p>
+  <p class="orderbox-sub">
+    Printed with your artwork, in runs of {PACK_QTY}. Delivered within the United States, and to
+    Canada, the United Kingdom and Europe.
+  </p>
+  <form method="get" action="/checkout/" data-order-box data-slug={slug} data-unit={UNIT_PRICE}
+    aria-labelledby={`${formId}-heading`}>
+    <input type="hidden" name="add" value={slug} />
+    <div class="field">
+      <label for={`${formId}-quantity`}>Quantity</label>
+      <select id={`${formId}-quantity`} name="qty" required data-order-qty>
+        {QUANTITIES.map((qty) => (
+          <option value={qty} selected={qty === 500}>{qty.toLocaleString('en-US')} pieces</option>
+        ))}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block" data-order-add>Add to order</button>
+    <p class="orderbox-hint">Review your order and add the delivery address on the next page. No payment is taken online.</p>
+    <TrustSeals class="seals-box" />
+    <PayBadge />
+    <ol class="orderbox-steps">
+      <li>Add the packaging you need, then check out with your delivery address.</li>
+      <li>We email a free digital proof with the dieline. Nothing prints before you approve it.</li>
+      <li>{PAYMENT_LINE}</li>
+      <li>Shipping and the production time are quoted with the proof, before anything is charged.</li>
+    </ol>
+    <p class="orderbox-note">
+      See our <a href="/shipping-information/">shipping information</a> and
+      <a href="/refund_returns/">refund and returns policy</a>: defects and work that does not match
+      the approved proof are put right, raised within ten days of delivery. More than
+      {MAX_QTY.toLocaleString('en-US')} pieces, or a bar size we need to measure first?
+      <a href="#buybox-quote">Get a custom quote</a> below.
+    </p>
+  </form>
+</div>
+<script src="/scripts/order.js" defer is:inline></script>

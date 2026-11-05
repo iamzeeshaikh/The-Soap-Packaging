@@ -1,0 +1,143 @@
+---
+/** Landing page after /api/order/ accepts an order. The order number and the
+ *  chosen payment method arrive in the query string; the office and the buyer
+ *  both already have the email. Noindex and absent from the sitemap. */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/Icon.astro';
+import site from '@data/site.json';
+import { PAYMENT_METHODS } from '../lib/order';
+
+const pay = Object.fromEntries(PAYMENT_METHODS.map((method) => [method.id, method.detail]));
+
+const steps = [
+  {
+    icon: 'check',
+    title: 'We check the artwork and send a free digital proof',
+    body: 'With the dieline. If a dimension or a file is missing we ask for it first, rather than proofing around it.',
+  },
+  {
+    icon: 'palette',
+    title: 'You approve the proof, or ask for changes',
+    body: 'Nothing prints before you approve it. Shipping and the production time are quoted with the proof, before anything is charged.',
+  },
+  {
+    icon: 'comments-dollar',
+    title: 'Payment',
+    body: pay.paypal,
+    pay: true,
+  },
+  {
+    icon: 'box-open',
+    title: 'Production and delivery',
+    body: 'Your packaging ships flat. Inspect it on arrival and raise any defect claim within ten days of delivery, as set out in our refund and returns policy.',
+  },
+];
+---
+
+<BaseLayout
+  title="Order Received | The Soap Packaging"
+  description="Your custom soap packaging order has reached The Soap Packaging. We email a free digital proof before anything is printed."
+  noindex={true}
+  pageType="order-confirmed"
+  stickyCta={false}
+>
+  <section class="ty-hero">
+    <div class="container">
+      <span class="ty-tick" aria-hidden="true"><Icon name="check" size="34" /></span>
+      <h1>Thank you, your order is in</h1>
+      <p class="ty-lede">
+        Your order is with our production team and a copy is on its way to your inbox. Keep the order
+        number below for any question about it.
+      </p>
+      <p class="order-ref-wrap" data-ref hidden>
+        <span class="order-ref-label">Your order number</span>
+        <strong class="order-ref" data-ref-value></strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight container">
+    <div class="section-head center">
+      <p class="eyebrow">What happens next</p>
+      <h2 class="mt-0">Four things, in this order</h2>
+    </div>
+    <ol class="ty-steps">
+      {
+        steps.map((s, i) => (
+          <li class="ty-step">
+            <span class="ty-step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ty-step-i" aria-hidden="true"><Icon name={s.icon} size="20" /></span>
+            <h3>{s.title}</h3>
+            <p {...(s.pay ? { 'data-pay': '' } : {})}>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="ty-back">
+      Questions? Call <a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a> or email
+      <a href={`mailto:${site.email}`}>{site.email}</a> and quote your order number. Our
+      <a href="/shipping-information/">shipping information</a> and
+      <a href="/refund_returns/">refund and returns policy</a> cover the details.
+    </p>
+    <p class="ty-actions">
+      <a class="btn btn-primary" href="/shop/">Browse all products</a>
+      <a class="btn btn-secondary" href="/how-to-prepare-artwork-for-custom-soap-boxes/">Preparing artwork</a>
+    </p>
+  </section>
+  <script is:inline define:vars={{ pay }}>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var ref = params.get('ref');
+      var method = params.get('pay');
+      if (ref && /^[A-Z0-9-]{6,32}$/.test(ref)) {
+        var holder = document.querySelector('[data-ref]');
+        holder.querySelector('[data-ref-value]').textContent = ref;
+        holder.hidden = false;
+      }
+      if (method && pay[method]) document.querySelector('[data-pay]').textContent = pay[method];
+      try { localStorage.removeItem('tsp-cart'); } catch (error) { /* ignore */ }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .ty-hero {
+    position: relative; overflow: hidden; text-align: center;
+    padding: 54px 0 46px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .ty-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(55% 80% at 50% 0%, rgb(97 206 112 / 0.16) 0%, transparent 62%),
+      radial-gradient(45% 70% at 85% 100%, rgb(0 172 193 / 0.12) 0%, transparent 60%);
+  }
+  .ty-hero > .container { position: relative; }
+  .ty-tick {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 72px; height: 72px; border-radius: 50%; margin-bottom: 18px;
+    color: #fff; background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    box-shadow: 0 8px 24px rgb(97 206 112 / 0.42);
+  }
+  .ty-hero h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.3rem); }
+  .ty-lede { max-width: 56ch; margin: 0 auto; font-size: 1.02rem; color: var(--ink); line-height: 1.65; }
+  .ty-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+    gap: 20px; list-style: none; margin: 0; padding: 0;
+  }
+  .ty-step {
+    position: relative; margin: 0; padding: 26px 22px 22px;
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  }
+  .ty-step-n { font-family: var(--font-heading); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--teal); }
+  .ty-step-i {
+    display: flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 12px; margin: 10px 0 14px;
+    background: rgb(0 172 193 / 0.1); color: var(--teal-dark);
+  }
+  .ty-step h3 { font-size: 1.05rem; margin: 0 0 8px; }
+  .ty-step p { margin: 0; font-size: 0.9rem; color: var(--ink-2); line-height: 1.65; }
+  .ty-back { text-align: center; margin: 26px auto 0; max-width: 60ch; font-size: 0.92rem; color: var(--ink-2); line-height: 1.65; }
+  .ty-back a { color: var(--teal-dark); }
+  .ty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px 0 10px; }
+</style>
