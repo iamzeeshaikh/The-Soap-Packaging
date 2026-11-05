@@ -37,6 +37,6 @@
   },
   {
     "q": "What do you need from me to quote accurately?",
-    "a": "<ul><li>Bar dimensions from a cured bar</li><li>A quantity, or a range of two or three</li><li>The style, or a description of how you sell the product</li><li>Board preference and color count, or the artwork itself</li><li>Your delivery ZIP or postal code, since shipping is quoted on weight and destination</li></ul>"
+    "a": "<ul><li>Bar dimensions from a cured bar</li><li>A quantity, or a range of two or three</li><li>The style, or a description of how you sell the product</li><li>Board preference and color count, or the artwork itself</li><li>Your delivery ZIP or postal code. Shipping is free to the US, Canada, the UK and Europe, but the address sets the delivery date</li></ul>"
   }
 ]

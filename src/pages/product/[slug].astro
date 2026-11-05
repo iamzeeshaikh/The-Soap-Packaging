@@ -11,7 +11,7 @@ import FullQuoteForm from '@components/FullQuoteForm.astro';
 import PackagingConfigurator from '@components/PackagingConfigurator.astro';
 import FormScript from '@components/FormScript.astro';
 import OrderBox from '@components/OrderBox.astro';
-import { SHIP_COUNTRIES } from '../../lib/order';
+import { SHIP_COUNTRIES, SHIPPING_COST, HANDLING_DAYS, TRANSIT_DAYS } from '../../lib/order';
 import { products, productBySlug, type Product } from '@utils/data';
 import site from '@data/site.json';
 import gmcItems from '@data/gmc-items.json';
@@ -75,11 +75,17 @@ const offers = {
   availability: 'https://schema.org/InStock',
   itemCondition: 'https://schema.org/NewCondition',
   priceValidUntil: '2027-12-31',
-  // Only the countries /shipping-information/ and the checkout cover (US, CA, GB + 12 EU),
-  // and no shippingRate: the site quotes shipping per job and promises no free shipping.
+  // Free shipping to exactly the countries /shipping-information/, the checkout and
+  // Merchant Center 5310455149 cover (US, CA, GB + 12 EU): $0, 5–7 + 5–7 business days.
   shippingDetails: SHIP_COUNTRIES.map(({ code }) => ({
     '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: SHIPPING_COST, currency: 'USD' },
     shippingDestination: { '@type': 'DefinedRegion', addressCountry: code },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: HANDLING_DAYS.min, maxValue: HANDLING_DAYS.max, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: TRANSIT_DAYS.min, maxValue: TRANSIT_DAYS.max, unitCode: 'DAY' },
+    },
   })),
   hasMerchantReturnPolicy: {
     '@type': 'MerchantReturnPolicy',

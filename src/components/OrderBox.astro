@@ -7,7 +7,7 @@
  *  and payment method are taken; without JavaScript the form still lands on
  *  /checkout/?add=<slug>&qty=<n>. No pack total is shown here; the real bill is
  *  on /checkout/. */
-import { UNIT_PRICE, UNIT_PRICE_TEXT, PACK_QTY, MAX_QTY, QUANTITIES, PAYMENT_LINE } from '../lib/order';
+import { UNIT_PRICE, UNIT_PRICE_TEXT, PACK_QTY, MAX_QTY, QUANTITIES, PAYMENT_LINE, FREE_SHIPPING_LINE } from '../lib/order';
 import PayBadge from './PayBadge.astro';
 import TrustSeals from './TrustSeals.astro';
 interface Props { product: string; slug: string; }
@@ -41,7 +41,7 @@ const formId = `order-${slug}`;
       <li>Add the packaging you need, then check out with your delivery address.</li>
       <li>We email a free digital proof with the dieline. Nothing prints before you approve it.</li>
       <li>{PAYMENT_LINE}</li>
-      <li>Shipping and the production time are quoted with the proof, before anything is charged.</li>
+      <li>{FREE_SHIPPING_LINE}</li>
     </ol>
     <p class="orderbox-note">
       See our <a href="/shipping-information/">shipping information</a> and

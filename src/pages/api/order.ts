@@ -10,7 +10,7 @@ import { productBySlug } from '@utils/data';
 import { sendMail, smtpConfigured } from '../../lib/mail';
 import site from '@data/site.json';
 import {
-  UNIT_PRICE, ORDER_PREFIX, normalizeQty, lineTotal, money, SHIP_COUNTRIES, COD_COUNTRIES, PAYMENT_METHODS,
+  UNIT_PRICE, ORDER_PREFIX, normalizeQty, lineTotal, money, SHIP_COUNTRIES, COD_COUNTRIES, PAYMENT_METHODS, FREE_SHIPPING_LINE,
 } from '../../lib/order';
 
 const SITE = { name: site.name, domain: 'thesoappackaging.com', origin: site.url, email: site.email, phone: site.phone };
@@ -151,11 +151,11 @@ export const POST: APIRoute = async ({ request }) => {
   const td = 'style="padding:7px 12px;border-bottom:1px solid #e5e5e5;font-family:Arial,sans-serif;font-size:14px"';
   const itemHtml = `<table style="border-collapse:collapse;max-width:760px">${lines
     .map((line) => `<tr><td ${td}><a href="${line.url}">${esc(line.name)}</a></td><td ${td}>${line.qty.toLocaleString('en-US')} pieces</td><td ${td} align="right">${money(line.total)}</td></tr>`)
-    .join('')}<tr><td ${td}>Shipping</td><td ${td}></td><td ${td} align="right">Quoted with the proof</td></tr><tr><th align="left" ${td}>Total (before shipping)</th><td ${td}></td><th ${td} align="right">${money(total)}</th></tr></table>`;
+    .join('')}<tr><td ${td}>Shipping</td><td ${td}></td><td ${td} align="right">Free</td></tr><tr><th align="left" ${td}>Total</th><td ${td}></td><th ${td} align="right">${money(total)}</th></tr></table>`;
 
   const officeText = [
     `PAYMENT: ${payLine}`, spamLine, `Order ${ref}`, '', itemText,
-    `Total: ${money(total)} for ${pieces.toLocaleString('en-US')} pieces at ${money(UNIT_PRICE)} per piece, shipping to be quoted with the proof`, '',
+    `Total: ${money(total)} for ${pieces.toLocaleString('en-US')} pieces at ${money(UNIT_PRICE)} per piece, shipping free`, '',
     `Name: ${v.name}`, v.company ? `Business: ${v.company}` : '', `Email: ${v.email}`, `Phone: ${v.phone}`,
     '', 'Ship to:', address, '',
     v.notes ? `Notes: ${v.notes}` : '', fileNote, attachments.length ? `Attached: ${attachments.map((file) => file.filename).join(', ')}` : 'No artwork attached.',
@@ -176,13 +176,13 @@ ${fileNote ? `<p style="color:#a32d1f">${esc(fileNote)}</p>` : ''}
 
   const steps = [
     'We check your artwork and email a free digital proof with the dieline. If a dimension or a file is missing we ask for it first.',
-    'You approve the proof or ask for changes. Nothing prints before you approve. Shipping and the production time are quoted with the proof, before anything is charged.',
+    'You approve the proof or ask for changes. Nothing prints before you approve. ' + FREE_SHIPPING_LINE,
     method.detail,
     `Your packaging ships flat to ${country.name}. Inspect it on arrival and raise any defect claim within ten days of delivery.`,
   ];
   const buyerText = [
-    `Hi ${v.name},`, '', `Thank you for your order ${ref} with ${SITE.name}.`, '', itemText, 'Shipping: quoted with your proof',
-    `Total before shipping: ${money(total)}`, `Payment: ${method.name}`, '', 'What happens next:',
+    `Hi ${v.name},`, '', `Thank you for your order ${ref} with ${SITE.name}.`, '', itemText, 'Shipping: Free',
+    `Total: ${money(total)}`, `Payment: ${method.name}`, '', 'What happens next:',
     ...steps.map((step, index) => `${index + 1}. ${step}`), '', 'Ship to:', address, '',
     `Questions? Call ${SITE.phone} or reply to this email and quote your order number.`, SITE.name,
   ].join('\n');

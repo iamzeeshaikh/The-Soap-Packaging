@@ -5,7 +5,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Icon from '@components/Icon.astro';
 import site from '@data/site.json';
-import { PAYMENT_METHODS } from '../lib/order';
+import { PAYMENT_METHODS, FREE_SHIPPING_LINE } from '../lib/order';
 
 const pay = Object.fromEntries(PAYMENT_METHODS.map((method) => [method.id, method.detail]));
 
@@ -18,7 +18,7 @@ const steps = [
   {
     icon: 'palette',
     title: 'You approve the proof, or ask for changes',
-    body: 'Nothing prints before you approve it. Shipping and the production time are quoted with the proof, before anything is charged.',
+    body: 'Nothing prints before you approve it. ' + FREE_SHIPPING_LINE,
   },
   {
     icon: 'comments-dollar',

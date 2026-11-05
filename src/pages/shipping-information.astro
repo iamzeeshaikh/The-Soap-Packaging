@@ -11,7 +11,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shipping information' }];
 
 <BaseLayout
   title="Shipping Information for Custom Soap Packaging"
-  description="How custom soap packaging orders are shipped, what affects delivery time, how boxes arrive, and what to do if a shipment is damaged."
+  description="Free shipping on custom soap packaging to the US, Canada, the UK and Europe: delivery times, how boxes arrive, and what to do if a shipment is damaged."
   schema={[breadcrumbSchema(crumbs, site.url)]}
   pageType="policy"
 >
@@ -20,22 +20,24 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shipping information' }];
   <article class="container-narrow page-head prose">
     <h1>Shipping Information</h1>
     <p class="lede">
-      Custom packaging is manufactured to order, so shipping is quoted per job rather than set by a
-      flat rate table. This page explains what determines the cost and the timing, and what to do
-      if something arrives damaged.
+      Shipping is free on every order to the United States, Canada, the United Kingdom and Europe.
+      This page explains the delivery times, how the packaging arrives, and what to do if something
+      arrives damaged.
     </p>
 
-    <h2>How your order is quoted</h2>
+    <h2>Free shipping and delivery times</h2>
     <p>
-      Shipping is calculated from the finished weight and volume of the run and the delivery
-      address, and it is included in the quote we send you rather than added at a later stage. That
-      is why we ask for a ZIP or postal code on the quote form — without it any shipping figure is
-      a guess.
+      Shipping is free to the United States, Canada, the United Kingdom, Ireland, France, Germany,
+      the Netherlands, Spain, Italy, Switzerland, Denmark, Sweden, Norway, Finland and Poland.
+      Nothing is added for shipping at checkout or on your invoice.
     </p>
+    <ul>
+      <li><strong>Handling and production:</strong> 5–7 business days after you approve your digital proof.</li>
+      <li><strong>Transit:</strong> 5–7 business days from dispatch to your door.</li>
+    </ul>
     <p>
-      Most of our work is delivered within the United States. We also quote for Canada, the United
-      Kingdom and Europe. Duties and import taxes on shipments outside the US are the buyer's
-      responsibility unless your quote states otherwise in writing.
+      Most of our work is delivered within the United States. Duties and import taxes on shipments
+      outside the US are the buyer's responsibility unless your quote states otherwise.
     </p>
 
     <h2>How the packaging arrives</h2>
@@ -49,7 +51,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shipping information' }];
       </li>
       <li>
         <strong>Rigid gift boxes</strong> arrive assembled, because their construction does not
-        fold flat. They take more volume in transit and that is reflected in the shipping quote.
+        fold flat. They take more volume in transit, and shipping is still free.
       </li>
       <li>
         <strong>Labels</strong> ship on rolls or in sheets. Tell us which your applicator needs.
@@ -58,9 +60,9 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shipping information' }];
 
     <h2>What affects the timeline</h2>
     <p>
-      Production time is quoted per order, because it depends on the construction, the finishing
-      and the press schedule at the time you approve. We do not publish a universal turnaround
-      figure, because one that held for a plain kraft sleeve would be wrong for a foiled rigid box.
+      Handling and production take 5–7 business days, counted from the day you approve your digital
+      proof, and transit takes a further 5–7 business days. Nothing is made before that approval,
+      so the start date depends on you as much as on us.
     </p>
     <p>The parts of the timeline you control are:</p>
     <ol>
@@ -104,7 +106,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Shipping information' }];
     </p>
   </article>
 
-  <FullQuoteForm sourcePage={url} heading="Ask for a delivered price" />
+  <FullQuoteForm sourcePage={url} heading="Ask about your order" />
   <FormScript />
 </BaseLayout>
 

@@ -6,9 +6,10 @@
  *
  * Facts as the site states them: from $0.30 per piece (site.json priceFrom, the
  * live Offer price), sold in runs of 100 up to 5,000 per design online. The
- * shipping page says most work is delivered within the United States and we
- * also quote for Canada, the United Kingdom and Europe, with shipping and the
- * production time quoted per job. Nothing is printed or paid before the free
+ * shipping page says shipping is free to the United States, Canada, the United
+ * Kingdom and Europe (the 15 countries below, the same list Merchant Center
+ * 5310455149 ships to at $0), with 5–7 business days handling and 5–7 business
+ * days in transit. Nothing is printed or paid before the free
  * digital proof is approved. Payment is a PayPal invoice or a bank transfer
  * invoice sent after approval, or cash on delivery for US and Canadian
  * addresses. Defect claims are raised within ten days of delivery
@@ -59,10 +60,17 @@ export const SHIP_COUNTRIES: ShipCountry[] = [
   { code: 'FI', name: 'Finland' },
   { code: 'PL', name: 'Poland' },
 ];
-export const SHIP_LINE = 'Delivered within the United States, and to Canada, the United Kingdom and Europe';
-/** /shipping-information/: shipping and production time are quoted per job. */
+export const SHIP_LINE = 'Free shipping to the United States, Canada, the United Kingdom and Europe';
+/** Free shipping to every SHIP_COUNTRIES entry: never add a shipping charge anywhere. */
+export const SHIPPING_COST = 0;
+/** Business days, as on /shipping-information/ and in Merchant Center. */
+export const HANDLING_DAYS = { min: 5, max: 7 };
+export const TRANSIT_DAYS = { min: 5, max: 7 };
+export const FREE_SHIPPING_LINE =
+  'Shipping is free to the US, Canada, the UK and Europe. Production takes 5–7 business days after you approve your proof, and delivery takes a further 5–7 business days.';
+/** /shipping-information/: free shipping, 5–7 days handling + 5–7 days transit. */
 export const DELIVERY_LINE =
-  'Shipping is quoted per job from the finished weight and your delivery address, and the production time with it, both before anything is charged. Duties and import taxes outside the US are the buyer’s responsibility.';
+  FREE_SHIPPING_LINE + ' Duties and import taxes outside the US are the buyer’s responsibility.';
 
 export type PaymentMethod = { id: 'paypal' | 'bank' | 'cod'; name: string; detail: string };
 export const PAYMENT_METHODS: PaymentMethod[] = [
