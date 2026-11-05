@@ -11,6 +11,7 @@ import FullQuoteForm from '@components/FullQuoteForm.astro';
 import PackagingConfigurator from '@components/PackagingConfigurator.astro';
 import FormScript from '@components/FormScript.astro';
 import OrderBox from '@components/OrderBox.astro';
+import { SHIP_COUNTRIES } from '../../lib/order';
 import { products, productBySlug, type Product } from '@utils/data';
 import site from '@data/site.json';
 import gmcItems from '@data/gmc-items.json';
@@ -74,10 +75,11 @@ const offers = {
   availability: 'https://schema.org/InStock',
   itemCondition: 'https://schema.org/NewCondition',
   priceValidUntil: '2027-12-31',
-  shippingDetails: RETURN_COUNTRIES.map((country) => ({
+  // Only the countries /shipping-information/ and the checkout cover (US, CA, GB + 12 EU),
+  // and no shippingRate: the site quotes shipping per job and promises no free shipping.
+  shippingDetails: SHIP_COUNTRIES.map(({ code }) => ({
     '@type': 'OfferShippingDetails',
-    shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
-    shippingDestination: { '@type': 'DefinedRegion', addressCountry: country },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: code },
   })),
   hasMerchantReturnPolicy: {
     '@type': 'MerchantReturnPolicy',
