@@ -62,10 +62,9 @@ const crumbs = [
 const gmc = gmcItems.find((i) => i.link === abs);
 const gmcPrice = gmc?.price ?? `${site.priceFrom} USD`;
 
-const RETURN_COUNTRIES = [
-  'US', 'AE', 'CH', 'DE', 'DK', 'ES', 'FI', 'FR', 'GB', 'IE', 'IT', 'NL',
-  'NO', 'PL', 'SE', 'CA', 'MX', 'PA', 'AU', 'NZ',
-];
+// Returns are accepted from exactly the countries we deliver to (the same 15 as
+// Merchant Center 5310455149's return policy), so both come from SHIP_COUNTRIES.
+const RETURN_COUNTRIES = SHIP_COUNTRIES.map(({ code }) => code);
 
 const offers = {
   '@type': 'Offer',
