@@ -7,8 +7,8 @@
  * Facts as the site states them: from $0.30 per piece (site.json priceFrom, the
  * live Offer price), sold in runs of 100 up to 5,000 per design online. The
  * shipping page says shipping is free to the United States, Canada, the United
- * Kingdom and Europe (the 15 countries below, the same list Merchant Center
- * 5310455149 ships to at $0), with 5–7 business days handling and 5–7 business
+ * Kingdom, Europe, Australia and New Zealand (the 17 countries below; AU and NZ
+ * added 2026-11-06 by owner decision), with 5–7 business days handling and 5–7 business
  * days in transit. Nothing is printed or paid before the free
  * digital proof is approved. Payment is a PayPal invoice or a bank transfer
  * invoice sent after approval, or cash on delivery for US and Canadian
@@ -42,7 +42,7 @@ export const normalizeQty = (raw: unknown) => {
 export const lineTotal = (qty: number) => Math.round(qty * UNIT_PRICE * 100) / 100;
 
 export type ShipCountry = { code: string; name: string };
-/** The countries /shipping-information/ promises: the US, Canada, the UK and Europe. */
+/** The countries /shipping-information/ promises: the US, Canada, the UK, Europe, Australia and New Zealand. */
 export const SHIP_COUNTRIES: ShipCountry[] = [
   { code: 'US', name: 'United States' },
   { code: 'CA', name: 'Canada' },
@@ -59,15 +59,17 @@ export const SHIP_COUNTRIES: ShipCountry[] = [
   { code: 'NO', name: 'Norway' },
   { code: 'FI', name: 'Finland' },
   { code: 'PL', name: 'Poland' },
+  { code: 'AU', name: 'Australia' },
+  { code: 'NZ', name: 'New Zealand' },
 ];
-export const SHIP_LINE = 'Free shipping to the United States, Canada, the United Kingdom and Europe';
+export const SHIP_LINE = 'Free shipping to the United States, Canada, the United Kingdom, Europe, Australia and New Zealand';
 /** Free shipping to every SHIP_COUNTRIES entry: never add a shipping charge anywhere. */
 export const SHIPPING_COST = 0;
 /** Business days, as on /shipping-information/ and in Merchant Center. */
 export const HANDLING_DAYS = { min: 5, max: 7 };
 export const TRANSIT_DAYS = { min: 5, max: 7 };
 export const FREE_SHIPPING_LINE =
-  'Shipping is free to the US, Canada, the UK and Europe. Production takes 5–7 business days after you approve your proof, and delivery takes a further 5–7 business days.';
+  'Shipping is free to the US, Canada, the UK, Europe, Australia and New Zealand. Production takes 5–7 business days after you approve your proof, and delivery takes a further 5–7 business days.';
 /** /shipping-information/: free shipping, 5–7 days handling + 5–7 days transit. */
 export const DELIVERY_LINE =
   FREE_SHIPPING_LINE + ' Duties and import taxes outside the US are the buyer’s responsibility.';

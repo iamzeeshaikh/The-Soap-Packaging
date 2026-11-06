@@ -91,7 +91,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (!v.phone) return fail('Please add a phone number.', 422);
   if (!v.address1 || !v.city || !v.postal) return fail('Please fill in the delivery address.', 422);
   const country = SHIP_COUNTRIES.find((entry) => entry.code === v.country);
-  if (!country) return fail('Online orders ship within the United States and to Canada, the United Kingdom and Europe. Send a quote request for other countries.', 422);
+  if (!country) return fail('Online orders ship within the United States and to Canada, the United Kingdom, Europe, Australia and New Zealand. Send a quote request for other countries.', 422);
   const method = PAYMENT_METHODS.find((entry) => entry.id === v.payment) ?? PAYMENT_METHODS[0];
   if (method.id === 'cod' && !COD_COUNTRIES.includes(country.code)) {
     return fail('Cash on delivery is available for addresses in the United States and Canada. Choose PayPal invoice or bank transfer.', 422);

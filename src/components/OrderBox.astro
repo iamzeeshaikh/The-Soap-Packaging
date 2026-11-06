@@ -1,7 +1,7 @@
 ---
 /** Product-page order box. One starting price for every product: $0.30 per
  *  piece (site.json priceFrom, the same figure as the Offer and the Merchant
- *  feed), in runs of 100, delivered within the US and to Canada, the UK and
+ *  feed), in runs of 100, delivered within the US and to Canada, the UK, Australia, New Zealand and
  *  Europe. "Add to order" keeps the line in localStorage
  *  (public/scripts/order.js) and opens /checkout/, where the delivery address
  *  and payment method are taken; without JavaScript the form still lands on
@@ -20,7 +20,7 @@ const formId = `order-${slug}`;
   <p class="orderbox-from"><strong>Starting from {UNIT_PRICE_TEXT} per piece</strong></p>
   <p class="orderbox-sub">
     Printed with your artwork, in runs of {PACK_QTY}. Delivered within the United States, and to
-    Canada, the United Kingdom and Europe.
+    Canada, the United Kingdom, Europe, Australia and New Zealand.
   </p>
   <form method="get" action="/checkout/" data-order-box data-slug={slug} data-unit={UNIT_PRICE}
     aria-labelledby={`${formId}-heading`}>

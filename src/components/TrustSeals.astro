@@ -3,7 +3,7 @@
  *  the order form run over HTTPS with payment on PayPal's own checkout, every
  *  order gets a free digital proof before anything prints, and we deliver to the
  *  markets named on /shipping-information/ with free shipping (owner decision
- *  2026-11-05, same 15 countries as Merchant Center). */
+ *  2026-11-05, AU + NZ added 2026-11-06: 17 countries). */
 interface Props { class?: string; }
 const { class: extra = '' } = Astro.props;
 ---
@@ -18,6 +18,6 @@ const { class: extra = '' } = Astro.props;
   </li>
   <li class="seal">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M1.5 5.5h12v11h-12zM13.5 9.5h4.5l3.5 3.5v3.5h-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg>
-    <span><b>Free Shipping</b> US, CA, UK &amp; EU</span>
+    <span><b>Free Shipping</b> US, CA, UK, EU, AU &amp; NZ</span>
   </li>
 </ul>

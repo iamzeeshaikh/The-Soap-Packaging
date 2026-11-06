@@ -75,7 +75,7 @@ const offers = {
   itemCondition: 'https://schema.org/NewCondition',
   priceValidUntil: '2027-12-31',
   // Free shipping to exactly the countries /shipping-information/, the checkout and
-  // Merchant Center 5310455149 cover (US, CA, GB + 12 EU): $0, 5–7 + 5–7 business days.
+  // Merchant Center 5310455149 cover (US, CA, GB, 12 European countries, AU, NZ): $0, 5–7 + 5–7 business days.
   shippingDetails: SHIP_COUNTRIES.map(({ code }) => ({
     '@type': 'OfferShippingDetails',
     shippingRate: { '@type': 'MonetaryAmount', value: SHIPPING_COST, currency: 'USD' },
