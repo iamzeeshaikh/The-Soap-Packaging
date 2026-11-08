@@ -20,7 +20,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Checkout' }];
 ---
 <BaseLayout
   title="Checkout | The Soap Packaging"
-  description={`Order custom soap packaging from ${UNIT_PRICE_TEXT} per piece in runs of ${PACK_QTY}, delivered within the US and to Canada, the UK, Europe, Australia and New Zealand. Pay by invoice after you approve your free proof, or cash on delivery in the US and Canada.`}
+  description={`Order custom soap packaging starting from ${UNIT_PRICE_TEXT} per piece, minimum order ${PACK_QTY}, delivered within the US and to Canada, the UK, Europe, Australia and New Zealand. Pay by invoice after you approve your free proof, or cash on delivery in the US and Canada.`}
   noindex={true}
   pageType="checkout"
   stickyCta={false}
@@ -31,7 +31,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Checkout' }];
       <p class="kicker">Checkout</p>
       <h1>Your order</h1>
       <p class="lede">
-        Every piece starts from {UNIT_PRICE_TEXT}, in runs of {PACK_QTY}, delivered within the United States and to
+        Every piece starts from {UNIT_PRICE_TEXT}, with a minimum order of {PACK_QTY}, delivered within the United States and to
         Canada, the United Kingdom, Europe, Australia and New Zealand. Nothing is printed or paid before you approve a free digital proof.
       </p>
     </header>

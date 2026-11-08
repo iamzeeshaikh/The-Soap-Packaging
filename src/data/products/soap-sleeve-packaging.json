@@ -112,7 +112,7 @@
   },
   {
    "q": "What is the smallest quantity you will run?",
-   "a": "<p>It is quoted per job rather than set as a fixed floor, because the die and setup are the same whether you order 200 or 2,000. Tell us the quantity you have in mind and we will tell you honestly whether it makes sense at that volume.</p>"
+   "a": "<p>The minimum order is 100 sleeves. Tell us the quantity you have in mind above that and we will tell you honestly whether a sleeve or a wrapper makes more sense at that volume.</p>"
   },
   {
    "q": "Do sleeves work on round soap?",

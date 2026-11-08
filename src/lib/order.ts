@@ -5,7 +5,7 @@
  * /api/order/, which re-prices every line from here and never trusts the browser.
  *
  * Facts as the site states them: from $0.30 per piece (site.json priceFrom, the
- * live Offer price), sold in runs of 100 up to 5,000 per design online. The
+ * live Offer price), minimum order 100, up to 5,000 per design online. The
  * shipping page says shipping is free to the United States, Canada, the United
  * Kingdom, Europe, Australia and New Zealand (the 17 countries below; AU and NZ
  * added 2026-11-06 by owner decision), with 5–7 business days handling and 5–7 business
