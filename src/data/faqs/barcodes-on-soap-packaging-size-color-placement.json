@@ -1,0 +1,50 @@
+[
+  {
+    "q": "Is a barcode legally required on soap sold in the United States?",
+    "a": "<p>No. A barcode is a commercial requirement set by retailers, distributors and marketplaces, not a labeling law. The copy the law does care about, such as identity, net weight and business details, is a separate matter and remains the seller's responsibility.</p>"
+  },
+  {
+    "q": "What is the difference between a UPC and a GTIN?",
+    "a": "<p>The GTIN is the number that identifies the product. The UPC is the pattern of bars that carries a twelve-digit GTIN so a scanner can read it. You license the number, and the symbol is drawn from it.</p>"
+  },
+  {
+    "q": "Will a UPC be accepted by stores outside the United States?",
+    "a": "<p>Usually. Most of the world prints a thirteen-digit EAN-13 symbol, and scanners built for one generally read the other. Ask the distributor or retailer in that market which symbol they want before artwork is finalized, because it changes the width of the code.</p>"
+  },
+  {
+    "q": "Can a QR code replace the UPC on a soap box?",
+    "a": "<p>Not at most registers today. A QR code is useful for sending a shopper to ingredients or a brand page, and it sits alongside the UPC, not in place of it. Keep the two apart on the pack so a cashier never has to guess which one to scan.</p>"
+  },
+  {
+    "q": "Do the digits under the bars have to be printed?",
+    "a": "<p>Yes. When a scan fails, the cashier keys those digits in by hand, so they are the fallback for the whole symbol. Leave them at the size the barcode file sets and do not restyle them in a brand typeface.</p>"
+  },
+  {
+    "q": "Do I need a new barcode number if I redesign the box?",
+    "a": "<p>Not for a change of artwork alone. A new number is needed when the product itself changes in a way a store or shopper must be able to tell apart, and a different declared net weight is the common case for soap. GS1 publishes the rules for when a number must change.</p>"
+  },
+  {
+    "q": "Do wholesale cases of soap need their own barcode?",
+    "a": "<p>Often, yes. A case of twelve bars is a different trade item from a single bar and carries its own number, usually printed as a larger symbol suited to corrugated board. Whether you need it depends on the distributor, so ask before the shipper cartons are ordered.</p>"
+  },
+  {
+    "q": "Can I cover a wrong barcode with a sticker?",
+    "a": "<p>Yes, and it is the standard rescue. Use an opaque white label large enough to hide the old bars completely, with the new code and its margins printed on it. A scanner that can see any part of the old symbol may read the wrong one.</p>"
+  },
+  {
+    "q": "Why does my barcode scan with a phone and fail in the shop?",
+    "a": "<p>A phone photographs the code and works out what it probably says. A register scanner measures reflected red light at speed and needs real contrast and clean bar edges. Low contrast, a cramped margin or a short symbol will pass the first test and fail the second.</p>"
+  },
+  {
+    "q": "Can a barcode be printed on a clear soap label?",
+    "a": "<p>Only with a solid white block printed behind the bars. On clear film the background becomes whatever is underneath, and a colored bar of soap is rarely light or even enough for a scanner. Ask for white ink under the code area when you order clear labels.</p>"
+  },
+  {
+    "q": "Does a bath bomb box follow the same barcode rules?",
+    "a": "<p>The same size, color and margin rules apply. Put the code on a flat panel of the carton and not on shrink film around the bomb, because wrinkles in the film distort the bars. Loose powder over the code also lowers contrast, which is one more reason to keep the symbol on the outside of the box.</p>"
+  },
+  {
+    "q": "How many barcode numbers does a soap range need?",
+    "a": "<p>One for every item a store has to tell apart. Count each scent in each size, then add one for every gift set or multi-pack sold as a unit. Brands that expect the range to grow usually find a block of numbers more practical than licensing them singly.</p>"
+  }
+]
