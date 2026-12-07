@@ -142,56 +142,39 @@ const allSchema = [...baseSchema, ...schema];
 
     {allSchema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
-    {/* Zendesk. The classic widget pulls ~430KB of JS, most of it never
-        executed, so it is held back until the visitor interacts or the main
-        thread has been idle for 6s — whichever comes first. */}
+    {/* Live chat. Held back until the visitor interacts or the page has been
+        idle for a while, so it never competes with the page's own resources. */}
     <script is:inline>
       (function () {
         var loaded = false;
         var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
         function cleanup() {
           events.forEach(function (ev) {
-            window.removeEventListener(ev, loadZendesk, { passive: true });
+            window.removeEventListener(ev, loadChat, { passive: true });
           });
         }
-        function loadZendesk() {
+        function loadChat() {
           if (loaded) return;
           loaded = true;
           cleanup();
-          window.$zopim ||
-            (function (d, s) {
-              var z = ($zopim = function (c) {
-                  z._.push(c);
-                }),
-                $ = (z.s = d.createElement(s)),
-                e = d.getElementsByTagName(s)[0];
-              z.set = function (o) {
-                z.set._.push(o);
-              };
-              z._ = [];
-              z.set._ = [];
-              $.async = !0;
-              $.setAttribute('charset', 'utf-8');
-              $.src = 'https://v2.zopim.com/?4h3lbyJihoT1mCOqDA0VoQOaVQE9qTOP';
-              z.t = +new Date();
-              $.type = 'text/javascript';
-              e.parentNode.insertBefore($, e);
-            })(document, 'script');
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://app.wizpack.work/widget.js?siteId=thesoappackaging-com';
+          (document.body || document.documentElement).appendChild(s);
         }
         events.forEach(function (ev) {
-          window.addEventListener(ev, loadZendesk, { passive: true, once: true });
+          window.addEventListener(ev, loadChat, { passive: true, once: true });
         });
 
-        // Fallback for visitors who never interact. The widget is ~1.4MB of
-        // third-party JavaScript, so it is not worth pushing onto a metered or
-        // slow connection, and the idle delay is long enough that it never
+        // Fallback for visitors who never interact. Not worth pushing onto a
+        // metered or slow connection, and the idle delay is long enough that it never
         // competes with the page's own resources.
         var conn = navigator.connection;
         var frugal = conn && (conn.saveData || /^([23]g|slow-2g)$/.test(conn.effectiveType || ''));
         if (!frugal) {
           addEventListener('load', function () {
             var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 1); };
-            setTimeout(function () { idle(loadZendesk); }, 15000);
+            setTimeout(function () { idle(loadChat); }, 15000);
           });
         }
       })();

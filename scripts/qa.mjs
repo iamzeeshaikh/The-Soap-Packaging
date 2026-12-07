@@ -167,6 +167,7 @@ const ALLOWED_HOSTS = new Set([
   'schema.org',
   'www.w3.org',
   'v2.zopim.com',
+  'app.wizpack.work',
   'www.googletagmanager.com',
   'www.google-analytics.com',
   'astro.build',
