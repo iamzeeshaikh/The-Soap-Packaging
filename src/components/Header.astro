@@ -26,6 +26,7 @@ const isCurrent = (url: string) => (url === '/' ? currentPath === '/' : currentP
     <span class="topbar-note hide-mobile">Custom soap packaging for handmade, artisan and private-label brands</span>
     <a href={`mailto:${site.email}`} data-track="email">{site.email}</a>
     <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>
+    <a href={`tel:+1${site.phoneAlt.replace(/-/g, '')}`} data-track="phone">{site.phoneAlt}</a>
   </div>
 </div>
 <header class="site-header" id="site-header">

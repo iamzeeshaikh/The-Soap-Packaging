@@ -67,11 +67,14 @@ const needs = [
   <section class="section container-narrow center">
     <h2>Would rather talk it through</h2>
     <p class="muted">
-      Some jobs are quicker to explain than to type. Both of these reach the same team.
+      Some jobs are quicker to explain than to type. All of these reach the same team.
     </p>
     <p class="contact-actions">
       <a class="btn btn-secondary" href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">
         <Icon name="phone" size="15" /> {site.phone}
+      </a>
+      <a class="btn btn-secondary" href={`tel:+1${site.phoneAlt.replace(/-/g, '')}`} data-track="phone">
+        <Icon name="phone" size="15" /> {site.phoneAlt}
       </a>
       <a class="btn btn-secondary" href={`mailto:${site.email}`} data-track="email">
         <Icon name="envelope" size="15" /> {site.email}
