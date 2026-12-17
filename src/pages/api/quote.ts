@@ -200,7 +200,7 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
     console.error('quote endpoint: SMTP env vars missing');
     return bad(
       503,
-      'The quote form is temporarily unavailable. Please email info@thesoappackaging.com or call 503-358-0443.',
+      'The quote form is temporarily unavailable. Please email info@thesoappackaging.com or call 980-460-5994.',
     );
   }
 
@@ -257,7 +257,7 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
     console.error('quote endpoint: sendMail failed', err);
     return bad(
       502,
-      'Your request could not be delivered. Please email info@thesoappackaging.com or call 503-358-0443.',
+      'Your request could not be delivered. Please email info@thesoappackaging.com or call 980-460-5994.',
     );
   }
 
@@ -282,7 +282,7 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
         `Thanks for your request — it has reached our quoting team and someone will come back to you with pricing and options.\n\n` +
         `Here is what you sent:\n\n${lines.filter((l) => !/^(IP|Lead context|Form|Submitted from|Submitted at)/.test(l)).join('\n')}\n\n` +
         `If anything above is wrong, just reply to this email.\n\n` +
-        `The Soap Packaging\ninfo@thesoappackaging.com · 503-358-0443\nhttps://thesoappackaging.com/`,
+        `The Soap Packaging\ninfo@thesoappackaging.com · 980-460-5994\nhttps://thesoappackaging.com/`,
       html:
         `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#2a2724;line-height:1.6;">` +
         `<p>Hi ${esc(name)},</p>` +
@@ -292,7 +292,7 @@ export const POST: APIRoute = async ({ request, clientAddress, url }) => {
         (message ? `<p style="font-weight:600;margin-bottom:6px;">Your message</p><p>${esc(message).replace(/\n/g, '<br>')}</p>` : '') +
         `<p>If anything above is wrong, just reply to this email.</p>` +
         `<p style="color:#5e5851;font-size:13px;">The Soap Packaging<br>` +
-        `<a href="mailto:info@thesoappackaging.com">info@thesoappackaging.com</a> · 503-358-0443<br>` +
+        `<a href="mailto:info@thesoappackaging.com">info@thesoappackaging.com</a> · 980-460-5994<br>` +
         `<a href="https://thesoappackaging.com/">thesoappackaging.com</a></p></div>`,
     });
   } catch (err) {

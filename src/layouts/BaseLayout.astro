@@ -40,7 +40,7 @@ const {
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageAbs = ogImage ? new URL(ogImage, site.url).href : new URL(site.logo, site.url).href;
 
-const waHref = `https://api.whatsapp.com/send/?phone=1${site.phone.replace(/-/g, '')}&text=${encodeURIComponent(
+const waHref = `https://api.whatsapp.com/send/?phone=1${site.whatsapp.replace(/-/g, '')}&text=${encodeURIComponent(
   `Hi ${site.name}, I would like a quote for custom soap packaging.`,
 )}&type=phone_number&app_absent=0`;
 

@@ -53,7 +53,7 @@ const routes = [
 
 <BaseLayout
   title="Contact The Soap Packaging | Quotes and Inquiries"
-  description="Reach The Soap Packaging in San Jose, CA for custom soap boxes, sleeves and labels. Call 503-358-0443 or send your bar size online."
+  description="Reach The Soap Packaging in San Jose, CA for custom soap boxes, sleeves and labels. Call 980-460-5994 or send your bar size online."
   schema={[breadcrumbSchema(crumbs, site.url), contactSchema, faqNode]}
   pageType="contact"
 >
@@ -74,8 +74,7 @@ const routes = [
           <span class="ci"><Icon name="phone" size="18" /></span>
           <span>
             <strong>Phone</strong>
-            <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a><br />
-            <a href={`tel:+1${site.phoneAlt.replace(/-/g, '')}`} data-track="phone">{site.phoneAlt}</a>
+            <a href={`tel:+1${site.phone.replace(/-/g, '')}`} data-track="phone">{site.phone}</a>
           </span>
         </li>
         <li>
@@ -89,8 +88,8 @@ const routes = [
           <span class="ci"><Icon name="whatsapp" size="18" /></span>
           <span>
             <strong>WhatsApp</strong>
-            <a href={`https://wa.me/1${site.phone.replace(/-/g, '')}`} rel="noopener" target="_blank" data-track="whatsapp">
-              Message {site.phone}
+            <a href={`https://wa.me/1${site.whatsapp.replace(/-/g, '')}`} rel="noopener" target="_blank" data-track="whatsapp">
+              Message {site.whatsapp}
             </a>
           </span>
         </li>

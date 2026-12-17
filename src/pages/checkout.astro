@@ -15,7 +15,7 @@ import {
 } from '../lib/order';
 
 const catalog = Object.fromEntries(products.map((product) => [product.slug, product.name]));
-const cfg = { catalog, unit: UNIT_PRICE, pack: PACK_QTY, max: MAX_QTY, cod: COD_COUNTRIES, phone: site.phone, email: site.email };
+const cfg = { catalog, unit: UNIT_PRICE, pack: PACK_QTY, max: MAX_QTY, cod: COD_COUNTRIES, phone: site.whatsapp, email: site.email };
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Checkout' }];
 ---
 <BaseLayout
