@@ -3,7 +3,7 @@
  "name": "Luxury Soap Packaging",
  "category": "custom-soap-boxes",
  "categoryName": "Custom Soap Boxes",
- "metaTitle": "Luxury Soap Packaging and Rigid Soap Boxes",
+ "metaTitle": "Luxury Soap Boxes and Packaging, Rigid or Foiled",
  "metaDescription": "Rigid and finished soap packaging for premium ranges — wrapped board, foil, emboss and soft-touch. Send your bar size for a quote.",
  "h1": "Luxury Soap Packaging",
  "primaryQuery": "luxury soap packaging",
@@ -45,6 +45,14 @@
   {
    "h": "How rigid boxes arrive, and what to do with them",
    "body": "<p>This is the part that surprises people. Folding cartons arrive flat and take almost no room. Rigid boxes are glued, assembled and three-dimensional when they leave the factory, so a thousand of them arrive as a thousand boxes.</p><p>That has three consequences worth planning for. Freight costs more, because you are shipping air. Storage needs real space, and it needs to be dry &mdash; grayboard takes up moisture and a damp store will warp lids so they no longer close properly. And the minimum sensible order quantity tends to be higher than for folding cartons, because the setup is more involved.</p><p>Collapsible rigid boxes exist and are worth asking about: they ship flat and are folded up with magnets or tabs at the point of packing. They cost a little more per unit and save a great deal on freight and storage, which usually makes them cheaper overall once the boxes have to travel any distance.</p>"
+  },
+  {
+   "h": "Luxury soap boxes compared: rigid, collapsible or carton",
+   "body": "<p>Three builds sit behind almost every luxury soap box. They can carry the same artwork and the same foil. What differs is how they feel, how they travel and how much room they take up before you use them.</p><div class=\"table-scroll\" style=\"margin-block:14px\"><table><caption>Three ways to build a luxury soap box</caption><thead><tr><th scope=\"col\">Build</th><th scope=\"col\">How it arrives</th><th scope=\"col\">Relative unit cost</th><th scope=\"col\">Pick it when</th></tr></thead><tbody><tr><th scope=\"row\">Two-piece rigid</th><td>Assembled</td><td>High</td><td>The box is kept, or it is a gift in its own right</td></tr><tr><th scope=\"row\">Collapsible rigid</th><td>Flat, folded up at packing</td><td>A little above standard rigid, less to ship and store</td><td>The boxes travel far or storage is tight</td></tr><tr><th scope=\"row\">24&nbsp;pt carton, laminated and foiled</th><td>Flat and glued</td><td>Closest to a standard carton</td><td>You sell single bars at a premium price</td></tr></tbody></table></div><p>If you cannot decide between the first and the third, price both on the same bar. A sample in the hand settles it faster than a photograph.</p>"
+  },
+  {
+   "h": "Scent inside a closed luxury box",
+   "body": "<p>A close-fitting lid cuts out light and slows the air moving over the bar, and both help the fragrance last. It is not a seal, though, and a set with three or four scents under one lid will share them.</p><p>Wrap each bar in paper or film before it goes into the insert if the scents are far apart, such as a mint beside a soft floral. We cover the storage side in our guide to <a href=\"/how-to-keep-soap-scent-from-fading-in-packaging/\">keeping soap scent from fading in its box</a>.</p>"
   }
  ],
  "specs": [
@@ -89,10 +97,6 @@
    "value": "Rigid boxes ship assembled; cartons ship flat"
   },
   {
-   "label": "Lid clearance",
-   "value": "Controlled so the lid settles under its own weight"
-  },
-  {
    "label": "Foil colors",
    "value": "Gold, silver, copper, and matt or gloss finishes"
   },
@@ -135,8 +139,8 @@
    "a": "<p>Yes &mdash; a combination die does both in one hit, which registers perfectly and costs less than two passes. It only works on simple shapes; fine detail fills in under the pressure.</p>"
   },
   {
-   "q": "Do rigid boxes come flat-packed?",
-   "a": "<p>No. Rigid construction cannot fold, so they arrive made up. That is the main reason total cost runs higher than the unit price suggests &mdash; you are paying freight on volume rather than weight.</p>"
+   "q": "Is there a luxury soap box that ships flat?",
+   "a": "<p>Yes, two. A collapsible rigid box folds up with magnets or tabs when you pack it, and a heavy folding carton ships flat and glued. Standard two-piece rigid boxes always arrive made up.</p>"
   },
   {
    "q": "What insert suits a single premium bar?",
@@ -147,8 +151,8 @@
    "a": "<p>Uncoated wraps mark more readily than laminated ones. If the boxes travel loose in a carton, either specify a matte laminate on the wrap or ask for them to be bagged individually.</p>"
   },
   {
-   "q": "Is soft-touch worth it on soap packaging?",
-   "a": "<p>On a gift box opened once, yes &mdash; it is the finish people notice by hand before they look. On a retail box handled repeatedly by shoppers with slightly oily fingers, it marks, and matte is the more forgiving choice.</p>"
+   "q": "Can one luxury soap box hold more than one bar?",
+   "a": "<p>Yes. A die-cut board insert with one cavity per bar holds a set square and stops the bars rubbing. Send the size of each bar and how many go in the box, and the insert is laid out with the box.</p>"
   }
  ],
  "image": {

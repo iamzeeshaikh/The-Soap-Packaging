@@ -3,9 +3,9 @@
  "name": "Hand Soap Sticker",
  "category": "custom-soap-labels-sticker",
  "categoryName": "Soap Labels and Stickers",
- "metaTitle": "Hand Soap Stickers and Bottle Labels, Waterproof",
+ "metaTitle": "Hand Soap Labels and Stickers for Bottles, Waterproof",
  "metaDescription": "Waterproof hand soap stickers for pump bottles and dispensers. Vinyl stock that survives a wet sink. Send artwork for a quote.",
- "h1": "Hand Soap Sticker",
+ "h1": "Hand Soap Labels and Stickers",
  "primaryQuery": "hand soap sticker",
  "summary": "Waterproof stickers for liquid hand soap bottles, pumps and refill dispensers.",
  "intro": "<p>A hand soap sticker has a harder life than any other label in this catalog. It lives beside a sink, it gets splashed several times a day, and it is handled with wet, soapy hands for as long as the bottle lasts.</p><p>That single fact rules out most of the stocks used for bar soap and drives every recommendation below.</p>",
@@ -45,6 +45,14 @@
   {
    "h": "Testing before you order two thousand",
    "body": "<p>Labels are cheap in quantity and expensive to get wrong in quantity, and the tests that catch the problems take an afternoon.</p><h3>Three tests worth doing</h3><p>The wet test: apply a sample label to the actual bottle, leave it by a sink in normal use for a fortnight, and look at the edges. Lifting at a corner is the failure you are looking for.</p><p>The scratch test: run a fingernail across the print. If ink comes off, the label needs a laminate rather than a varnish.</p><p>The full-bottle test: apply the label to a filled bottle rather than an empty one. A squeeze bottle changes shape as it empties, and a label applied to a slack bottle will wrinkle when the bottle is full.</p><p>Ask for sample labels before the main run. It is a small extra step, and it turns every question on this page from a judgement call into an observation.</p>"
+  },
+  {
+   "h": "Hand soap bottle labels, sized from the bottle",
+   "body": "<figure style=\"margin:0 0 16px\"><img src=\"/images/uploads/2023/11/custom-hand-soap-sticker.webp\" alt=\"Two blue pump bottles with white printed hand soap labels on the front\" width=\"600\" height=\"600\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;max-width:420px;height:auto\"><figcaption style=\"font-size:0.85rem;margin-top:6px\">Front labels on round pump bottles.</figcaption></figure><p>Wrap a strip of paper around the bottle where the label will sit, mark the overlap and measure it flat. That one number gives you both label widths.</p><div class=\"table-scroll\" style=\"margin-block:14px\"><table><caption>Label width from bottle circumference</caption><thead><tr><th scope=\"col\">Circumference</th><th scope=\"col\">Front label, about a third</th><th scope=\"col\">Full wrap, with 10&nbsp;mm overlap</th></tr></thead><tbody><tr><th scope=\"row\">180&nbsp;mm</th><td>60&nbsp;mm wide</td><td>190&nbsp;mm</td></tr><tr><th scope=\"row\">210&nbsp;mm</th><td>70&nbsp;mm wide</td><td>220&nbsp;mm</td></tr><tr><th scope=\"row\">240&nbsp;mm</th><td>80&nbsp;mm wide</td><td>250&nbsp;mm</td></tr></tbody></table></div><p>Height is the straight part of the bottle only. Stop short of the shoulder and the base curve, where a flat label starts to wrinkle.</p>"
+  },
+  {
+   "h": "What to send for custom liquid soap labels",
+   "body": "<figure style=\"margin:0 0 16px\"><img src=\"/images/uploads/2023/11/custom-printed-hand-soap-label.webp\" alt=\"Clear pump bottle with a green leaf-shaped label beside the flat printed label\" width=\"396\" height=\"396\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;max-width:396px;height:auto\"><figcaption style=\"font-size:0.85rem;margin-top:6px\">A shaped label, on the bottle and flat.</figcaption></figure><ol><li>The circumference and the straight height of the bottle.</li><li>The bottle plastic, usually PET or HDPE, so the adhesive suits it.</li><li>Clear or white stock, and the color of the soap behind it.</li><li>Rolls or sheets, depending on how you apply them.</li><li>The number of scents, and whether a refill bottle needs a matching label.</li></ol><p>Have the ingredient list ready as well. It sets the smallest usable label more often than the logo does. Our checklist of <a href=\"/label-information-for-soap-packaging/\">what a soap label has to carry</a> covers the wording.</p>"
   }
  ],
  "specs": [
@@ -143,8 +151,8 @@
    "a": "<p>A permanent acrylic suited to those surfaces. Tell us which plastic your bottles are so the right one is specified rather than assumed.</p>"
   },
   {
-   "q": "Why do my labels lift after a week?",
-   "a": "<p>Usually the label is too wide for the bottle's curve, or it was applied to a surface that was not clean and dry. Narrowing it or moving to a full wrap normally solves it.</p>"
+   "q": "Is there a difference between hand soap labels and hand soap stickers?",
+   "a": "<p>Not in how they are made. Both are printed on a self-adhesive sheet or roll and cut to shape. People tend to say label for the one that carries the ingredients and sticker for a smaller decorative piece. The stock and adhesive are the same.</p>"
   },
   {
    "q": "Can the same artwork work on bars and bottles?",
