@@ -1,5 +1,5 @@
 ---
-import { responsive } from '@utils/img';
+import { responsive, masterWidth } from '@utils/img';
 
 /**
  * Product gallery: one large frame with the thumbnails in a strip underneath.
@@ -19,6 +19,14 @@ interface Props {
 }
 const { main, gallery, name } = Astro.props;
 const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
+
+// A master narrower than the frame is shown at its own size, centered, instead
+// of being stretched across the frame, which is what made small photos look soft.
+const FRAME = 560;
+const capFor = (src: string) => {
+  const w = masterWidth(src);
+  return w > 0 && w < FRAME ? `max-width:${w}px;margin-inline:auto` : undefined;
+};
 ---
 
 <div class="gallery" data-gallery>
@@ -34,6 +42,7 @@ const all: Img[] = [main, ...gallery.filter((g) => g.src !== main.src)];
           decoding="async"
           fetchpriority={i === 0 ? 'high' : undefined}
           data-frame={i}
+          style={capFor(img.src)}
           hidden={i !== 0}
         />
       ))

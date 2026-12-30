@@ -50,6 +50,14 @@
   {
    "h": "Custom printed soap boxes: plan the panels first",
    "body": "<p>Printed soap boxes go wrong when the front is designed alone and the ingredient list has nowhere to go. Write down everything the box has to carry, give each item a panel, and only then start on the look.</p><p>Front: brand and scent. Back: ingredients and net weight. Sides: business details on one, barcode or story on the other. Leave the tuck flaps empty, since type across a crease breaks up. There is more on this in our notes on <a href=\"/how-to-design-ideal-custom-soap-boxes/\">designing a custom soap box that works</a>.</p>"
+  },
+  {
+   "h": "Custom soap boxes wholesale: what changes with quantity",
+   "body": "<p>Wholesale here means the same custom box ordered in a longer run, not a different product. Three things change as the quantity goes up.</p><ul><li><strong>Setup is paid once.</strong> Die-cutting and press setup are one-off costs spread across the order, so they weigh heavily on 250 boxes and hardly at all on 5,000.</li><li><strong>Reorders reuse the tooling.</strong> An approved dieline is kept on file and the die is reused at the same size, so a repeat run starts from the proof, not from the drawing.</li><li><strong>The ordering route changes.</strong> The order box on each product page takes 100 to 5,000 pieces per design, starting from $0.30 per piece. Above that, or for a size we need to measure first, the job is quoted.</li></ul><p>If you stock several scents, ask about running them on one box size with a different printed panel or label for each. That keeps a single die and one setup across the range. The carton most wholesale accounts start from is the <a href=\"/product/soap-bar-boxes/\">tuck-end bar soap box</a>.</p>"
+  },
+  {
+   "h": "Soap box printing: one color, full color or spot",
+   "body": "<p>How a box is printed moves the price almost as much as how many you order, and the right answer depends on the board.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Print</th><th scope=\"col\">What it is</th><th scope=\"col\">Works best on</th><th scope=\"col\">Relative cost</th></tr></thead><tbody><tr><th scope=\"row\">One color</th><td>A single ink, usually a dark one</td><td>Kraft</td><td>Lowest</td></tr><tr><th scope=\"row\">Full color (CMYK)</th><td>Four-color process, for photographs and gradients</td><td>White SBS</td><td>Higher</td></tr><tr><th scope=\"row\">PMS spot</th><td>A single ink mixed to a Pantone reference</td><td>White SBS, or kraft over a white underbase</td><td>Highest when added to full color</td></tr></tbody></table></div><p>Whichever you choose, the artwork is checked against the dieline and you approve a digital proof before anything prints. Our guide to <a href=\"/how-to-prepare-artwork-for-custom-soap-boxes/\">preparing artwork for a soap box</a> lists the file formats and margins we ask for.</p>"
   }
  ],
  "faqs": [
@@ -68,6 +76,14 @@
   {
    "q": "How thick should the board be?",
    "a": "<p>For a single bar, 14&ndash;18&nbsp;pt covers most jobs. Below 14&nbsp;pt a full-size box starts to feel flimsy in the hand; above 24&nbsp;pt you are paying for stiffness a soap bar does not need. Multi-bar packs and mailers are where corrugated earns its place. The board thickness guide has the full comparison.</p>"
+  },
+  {
+   "q": "What are custom soap boxes?",
+   "a": "<p>Custom soap boxes are paperboard cartons cut to the measurements of your own bar and printed with your artwork, instead of a stock size the soap has to fit into. The style, the board, the print and the finish are all chosen per order.</p>"
+  },
+  {
+   "q": "What is the minimum order for custom soap boxes?",
+   "a": "<p>The order box on each product page starts at 100 pieces and goes up to 5,000 per design. Longer runs and unusual sizes are quoted as custom jobs.</p>"
   }
  ]
 }

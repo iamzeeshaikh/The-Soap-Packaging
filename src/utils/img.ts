@@ -50,6 +50,14 @@ function imageWidth(absPath: string): number {
   return width;
 }
 
+/** Real pixel width of the file served for `src` (its .webp sibling when one exists), or 0. */
+export function masterWidth(src: string): number {
+  const pub = path.join(process.cwd(), 'public');
+  const webp = src.replace(/\.(png|jpe?g)$/i, '.webp');
+  const file = existsSync(path.join(pub, webp.replace(/^\//, ''))) ? webp : src;
+  return imageWidth(path.join(pub, file.replace(/^\//, '')));
+}
+
 /**
  * Responsive attributes for an image under /images/.
  *

@@ -3,8 +3,8 @@
  "name": "Soap Boxes With Window",
  "category": "custom-soap-boxes",
  "categoryName": "Custom Soap Boxes",
- "metaTitle": "Soap Boxes With Window, Die-Cut to Any Shape",
- "metaDescription": "Custom soap boxes with a die-cut window, filmed or open. Show the color and swirl on shelf. Send your bar size for a quote.",
+ "metaTitle": "Soap Boxes With Window, Custom Printed in Kraft or White Board",
+ "metaDescription": "Custom soap boxes with window cut-outs in kraft or white board. Open or clear-film window, any die-cut shape, printed to your bar size. Minimum order 100.",
  "h1": "Soap Boxes With Window",
  "primaryQuery": "soap boxes with window",
  "summary": "A folding carton with a die-cut opening so the bar itself is visible on shelf.",
@@ -37,6 +37,18 @@
   {
    "h": "What a window does to the soap inside",
    "body": "<p>Packaging protects the product from light, air and dust, and a window gives up some of each. How much that matters depends entirely on the soap.</p><p>Fragrance is the first thing to go. Essential oils, and citrus oils in particular, degrade with light exposure, so a bar sitting under retail lighting behind an open window will smell weaker in three months than the same bar in a closed carton. Natural colorants fade the same way &mdash; a purple from alkanet or a green from clay will shift visibly over a season on a bright shelf.</p><p>Dust is the other one, and it only applies to open windows. An unfilmed cut-out on a shop shelf collects a gray line along the bottom edge of the aperture within weeks. If the product turns over quickly that is irrelevant; if it sits, film the window. For a range that needs both protection and visible product, a printed band that leaves the bar exposed at both ends is often the better structure &mdash; the trade-offs are set out in our comparison of <a href=\"/soap-sleeves-vs-full-soap-boxes/\">soap sleeves against full cartons</a>.</p>"
+  },
+  {
+   "h": "Open window or clear film: the two compared",
+   "body": "<p>Most of the decisions on a window box follow from this one, so it is worth seeing the two side by side before you ask for a price.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">&nbsp;</th><th scope=\"col\">Open window</th><th scope=\"col\">Clear film window</th></tr></thead><tbody><tr><th scope=\"row\">What it is</th><td>A die-cut hole in the panel</td><td>A clear PET or acetate patch glued behind the opening</td></tr><tr><th scope=\"row\">Cost</th><td>Lower: the cutting die only</td><td>Higher: the die, the film and a patching pass</td></tr><tr><th scope=\"row\">Scent</th><td>Customers can smell the bar through the box</td><td>Barely comes through</td></tr><tr><th scope=\"row\">Dust and handling</th><td>The exposed face collects dust on a slow shelf</td><td>The bar stays clean</td></tr><tr><th scope=\"row\">Stiffness</th><td>The front panel loses some</td><td>The film adds rigidity across the opening</td></tr><tr><th scope=\"row\">Recycling</th><td>Recycles as paper when unlaminated</td><td>The film has to be removed first</td></tr><tr><th scope=\"row\">Where it is usual</th><td>Farmers&rsquo; markets and craft retail</td><td>Grocery and pharmacy shelves</td></tr></tbody></table></div><p>Still undecided? Tell us the bar size and ask for both. The carton is the same either way, so we can price it open and filmed on one quote.</p>"
+  },
+  {
+   "h": "Kraft soap boxes with a window",
+   "body": "<p>Kraft is the obvious board for a window box on a natural or unbleached range, and there is a practical reason beyond the look. An open cut-out in uncoated kraft is a pack made of paper and nothing else. There is no film to peel off and no laminate, so the whole carton goes in curbside paper recycling in most of the United States.</p><p>Two things to plan for. Kraft is absorbent, so ink sinks in and every color prints darker and softer than it does on screen. And the window has already taken stiffness out of the front panel, which makes 18&nbsp;pt the safer weight on anything larger than a small single bar. The board itself is covered in more depth on our page for <a href=\"/product/custom-kraft-soap-boxes/\">kraft soap boxes in uncoated brown board</a>.</p><ul><li><strong>Prints well on kraft:</strong> one or two dark inks, line artwork, a plain round or rounded-rectangle window.</li><li><strong>Needs a white underbase first:</strong> pastel colors, white type and anything meant to look pale.</li><li><strong>Better on white SBS:</strong> photographs, gradients and a brand color that has to match a Pantone reference.</li></ul>"
+  },
+  {
+   "h": "How to specify a custom window soap box",
+   "body": "<p>A window box quote needs a little more than a plain carton does. Six things, in this order, and we can price it first time.</p><ol><li><strong>The bar size.</strong> Measure a fully cured bar at its widest point on each axis. We add 1&ndash;2&nbsp;mm on length and width and 1&ndash;3&nbsp;mm on depth. If you have not done this before, our guide shows <a href=\"/how-to-measure-a-soap-bar-for-custom-packaging/\">how to measure a soap bar for packaging</a>.</li><li><strong>Open or filmed.</strong> Or both, if you want to compare the two prices.</li><li><strong>Where the window sits.</strong> Front panel, end panel or side, kept at least 6&nbsp;mm inside every crease and under about half the panel.</li><li><strong>The shape.</strong> Rectangle, rounded rectangle, circle, or your own outline cut with a custom die.</li><li><strong>Board and print.</strong> 16&ndash;18&nbsp;pt kraft, white SBS or recycled board, printed in one color, CMYK or a PMS spot.</li><li><strong>Quantity.</strong> A range is fine. The die is a one-off cost, so the unit price falls as the run gets longer.</li></ol><p>You get back a price and a dieline with the window position marked, and a digital proof showing the window before anything goes to press.</p>"
   }
  ],
  "specs": [
@@ -149,6 +161,18 @@
   {
    "q": "Can I add a window to a design you have already made for me?",
    "a": "<p>It needs a new dieline and a new die, so it is a new tooling cost rather than a change to the existing job. If a window is even a possibility, it is much cheaper to plan it into the first order.</p>"
+  },
+  {
+   "q": "What is the minimum order for custom soap boxes with a window?",
+   "a": "<p>The order box on this page takes 100 to 5,000 pieces per design. For a longer run, or a bar we need to measure first, send a quote request instead and we will price it as a custom job.</p>"
+  },
+  {
+   "q": "Can I get window soap boxes in kraft and in white?",
+   "a": "<p>Yes. Kraft, white SBS and recycled board are all available at 16 to 18&nbsp;pt. Kraft suits natural and unbleached ranges. White SBS is the one to choose when the artwork needs accurate color or fine detail.</p>"
+  },
+  {
+   "q": "Is a die-cut soap box the same as a window soap box?",
+   "a": "<p>Usually, yes. Every folding carton is cut with a die, so what buyers mean by a die-cut soap box is a carton with a shaped opening that shows the bar. That opening can be left open or covered with clear film.</p>"
   }
  ],
  "image": {

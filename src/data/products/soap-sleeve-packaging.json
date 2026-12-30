@@ -41,6 +41,10 @@
   {
    "h": "What a sleeve costs against a full carton",
    "body": "<p>A band uses roughly a third of the board of a tuck-end carton covering the same bar, and that is most of the price difference. There is no glued seam on a simple slide-on band, no dust flaps and no tuck, so there is less cutting and less making.</p><p>Where the gap narrows is at short runs. The cutting die still has to be made, the press still has to be set up, and those costs do not care how small the piece is. At two hundred units a sleeve and a carton cost far more similar amounts than the material difference suggests; at ten thousand the material difference is the whole story.</p><h3>The hidden cost</h3><p>Sleeves are slower to apply by hand than cartons are to fill, particularly on a soft or slightly tacky bar. If you are packing thousands yourself, cost that time honestly before deciding the sleeve is the cheaper option. For a full comparison of the two formats, see <a href=\"/soap-sleeves-vs-full-soap-boxes/\">sleeves against full soap boxes</a>.</p>"
+  },
+  {
+   "h": "Soap sleeve sizes, worked from the bar",
+   "body": "<p>The girth formula is easier to trust once you have seen it run on a real bar. These are three example bars, each with the sleeve wrapped around the width.</p><div class=\"table-scroll\"><table><thead><tr><th scope=\"col\">Cured bar (length &times; width &times; depth)</th><th scope=\"col\">Girth: 2 &times; width + 2 &times; depth</th><th scope=\"col\">Sleeve length (girth + 3&ndash;5&nbsp;mm)</th><th scope=\"col\">Band height (a third to a half of the length)</th></tr></thead><tbody><tr><th scope=\"row\">3.5 &times; 2.5 &times; 1 in (89 &times; 64 &times; 25&nbsp;mm)</th><td>178&nbsp;mm</td><td>181&ndash;183&nbsp;mm</td><td>30&ndash;45&nbsp;mm</td></tr><tr><th scope=\"row\">3 &times; 3 &times; 1 in (76 &times; 76 &times; 25&nbsp;mm)</th><td>202&nbsp;mm</td><td>205&ndash;207&nbsp;mm</td><td>25&ndash;38&nbsp;mm</td></tr><tr><th scope=\"row\">4 &times; 2.75 &times; 1.25 in (102 &times; 70 &times; 32&nbsp;mm)</th><td>204&nbsp;mm</td><td>207&ndash;209&nbsp;mm</td><td>34&ndash;51&nbsp;mm</td></tr></tbody></table></div><p>Treat these as arithmetic, not as an order. Your own figure should come from the largest of ten cured bars, because a band sized to one perfect bar will not go over the rest. If the batch varies by more than a sleeve can absorb, look at <a href=\"/product/handmade-soap-boxes/\">packaging built for hand-cut bars</a> instead.</p>"
   }
  ],
  "specs": [
@@ -145,6 +149,10 @@
   {
    "q": "Do you supply a dieline before I pay?",
    "a": "<p>Yes. The dieline comes with the quote, so you can lay artwork on it and test-fold a paper copy around a real bar before committing to anything.</p>"
+  },
+  {
+   "q": "What is soap sleeve packaging?",
+   "a": "<p>Soap sleeve packaging is a printed paperboard band, open at both ends, that wraps around the middle of a bar and leaves both large faces visible. It is sized by the girth of the bar rather than by length, width and depth, and it uses roughly a third of the board of a full carton.</p>"
   }
  ],
  "image": {

@@ -3,7 +3,7 @@
  "name": "Soap Bar Boxes",
  "category": "custom-soap-boxes",
  "categoryName": "Custom Soap Boxes",
- "metaTitle": "Custom Soap Bar Boxes, Tuck-End Folding Cartons",
+ "metaTitle": "Custom Soap Bar Boxes, Tuck-End Cartons for Bar Soap",
  "metaDescription": "Folding cartons for single soap bars, cut to your dimensions in kraft, white or recycled board. Ships flat and glued. Get a quote.",
  "h1": "Soap Bar Boxes",
  "primaryQuery": "soap bar boxes",
@@ -32,7 +32,7 @@
   },
   {
    "h": "Planning the panels before the design starts",
-   "body": "<p>A tuck-end carton gives you six printable surfaces of very different value, and the mistake is to design the front panel first and then discover there is nowhere for the ingredients to go.</p><h3>The mandatory information</h3><p>Depending on where you sell, a bar of soap generally has to carry an ingredient list, a net weight, and the name and address of the responsible business. In the EU and UK there is more: a batch identifier and a responsible person address. None of it is optional and all of it takes space, at a type size that stays legible.</p><p>The workable layout on a standard bar carton is front panel for brand and product name, back panel for the ingredient list, one side panel for the barcode and net weight, the other side panel for the story or the usage line, and the tuck flaps for nothing at all &mdash; they are creased, they are handled, and type across a crease is a false economy. Our guide to <a href=\"/label-information-for-soap-packaging/\">what has to appear on soap packaging</a> goes through the requirements in more detail.</p>"
+   "body": "<p>A tuck-end carton gives you five usable printed surfaces of very different value, and the mistake is to design the front panel first and then discover there is nowhere for the ingredients to go.</p><h3>The mandatory information</h3><p>Depending on where you sell, a bar of soap generally has to carry an ingredient list, a net weight, and the name and address of the responsible business. In the EU and UK there is more: a batch identifier and a responsible person address. None of it is optional and all of it takes space, at a type size that stays legible.</p><p>The workable layout on a standard bar carton is front panel for brand and product name, back panel for the ingredient list, one side panel for the barcode and net weight, the other side panel for the story or the usage line, and the tuck flaps for nothing at all &mdash; they are creased, they are handled, and type across a crease is a false economy. Our guide to <a href=\"/label-information-for-soap-packaging/\">what has to appear on soap packaging</a> goes through the requirements in more detail.</p>"
   },
   {
    "h": "Running one carton across a whole range",
@@ -153,6 +153,10 @@
   {
    "q": "What is the difference between a tuck end and a seal end?",
    "a": "<p>A tuck end is closed by hand and can be reopened; a seal end is glued shut on a line and is not meant to be. For soap sold at retail, tuck end is almost always right.</p>"
+  },
+  {
+   "q": "What is a soap bar box?",
+   "a": "<p>A soap bar box is a tuck-end folding carton sized to hold a single bar of soap. It is made in 14 to 24&nbsp;pt kraft, white SBS or recycled board, printed on up to five panels, and it ships flat and glued so it can be folded up and filled by hand.</p>"
   }
  ],
  "image": {

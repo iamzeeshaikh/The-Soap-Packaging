@@ -38,12 +38,12 @@ const benefits = [
 ];
 
 const whyItems = [
-  { img: '/images/uploads/2023/10/Precise-modern-equipment.svg', title: 'Precise modern equipment' },
-  { img: '/images/uploads/2023/10/We-will-make-any-printed-product.svg', title: 'Make any printed boxes & labels' },
-  { img: '/images/uploads/2023/10/Consistent-quality-in-every-run.svg', title: 'Consistent quality in every run' },
-  { img: '/images/uploads/2023/10/We-print-on-the-best-papers-and-materials.svg', title: 'Kraft, SBS, corrugated and rigid stock' },
-  { img: '/images/uploads/2023/10/100-Urgent-Printing.svg', title: 'Dieline supplied with every quote' },
-  { img: '/images/uploads/2023/10/We-love.-We-Know.-How.-We-Practice.svg', title: 'We only package soap' },
+  { img: '/images/uploads/2023/10/Precise-modern-equipment.svg', alt: 'Printing press icon', title: 'Precise modern equipment' },
+  { img: '/images/uploads/2023/10/We-will-make-any-printed-product.svg', alt: 'Printed sheet, card and mug icon', title: 'Make any printed boxes & labels' },
+  { img: '/images/uploads/2023/10/Consistent-quality-in-every-run.svg', alt: 'Raised hand with stars icon', title: 'Consistent quality in every run' },
+  { img: '/images/uploads/2023/10/We-print-on-the-best-papers-and-materials.svg', alt: 'Color swatch fan icon', title: 'Kraft, SBS, corrugated and rigid stock' },
+  { img: '/images/uploads/2023/10/100-Urgent-Printing.svg', alt: 'Bar chart and gauge icon', title: 'Dieline supplied with every quote' },
+  { img: '/images/uploads/2023/10/We-love.-We-Know.-How.-We-Practice.svg', alt: 'Speech bubbles with a heart icon', title: 'We only package soap' },
 ];
 
 const related = product.related
@@ -273,7 +273,7 @@ const schema = [breadcrumbSchema(crumbs, site.url), productSchema, ...(faqSchema
       {
         whyItems.map((w) => (
           <div class="why-tsp-item">
-            <img {...responsive(w.img, 110, '110px')} alt="" width="110" height="110" loading="lazy" decoding="async" />
+            <img {...responsive(w.img, 110, '110px')} alt={w.alt} width="110" height="110" loading="lazy" decoding="async" />
             <h3>{w.title}</h3>
           </div>
         ))

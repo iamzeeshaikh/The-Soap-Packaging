@@ -67,6 +67,13 @@ const itemListSchema = {
 
 const heroImg = '/images/uploads/2023/10/custom-kraft-soap-boxes.webp';
 
+// Three real jobs shown under the hero copy, each linking to its product page.
+const heroShots = [
+  { url: '/product/custom-kraft-soap-boxes/', label: 'Kraft soap boxes', img: '/images/uploads/2023/10/custom-kraft-soap-boxes.webp', alt: 'Kraft soap box printed in one dark ink' },
+  { url: '/product/soap-boxes-with-window/', label: 'Window soap boxes', img: '/images/uploads/2023/10/soap-boxes-with-window.webp', alt: 'Kraft soap box with a die-cut window showing a marbled bar' },
+  { url: '/product/soap-sleeve-packaging/', label: 'Soap sleeves', img: '/images/uploads/2023/10/soap-sleeve-packaging.webp', alt: 'Soap bar held in a printed paperboard sleeve' },
+];
+
 // The five category hubs, each with a line about who it is for. The hub pages
 // own the head terms ("custom soap boxes", "soap labels", "bath bomb packaging"),
 // so this is where the homepage hands those queries on.
@@ -114,6 +121,25 @@ const formats = [
           <li><Icon name="ruler" size="15" /> Any bar size or shape</li>
           <li><Icon name="palette" size="15" /> Kraft, SBS, corrugated, rigid</li>
           <li><Icon name="upload" size="15" /> Artwork checked before print</li>
+        </ul>
+        <ul class="hero-shots">
+          {
+            heroShots.map((h) => (
+              <li>
+                <a href={h.url}>
+                  <img
+                    {...responsive(h.img, 220, '(max-width: 899px) 30vw, 200px')}
+                    alt={h.alt}
+                    width="220"
+                    height="220"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <span>{h.label}</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
 
@@ -606,8 +632,50 @@ const formats = [
     .hero-grid {
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: var(--sp-8);
-      align-items: center;
+      align-items: start;
     }
+  }
+  .hero-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-3);
+    list-style: none;
+    margin: var(--sp-6) 0 0;
+    padding: 0;
+    max-width: 640px;
+  }
+  .hero-shots li {
+    margin: 0;
+  }
+  .hero-shots a {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color var(--dur-2) var(--ease);
+  }
+  .hero-shots a:hover {
+    border-color: var(--border-strong);
+  }
+  .hero-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #fff;
+  }
+  .hero-shots span {
+    display: block;
+    padding: 0.45rem 0.5rem 0.55rem;
+    border-top: 1px solid var(--border);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.25;
   }
   .hero-copy h1 {
     margin-bottom: var(--sp-4);

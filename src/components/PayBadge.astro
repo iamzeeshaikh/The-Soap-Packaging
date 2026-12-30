@@ -17,7 +17,7 @@ const cards = [
   <div class="accepts" aria-label="Payment methods we accept">
     <p class="accepts-label">We accept</p>
     <ul class="accepts-logos">
-      <li class="accepts-pp"><img src="/badges/paypal.svg" alt="" width="14" height="14" loading="lazy" decoding="async" /><span>PayPal</span></li>
+      <li class="accepts-pp"><img src="/badges/paypal.svg" alt="PayPal logo" width="14" height="14" loading="lazy" decoding="async" /><span>PayPal</span></li>
       {cards.map(([file, name]) => (
         <li><img src={`/badges/${file}.svg`} alt={name} width="40" height="25" loading="lazy" decoding="async" /></li>
       ))}
@@ -25,7 +25,7 @@ const cards = [
   </div>
 ) : (
   <div class="paybadge">
-    <span class="paybadge-pp"><img src="/badges/paypal.svg" alt="" width="20" height="20" loading="lazy" decoding="async" /><span>We accept <b>PayPal</b></span></span>
+    <span class="paybadge-pp"><img src="/badges/paypal.svg" alt="PayPal logo" width="20" height="20" loading="lazy" decoding="async" /><span>We accept <b>PayPal</b></span></span>
     <span class="paybadge-cards"><span class="paybadge-logos">{cards.map(([file, name]) => <img src={`/badges/${file}.svg`} alt={name} width="40" height="25" loading="lazy" decoding="async" />)}</span><span>Pay by card through PayPal</span></span>
   </div>
 )}

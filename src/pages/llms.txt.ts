@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { products, categories, posts } from '../utils/data';
 import site from '../data/site.json';
+import { MIN_QTY, MAX_QTY, UNIT_PRICE_TEXT, PAYMENT_LINE, FREE_SHIPPING_LINE } from '../lib/order';
 
 /** A plain-text map of the site for AI assistants and answer engines. */
 export const GET: APIRoute = () => {
@@ -11,6 +12,15 @@ export const GET: APIRoute = () => {
 > Custom printed soap boxes, sleeves, wrappers, labels and bath bomb packaging, made to order in the United States for handmade, artisan and private-label soap brands. Every job is cut to the buyer's bar size and quoted against size, material, printing and quantity. Prices start from $0.30 per piece on large volume orders. A dieline is supplied with every quote and artwork is checked before anything prints.
 
 Contact: ${site.phone} · ${site.email} · ${site.address}
+
+## Ordering facts
+- Price: starting from ${UNIT_PRICE_TEXT} per piece; the final price depends on size, material, printing and quantity.
+- Minimum order: ${MIN_QTY} pieces. The online order box takes up to ${MAX_QTY.toLocaleString('en-US')} pieces per design; longer runs are quoted.
+- Proof: a free digital proof with the dieline is emailed first. Nothing prints before it is approved.
+- Payment: ${PAYMENT_LINE}
+- Shipping: ${FREE_SHIPPING_LINE}
+- Problems: defects, and work that does not match the approved proof, are put right when raised within ten days of delivery.
+- Formats: folding cartons, window boxes, kraft and white boxes, rigid gift boxes, display boxes, sleeves, wrappers, labels and bath bomb boxes.
 
 ## Start here
 ${line('Homepage', '/', 'what we make and how an order runs')}
