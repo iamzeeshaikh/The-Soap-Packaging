@@ -37,13 +37,21 @@ const plain = (html: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-/** Feed copy built from what the landing page actually says. */
-function descriptionFor(link: string, fallback: string): string {
+/**
+ * Feed copy built from what the landing page actually says.
+ *
+ * `lead` is an optional opening sentence kept per item in gmc-items.json
+ * (`description_lead`). It names the product and its main options up front,
+ * using only facts from that product's own specification sheet, and the page
+ * copy follows it unchanged.
+ */
+function descriptionFor(link: string, fallback: string, lead?: string): string {
   const productMatch = link.match(/\/product\/([^/]+)\/$/);
   if (productMatch) {
     const p = productBySlug.get(productMatch[1]);
     if (p) {
       const parts = [p.summary, plain(p.intro), ...p.sections.slice(0, 2).map((s) => `${s.h}. ${plain(s.body)}`)];
+      if (lead) parts.unshift(lead);
       return parts.join(' ').slice(0, 4800);
     }
   }
@@ -69,7 +77,7 @@ export const GET: APIRoute = () => {
       return `  <item>
     <g:id>${esc(i.id)}</g:id>
     <g:title>${esc(i.title)}</g:title>
-    <g:description>${esc(descriptionFor(i.link, i.description))}</g:description>
+    <g:description>${esc(descriptionFor(i.link, i.description, (i as { description_lead?: string }).description_lead))}</g:description>
     <g:link>${esc(i.link)}</g:link>
     <g:image_link>${esc(i.image_link)}</g:image_link>
 ${extra ? extra + '\n' : ''}    <g:price>${esc(i.price)}</g:price>
@@ -78,7 +86,11 @@ ${extra ? extra + '\n' : ''}    <g:price>${esc(i.price)}</g:price>
     <g:brand>${esc(i.brand)}</g:brand>
     <g:mpn>${esc(i.mpn)}</g:mpn>
     <g:identifier_exists>${esc(i.identifier_exists)}</g:identifier_exists>
-${i.product_type ? `    <g:product_type>${esc(i.product_type)}</g:product_type>\n` : ''}  </item>`;
+${i.product_type ? `    <g:product_type>${esc(i.product_type)}</g:product_type>\n` : ''}${
+        (i as { google_product_category?: string }).google_product_category
+          ? `    <g:google_product_category>${esc((i as { google_product_category?: string }).google_product_category!)}</g:google_product_category>\n`
+          : ''
+      }  </item>`;
     })
     .join('\n');
 
