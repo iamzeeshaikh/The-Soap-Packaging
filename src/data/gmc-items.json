@@ -464,5 +464,48 @@
     "product_type": "Soap Boxes By Industry",
     "google_product_category": "973",
     "description_lead": "Custom soap display boxes: counter display units with a printed header card, or open shelf trays, in corrugated board. A counter unit typically holds 12 to 24 bars, ships flat and folds up at the counter."
+  },
+  {
+    "id": "tsp_holster_soap_boxes",
+    "title": "Holster Soap Boxes - Custom Printed Open-Top Cartons in Kraft, White SBS or Recycled Board",
+    "description": "Custom holster soap boxes: open-top paperboard cartons with a glued base that stand the bar upright and leave its top uncovered. Printed on kraft, white SBS or recycled board, with a straight, curved or angled front edge, and cut to your bar size.",
+    "link": "https://thesoappackaging.com/product/holster-soap-boxes/",
+    "image_link": "https://thesoappackaging.com/images/uploads/2026/12/white-holster-soap-box.webp",
+    "additional_image_links": [
+      "https://thesoappackaging.com/images/uploads/2026/12/holster-soap-boxes-kraft.webp",
+      "https://thesoappackaging.com/images/uploads/2026/12/kraft-holster-soap-box-yellow-bar.webp",
+      "https://thesoappackaging.com/images/uploads/2026/12/printed-holster-soap-box-curved-front.webp",
+      "https://thesoappackaging.com/images/uploads/2026/12/dark-holster-soap-box.webp",
+      "https://thesoappackaging.com/images/uploads/2026/12/holster-soap-box-scooped-front.webp"
+    ],
+    "price": "0.30 USD",
+    "availability": "in stock",
+    "condition": "new",
+    "brand": "The Soap Packaging",
+    "identifier_exists": "no",
+    "product_type": "Custom Soap Boxes",
+    "google_product_category": "973",
+    "description_lead": "Custom holster soap boxes: open-top paperboard cartons with a glued base that stand the bar upright and leave its top uncovered. Printed on kraft, white SBS or recycled board, with a straight, curved or angled front edge, and cut to your bar size."
+  },
+  {
+    "id": "tsp_lotion_boxes",
+    "title": "Lotion Boxes - Custom Printed Cartons for Lotion Bottles, Tubes and Jars in White SBS, Kraft or Recycled Board",
+    "description": "Custom lotion boxes: printed folding cartons cut to your lotion bottle, tube or jar, with a tuck or auto-lock base. Made in white SBS, kraft or recycled board with matte, gloss or soft-touch finishes, to match the soap boxes in the same range.",
+    "link": "https://thesoappackaging.com/product/lotion-boxes/",
+    "image_link": "https://thesoappackaging.com/images/uploads/2026/12/body-lotion-box-cream-gold-ribbon-pull.webp",
+    "additional_image_links": [
+      "https://thesoappackaging.com/images/uploads/2026/12/facial-lotion-boxes-black-and-white.webp",
+      "https://thesoappackaging.com/images/uploads/2026/12/white-lotion-box-with-bottle.webp",
+      "https://thesoappackaging.com/images/uploads/2026/12/lotion-tube-box-printed.webp",
+      "https://thesoappackaging.com/images/uploads/2026/12/lotion-gift-set-box-with-ribbon.webp"
+    ],
+    "price": "0.30 USD",
+    "availability": "in stock",
+    "condition": "new",
+    "brand": "The Soap Packaging",
+    "identifier_exists": "no",
+    "product_type": "Soap Boxes By Industry",
+    "google_product_category": "973",
+    "description_lead": "Custom lotion boxes: printed folding cartons cut to your lotion bottle, tube or jar, with a tuck or auto-lock base. Made in white SBS, kraft or recycled board with matte, gloss or soft-touch finishes, to match the soap boxes in the same range."
   }
 ]

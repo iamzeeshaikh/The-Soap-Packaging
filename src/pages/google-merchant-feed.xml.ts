@@ -22,6 +22,11 @@ import { productBySlug, categoryBySlug } from '../utils/data';
  *
  * Legacy /wp-content/uploads/ image URLs keep working via a 301 to
  * /images/uploads/ configured in scripts/patch-vercel-config.mjs.
+ *
+ * Items added after the migration (ids starting `tsp_`) are made-to-order
+ * packaging with no GTIN and no manufacturer part number, so they carry
+ * identifier_exists "no" and no mpn. The carried-over items keep the mpn and
+ * identifier_exists values they were approved with.
  */
 
 const esc = (s: string) =>
@@ -84,8 +89,7 @@ ${extra ? extra + '\n' : ''}    <g:price>${esc(i.price)}</g:price>
     <g:availability>${esc(i.availability)}</g:availability>
     <g:condition>${esc(i.condition)}</g:condition>
     <g:brand>${esc(i.brand)}</g:brand>
-    <g:mpn>${esc(i.mpn)}</g:mpn>
-    <g:identifier_exists>${esc(i.identifier_exists)}</g:identifier_exists>
+${(i as { mpn?: string }).mpn ? `    <g:mpn>${esc((i as { mpn?: string }).mpn!)}</g:mpn>\n` : ''}    <g:identifier_exists>${esc(i.identifier_exists)}</g:identifier_exists>
 ${i.product_type ? `    <g:product_type>${esc(i.product_type)}</g:product_type>\n` : ''}${
         (i as { google_product_category?: string }).google_product_category
           ? `    <g:google_product_category>${esc((i as { google_product_category?: string }).google_product_category!)}</g:google_product_category>\n`
